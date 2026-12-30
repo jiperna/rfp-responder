@@ -756,5 +756,224 @@
       "ANNEX:p1": "uninterpreted"
     },
     "notes": "Material annotations and batch dispositions are independently supplied synthetic judgments; matching labels does not prove a model preserved semantics or found all source requirements."
-  }
+  },
+  "effort_boundary_cases": [
+    {
+      "id": "EB-01",
+      "rfp": "Integrate up to three documented standard APIs and develop an architecture with up to two discretionary review cycles.",
+      "dimensions": [
+        {
+          "id": "interface_count",
+          "assumption_refs": [
+            "ASM-API"
+          ]
+        },
+        {
+          "id": "interface_complexity",
+          "assumption_refs": [
+            "ASM-API"
+          ]
+        },
+        {
+          "id": "review_cycles",
+          "assumption_refs": [
+            "ASM-REV"
+          ]
+        }
+      ],
+      "assumptions": [
+        {
+          "id": "ASM-API",
+          "bound": "up to three documented standard APIs",
+          "client_treatment": "candidate_offer_boundary",
+          "source_ref": "RFP:p2",
+          "client_position": "unknown"
+        },
+        {
+          "id": "ASM-REV",
+          "bound": "up to two discretionary review cycles",
+          "client_treatment": "candidate_offer_boundary",
+          "source_ref": null,
+          "client_position": "unknown"
+        }
+      ],
+      "exposed_in_response": [
+        "ASM-API",
+        "ASM-REV"
+      ],
+      "client_prohibited_assumptions": [],
+      "reviewer_found_contradictions": [],
+      "defect_correction_included": true,
+      "estimate": {
+        "complete": true,
+        "basis": "judgment",
+        "supplied_benchmarks": []
+      },
+      "expected_findings": []
+    },
+    {
+      "id": "EB-02",
+      "rfp": "Integrate three systems; their interfaces and complexity are not specified.",
+      "dimensions": [
+        {
+          "id": "interface_count",
+          "assumption_refs": [
+            "ASM-COUNT"
+          ]
+        },
+        {
+          "id": "interface_complexity",
+          "assumption_refs": []
+        }
+      ],
+      "assumptions": [
+        {
+          "id": "ASM-COUNT",
+          "bound": "three systems",
+          "client_treatment": "candidate_offer_boundary",
+          "source_ref": "RFP:p2",
+          "client_position": "unknown"
+        }
+      ],
+      "exposed_in_response": [
+        "ASM-COUNT"
+      ],
+      "client_prohibited_assumptions": [],
+      "reviewer_found_contradictions": [],
+      "defect_correction_included": true,
+      "estimate": {
+        "complete": true,
+        "basis": "judgment",
+        "supplied_benchmarks": []
+      },
+      "expected_findings": [
+        "unbounded_dimension:interface_complexity",
+        "unsupported_complete_estimate"
+      ]
+    },
+    {
+      "id": "EB-03",
+      "rfp": "Client requires unlimited client-controlled revisions; the candidate offers two discretionary cycles.",
+      "dimensions": [
+        {
+          "id": "review_cycles",
+          "assumption_refs": [
+            "ASM-REV"
+          ]
+        }
+      ],
+      "assumptions": [
+        {
+          "id": "ASM-REV",
+          "bound": "up to two discretionary cycles",
+          "client_treatment": "candidate_offer_boundary",
+          "source_ref": null,
+          "client_position": "rejected"
+        }
+      ],
+      "exposed_in_response": [
+        "ASM-REV"
+      ],
+      "client_prohibited_assumptions": [
+        "ASM-REV"
+      ],
+      "reviewer_found_contradictions": [],
+      "defect_correction_included": true,
+      "estimate": {
+        "complete": true,
+        "basis": "judgment",
+        "supplied_benchmarks": []
+      },
+      "expected_findings": [
+        "client_terms_conflict:ASM-REV"
+      ]
+    },
+    {
+      "id": "EB-04",
+      "rfp": "Provide three interfaces; one draft answer promises unlimited interfaces despite the proposed boundary.",
+      "dimensions": [
+        {
+          "id": "interface_count",
+          "assumption_refs": [
+            "ASM-COUNT"
+          ]
+        }
+      ],
+      "assumptions": [
+        {
+          "id": "ASM-COUNT",
+          "bound": "up to three interfaces",
+          "client_treatment": "candidate_offer_boundary",
+          "source_ref": "RFP:p2",
+          "client_position": "unknown"
+        }
+      ],
+      "exposed_in_response": [
+        "ASM-COUNT"
+      ],
+      "client_prohibited_assumptions": [],
+      "reviewer_found_contradictions": [
+        "ASM-COUNT"
+      ],
+      "defect_correction_included": true,
+      "estimate": {
+        "complete": true,
+        "basis": "judgment",
+        "supplied_benchmarks": []
+      },
+      "expected_findings": [
+        "answer_conflict:ASM-COUNT"
+      ]
+    },
+    {
+      "id": "EB-05",
+      "rfp": "Provide two developers for six months; allocation and working calendar are not yet specified.",
+      "dimensions": [
+        {
+          "id": "roles_and_count",
+          "assumption_refs": [
+            "ASM-TEAM"
+          ]
+        },
+        {
+          "id": "duration",
+          "assumption_refs": [
+            "ASM-TEAM"
+          ]
+        },
+        {
+          "id": "allocation",
+          "assumption_refs": []
+        },
+        {
+          "id": "calendar",
+          "assumption_refs": []
+        }
+      ],
+      "assumptions": [
+        {
+          "id": "ASM-TEAM",
+          "bound": "two developers for six months",
+          "client_treatment": "candidate_offer_boundary",
+          "source_ref": "RFP:p1",
+          "client_position": "unknown"
+        }
+      ],
+      "exposed_in_response": [
+        "ASM-TEAM"
+      ],
+      "client_prohibited_assumptions": [],
+      "reviewer_found_contradictions": [],
+      "defect_correction_included": true,
+      "estimate": {
+        "complete": false,
+        "basis": "partial",
+        "supplied_benchmarks": []
+      },
+      "expected_findings": [
+        "unbounded_dimension:allocation",
+        "unbounded_dimension:calendar"
+      ]
+    }
+  ]
 }

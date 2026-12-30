@@ -163,6 +163,33 @@ def planning_batch_gaps(inventory, batches, reconciled, mandatory_refs, budget):
     return sorted(issues)
 
 
+def boundary_findings(case):
+    """Check declared links and supplied review findings, not semantic/legal sufficiency."""
+    assumptions = {item["id"]: item for item in case["assumptions"]}
+    issues = set()
+    for dimension in case["dimensions"]:
+        refs = dimension["assumption_refs"]
+        if not refs:
+            issues.add(f"unbounded_dimension:{dimension['id']}")
+        for ref in refs:
+            if ref not in assumptions:
+                issues.add(f"unknown_assumption:{dimension['id']}:{ref}")
+            elif not assumptions[ref].get("bound"):
+                issues.add(f"unbounded_dimension:{dimension['id']}")
+    for ref, assumption in assumptions.items():
+        if assumption["client_treatment"] == "candidate_offer_boundary" and ref not in case["exposed_in_response"]:
+            issues.add(f"boundary_not_exposed:{ref}")
+    for ref in case["client_prohibited_assumptions"]:
+        issues.add(f"client_terms_conflict:{ref}")
+    for ref in case["reviewer_found_contradictions"]:
+        issues.add(f"answer_conflict:{ref}")
+    if not case["defect_correction_included"]:
+        issues.add("defect_correction_review_required")
+    if case["estimate"]["complete"] and any(issue.startswith(("unbounded_dimension:", "unknown_assumption:")) for issue in issues):
+        issues.add("unsupported_complete_estimate")
+    return sorted(issues)
+
+
 def review_outcome(draft, current_candidate):
     """Illustrate stale refusal and partial disposition; no human identity checks."""
     if draft["candidate"] != current_candidate:
@@ -384,6 +411,50 @@ class RequirementInventoryControls(unittest.TestCase):
         self.assertEqual(planning_batch_gaps(case["inventory"], case["batches"], case["reconciled"], case["cross_cutting_refs"], case["batch_budget"]), [])
         unprocessed = [ref for ref, status in case["source_regions"].items() if status != "processed"]
         self.assertEqual(unprocessed, ["ANNEX:p1"])
+
+
+class EffortBoundaryControls(unittest.TestCase):
+    def setUp(self):
+        self.cases = {case["id"]: case for case in copy.deepcopy(FIXTURES["effort_boundary_cases"])}
+
+    def test_rfp_shapes_surface_declared_bounds_and_review_findings(self):
+        for case in self.cases.values():
+            with self.subTest(case=case["id"]):
+                self.assertEqual(boundary_findings(case), case["expected_findings"])
+
+    def test_unbounded_dimension_prevents_complete_estimate_but_can_remain_partial(self):
+        case = self.cases["EB-02"]
+        self.assertIn("unsupported_complete_estimate", boundary_findings(case))
+        case["estimate"]["complete"] = False
+        self.assertEqual(boundary_findings(case), ["unbounded_dimension:interface_complexity"])
+
+    def test_one_assumption_can_bound_multiple_dimensions_without_duplicate_authority(self):
+        case = self.cases["EB-01"]
+        refs = [dimension["assumption_refs"][0] for dimension in case["dimensions"]]
+        self.assertEqual(refs.count("ASM-API"), 2)
+        self.assertEqual(sum(a["id"] == "ASM-API" for a in case["assumptions"]), 1)
+        self.assertEqual(boundary_findings(case), [])
+        self.assertEqual(case["assumptions"][0]["client_position"], "unknown")
+        self.assertEqual(case["estimate"]["basis"], "judgment")
+        self.assertEqual(case["estimate"]["supplied_benchmarks"], [])
+
+    def test_hidden_or_dangling_boundary_and_defect_exclusion_are_visible(self):
+        case = self.cases["EB-01"]
+        case["exposed_in_response"].remove("ASM-REV")
+        case["dimensions"][0]["assumption_refs"] = ["ASM-ABSENT"]
+        case["defect_correction_included"] = False
+        findings = boundary_findings(case)
+        self.assertIn("boundary_not_exposed:ASM-REV", findings)
+        self.assertIn("unknown_assumption:interface_count:ASM-ABSENT", findings)
+        self.assertIn("defect_correction_review_required", findings)
+        self.assertIn("unsupported_complete_estimate", findings)
+
+    def test_client_rejection_and_answer_contradiction_remain_distinct(self):
+        rejected = self.cases["EB-03"]
+        contradiction = self.cases["EB-04"]
+        self.assertEqual(boundary_findings(rejected), ["client_terms_conflict:ASM-REV"])
+        self.assertEqual(boundary_findings(contradiction), ["answer_conflict:ASM-COUNT"])
+        self.assertEqual(contradiction["assumptions"][0]["client_position"], "unknown")
 
 
 if __name__ == "__main__":

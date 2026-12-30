@@ -1,7 +1,7 @@
 # Agentic RFP Responder — Solution Architecture
-**Architecture design v0.5 | 30 December 2026**
+**Architecture design v0.6 | 30 December 2026**
 
-**Companion to:** RFP-Responder-Specification.md v0.22 and RFP-Responder-LLD.md v0.9
+**Companion to:** RFP-Responder-Specification.md v0.23 and RFP-Responder-LLD.md v0.10
 
 **Status:** Agreed architectural direction; implementation defaults and Dagu/Claude Code bindings subject to Phase 0 runtime validation.
 
@@ -273,6 +273,8 @@ The initial solution direction leads to a provisional WP register covering all p
 
 AI-05 receives the complete identified-requirement inventory and compact solution to propose coherent WP cuts; the human reviews coverage, shared work and overlap. If the inventory exceeds the budget, Dagu invokes bounded AI-05 batches and consolidation with explicit requirement coverage and cross-cutting conditions; unresolved mandatory material is escalated, not dropped. This does not add a per-WP agent or make structural coverage proof of semantic completeness.
 
+Each WP identifies material effort dimensions and links each to at least one assumption giving a defensible estimate boundary. Those boundaries are candidate offer scope/commitments, not merely internal calculation inputs: reviewers check their combined adequacy, client-facing wording, compatibility with client terms and treatment of work outside the boundary. An unbounded material dimension leaves the affected estimate unknown or partial. An internally approved or submitted boundary is not proof of client acceptance; negotiation or change control remains subject to applicable terms. Code verifies explicit links; people judge completeness and effect. No separate dimension service or estimator agent is required.
+
 For a pure staff-augmentation request, classification and planning use one team-capacity WP for the requested roles, allocation and period, with calendar assumptions and provision of the team as its intended deliverable. Bill 100% of contracted billable team time, whether productive or not. Outcome WP estimates represent productive work; delivery planning converts available team time to productive capacity using a reviewed availability assumption (80% adjustable default). Keep the two quantities and rate bases distinct, including explicit unknowns. No outcome or technical solution is invented. A mixed request can include outcome and team WPs; avoid double counting and assess whether requested staffing supports the outcome during delivery planning.
 
 Each section/question is a completeness pass over the current solution and relevant WPs: an answer can propose refinement, missing work or a design change, reviewed and propagated through the existing worklist. Factual answers may rely on direct evidence and have no delivery work. Several answers can reference one canonical WP; do not aggregate answer-level estimates as independent work. Record discovery objectives/decision gates and distinguish effort, duration, capacity and FTE. Do not equate business definitions left for delivery with bounded scope.
@@ -320,4 +322,4 @@ The earlier Meridian walkthrough and fixed-price undefined transformation case a
 
 Do not build enterprise multi-tenancy, automated full-text or similarity retrieval, cross-bid reusable knowledge or skill lifecycle management, graph/vector infrastructure, a distributed scheduler, rich collaborative editing, autonomous approval, fine-tuning or full execution of the future client project. The design prioritises a small complete system that can generate, challenge, revise and improve a bid under human control.
 
-**Normative cross-references:** functional specification v0.22 §§3–4 (architecture and storage), §§5–7 (intake, context, task and answer contracts), §8 (feedback/learning), §9 (dependency and readiness), §§10–12 (delivery/commercial), §13 (orchestration interfaces), §14 (human interaction), §16 (acceptance and worked cases), §17 (Phase 0 and MVP); subordinate implementation design: LLD v0.9. No live integration, token efficiency or runtime security claim is made by this design.
+**Normative cross-references:** functional specification v0.23 §§3–4 (architecture and storage), §§5–7 (intake, context, task and answer contracts), §8 (feedback/learning), §9 (dependency and readiness), §§10–12 (delivery/commercial), §13 (orchestration interfaces), §14 (human interaction), §16 (acceptance and worked cases), §17 (Phase 0 and MVP); subordinate implementation design: LLD v0.10. No live integration, token efficiency or runtime security claim is made by this design.
