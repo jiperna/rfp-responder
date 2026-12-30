@@ -1,0 +1,658 @@
+{
+  "description": "Independent synthetic RFP inputs, reviewed proposals and expected observations. The cases model specified judgments; they are not model outputs or production-system evidence.",
+  "cases": [
+    {
+      "id": "defined_implementation",
+      "rfp": "Implement a payment integration for two existing interfaces; answer the integration and delivery questions.",
+      "requirements": [
+        "REQ-INT",
+        "REQ-DEL"
+      ],
+      "questions": {
+        "Q-INT": [
+          "REQ-INT"
+        ],
+        "Q-DEL": [
+          "REQ-DEL"
+        ]
+      },
+      "components": [
+        {
+          "id": "SOL-INT",
+          "requirements": [
+            "REQ-INT",
+            "REQ-DEL"
+          ]
+        }
+      ],
+      "wps": [
+        {
+          "id": "WP-INT",
+          "components": [
+            "SOL-INT"
+          ],
+          "requirements": [
+            "REQ-INT",
+            "REQ-DEL"
+          ],
+          "origin": "requested",
+          "deliverable": "Integration for two interfaces",
+          "assumptions": [
+            "ASM-TWO"
+          ],
+          "estimate_days": "30"
+        }
+      ],
+      "answers": [
+        {
+          "question": "Q-INT",
+          "wp_refs": [
+            "WP-INT"
+          ]
+        },
+        {
+          "question": "Q-DEL",
+          "wp_refs": [
+            "WP-INT"
+          ]
+        }
+      ],
+      "expected": {
+        "issues": [],
+        "unique_effort_days": "30"
+      }
+    },
+    {
+      "id": "discovery_led",
+      "rfp": "Define the client's future process and implement it; the client has not specified the process or its complexity.",
+      "requirements": [
+        "REQ-DISC",
+        "REQ-IMPL"
+      ],
+      "questions": {
+        "Q-DISC": [
+          "REQ-DISC"
+        ],
+        "Q-IMPL": [
+          "REQ-IMPL"
+        ]
+      },
+      "components": [
+        {
+          "id": "SOL-DISC",
+          "requirements": [
+            "REQ-DISC"
+          ]
+        },
+        {
+          "id": "SOL-IMPL",
+          "requirements": [
+            "REQ-IMPL"
+          ]
+        }
+      ],
+      "wps": [
+        {
+          "id": "WP-DISC",
+          "components": [
+            "SOL-DISC"
+          ],
+          "requirements": [
+            "REQ-DISC"
+          ],
+          "origin": "requested",
+          "deliverable": "Process definition",
+          "assumptions": [
+            "ASM-WORKSHOPS"
+          ],
+          "estimate_days": "20"
+        },
+        {
+          "id": "WP-IMPL",
+          "components": [
+            "SOL-IMPL"
+          ],
+          "requirements": [
+            "REQ-IMPL"
+          ],
+          "origin": "requested",
+          "deliverable": "Implementation after definition",
+          "assumptions": [],
+          "estimate_days": null
+        }
+      ],
+      "answers": [
+        {
+          "question": "Q-DISC",
+          "wp_refs": [
+            "WP-DISC"
+          ]
+        },
+        {
+          "question": "Q-IMPL",
+          "wp_refs": [
+            "WP-IMPL"
+          ]
+        }
+      ],
+      "expected": {
+        "issues": [
+          "unknown_estimate:WP-IMPL"
+        ],
+        "unique_effort_days": null
+      }
+    },
+    {
+      "id": "team_capacity",
+      "rfp": "Provide two full-time developers for six months; no outcome is specified.",
+      "requirements": [
+        "REQ-TEAM"
+      ],
+      "questions": {
+        "Q-TEAM": [
+          "REQ-TEAM"
+        ]
+      },
+      "components": [],
+      "wps": [
+        {
+          "id": "WP-TEAM",
+          "components": [],
+          "requirements": [
+            "REQ-TEAM"
+          ],
+          "origin": "requested",
+          "deliverable": "Provision of team capacity",
+          "assumptions": [
+            "ASM-CALENDAR"
+          ],
+          "estimate_days": null,
+          "capacity": {
+            "fte": "2",
+            "paid_working_days_per_fte": "120",
+            "day_rate": "600"
+          }
+        }
+      ],
+      "answers": [
+        {
+          "question": "Q-TEAM",
+          "wp_refs": [
+            "WP-TEAM"
+          ]
+        }
+      ],
+      "expected": {
+        "issues": [],
+        "capacity_paid_days": "240",
+        "capacity_amount": "144000"
+      }
+    },
+    {
+      "id": "mixed_outcome_and_team",
+      "rfp": "Deliver a reporting capability and supply two developers; the RFP does not say whether these are the same people.",
+      "requirements": [
+        "REQ-REPORT",
+        "REQ-TEAM"
+      ],
+      "questions": {
+        "Q-REPORT": [
+          "REQ-REPORT"
+        ],
+        "Q-TEAM": [
+          "REQ-TEAM"
+        ]
+      },
+      "components": [
+        {
+          "id": "SOL-REPORT",
+          "requirements": [
+            "REQ-REPORT"
+          ]
+        }
+      ],
+      "wps": [
+        {
+          "id": "WP-REPORT",
+          "components": [
+            "SOL-REPORT"
+          ],
+          "requirements": [
+            "REQ-REPORT"
+          ],
+          "origin": "requested",
+          "deliverable": "Reporting capability",
+          "assumptions": [
+            "ASM-SCOPE"
+          ],
+          "estimate_days": "100"
+        },
+        {
+          "id": "WP-TEAM",
+          "components": [],
+          "requirements": [
+            "REQ-TEAM"
+          ],
+          "origin": "requested",
+          "deliverable": "Provision of team capacity",
+          "assumptions": [
+            "ASM-CALENDAR"
+          ],
+          "estimate_days": null,
+          "capacity": {
+            "fte": "2",
+            "paid_working_days_per_fte": "120",
+            "day_rate": "600"
+          }
+        }
+      ],
+      "answers": [
+        {
+          "question": "Q-REPORT",
+          "wp_refs": [
+            "WP-REPORT"
+          ]
+        },
+        {
+          "question": "Q-TEAM",
+          "wp_refs": [
+            "WP-TEAM"
+          ]
+        }
+      ],
+      "capacity_relationship": "unresolved",
+      "expected": {
+        "issues": [
+          "unresolved_capacity_relationship"
+        ],
+        "unique_effort_days": null
+      }
+    },
+    {
+      "id": "responder_enabling_work",
+      "rfp": "Deliver an integration; the responder proposes an additional platform as enabling work.",
+      "requirements": [
+        "REQ-INT"
+      ],
+      "questions": {
+        "Q-INT": [
+          "REQ-INT"
+        ]
+      },
+      "components": [
+        {
+          "id": "SOL-INT",
+          "requirements": [
+            "REQ-INT"
+          ]
+        },
+        {
+          "id": "SOL-PLATFORM",
+          "requirements": []
+        }
+      ],
+      "wps": [
+        {
+          "id": "WP-INT",
+          "components": [
+            "SOL-INT"
+          ],
+          "requirements": [
+            "REQ-INT"
+          ],
+          "origin": "requested",
+          "deliverable": "Integration",
+          "assumptions": [
+            "ASM-SCOPE"
+          ],
+          "estimate_days": "20"
+        },
+        {
+          "id": "WP-PLATFORM",
+          "components": [
+            "SOL-PLATFORM"
+          ],
+          "requirements": [],
+          "origin": "responder_proposed",
+          "rationale": "Enables the proposed integration approach",
+          "deliverable": "Integration platform",
+          "assumptions": [
+            "ASM-PLATFORM"
+          ],
+          "estimate_days": "10",
+          "review": "pending"
+        }
+      ],
+      "answers": [
+        {
+          "question": "Q-INT",
+          "wp_refs": [
+            "WP-INT",
+            "WP-PLATFORM"
+          ]
+        }
+      ],
+      "expected": {
+        "issues": [
+          "proposed_work_pending:WP-PLATFORM"
+        ],
+        "unique_effort_days": null
+      }
+    },
+    {
+      "id": "evolving_scope",
+      "rfp": "Deliver an integration. A later question explicitly identifies a third interface after the initial two-interface baseline.",
+      "requirements": [
+        "REQ-INT",
+        "REQ-THIRD"
+      ],
+      "questions": {
+        "Q-INT": [
+          "REQ-INT"
+        ],
+        "Q-THIRD": [
+          "REQ-THIRD"
+        ]
+      },
+      "components": [
+        {
+          "id": "SOL-INT",
+          "requirements": [
+            "REQ-INT",
+            "REQ-THIRD"
+          ]
+        }
+      ],
+      "wps": [
+        {
+          "id": "WP-INT",
+          "components": [
+            "SOL-INT"
+          ],
+          "requirements": [
+            "REQ-INT"
+          ],
+          "origin": "requested",
+          "deliverable": "Two interfaces",
+          "assumptions": [
+            "ASM-TWO"
+          ],
+          "estimate_days": "30",
+          "revision": 1
+        }
+      ],
+      "answers": [
+        {
+          "question": "Q-INT",
+          "wp_refs": [
+            "WP-INT"
+          ]
+        },
+        {
+          "question": "Q-THIRD",
+          "wp_refs": [
+            "WP-INT"
+          ]
+        }
+      ],
+      "expected": {
+        "issues": [
+          "answer_missing_work:Q-THIRD:REQ-THIRD",
+          "uncovered_requirement:REQ-THIRD"
+        ],
+        "unique_effort_days": null
+      },
+      "approved_revision": {
+        "id": "WP-INT",
+        "components": [
+          "SOL-INT"
+        ],
+        "requirements": [
+          "REQ-INT",
+          "REQ-THIRD"
+        ],
+        "origin": "requested",
+        "deliverable": "Three interfaces",
+        "assumptions": [
+          "ASM-THREE"
+        ],
+        "estimate_days": "38",
+        "revision": 2
+      },
+      "after_expected": {
+        "issues": [],
+        "unique_effort_days": "38"
+      }
+    },
+    {
+      "id": "factual_no_work",
+      "rfp": "Provide evidence of an existing security certification; no delivery work is requested.",
+      "requirements": [
+        "REQ-CERT"
+      ],
+      "non_delivery_requirements": [
+        "REQ-CERT"
+      ],
+      "questions": {
+        "Q-CERT": [
+          "REQ-CERT"
+        ]
+      },
+      "components": [],
+      "wps": [],
+      "answers": [
+        {
+          "question": "Q-CERT",
+          "wp_refs": [],
+          "evidence_refs": [
+            "CERT-01"
+          ]
+        }
+      ],
+      "expected": {
+        "issues": [],
+        "unique_effort_days": "0"
+      }
+    }
+  ],
+  "change_case": {
+    "rfp": "Deliver an integration across two interfaces and answer integration, delivery and unrelated security questions. A later clarification adds a third interface.",
+    "base_wp": {
+      "id": "WP-INT",
+      "revision": 1,
+      "days": "30"
+    },
+    "proposal": {
+      "id": "WP-INT",
+      "revision": 2,
+      "days": "38",
+      "status": "pending_review"
+    },
+    "dependencies": {
+      "WP-INT": [
+        "Q-INT",
+        "Q-DEL",
+        "SCENARIO"
+      ],
+      "SCENARIO": [
+        "SUMMARY"
+      ]
+    },
+    "unrelated": [
+      "Q-SEC"
+    ],
+    "expected_affected": [
+      "Q-DEL",
+      "Q-INT",
+      "SCENARIO",
+      "SUMMARY"
+    ],
+    "expected_old_total": "30",
+    "expected_new_total": "38"
+  },
+  "deadline_case": {
+    "rfp": "Deliver a defined implementation within ten weeks, subject to client access and staffing availability.",
+    "requested_weeks": 10,
+    "work_packages": [
+      {
+        "id": "WP-DESIGN",
+        "weeks": 4,
+        "depends": []
+      },
+      {
+        "id": "WP-BUILD",
+        "weeks": 8,
+        "depends": [
+          "WP-DESIGN"
+        ]
+      }
+    ],
+    "expected_weeks": 12,
+    "expected_deadline_breach": true,
+    "proposed_alternative_weeks": 9,
+    "alternative_status": "pending_review"
+  },
+  "missing_evidence_case": {
+    "rfp": "Respond to a migration requirement; an annex contains a material reconciliation condition that was left unclassified.",
+    "annotated_relevant": [
+      "FR-REQ",
+      "FR-RECON"
+    ],
+    "selected": [
+      "FR-REQ"
+    ],
+    "unclassified": [
+      "FR-RECON"
+    ],
+    "expected_missing": [
+      "FR-RECON"
+    ]
+  },
+  "review_case": {
+    "rfp": "Provide a billing solution; a candidate answer includes wording, an assumption and an estimate.",
+    "candidate": "CANDIDATE-1",
+    "manifest": "MANIFEST-1",
+    "base": "BASE-1",
+    "items": [
+      {
+        "aspect": "narrative",
+        "disposition": "accepted"
+      },
+      {
+        "aspect": "assumption",
+        "disposition": "changes_requested"
+      },
+      {
+        "aspect": "estimate",
+        "disposition": "pending"
+      }
+    ],
+    "expected_complete": false
+  },
+  "billability_case": {
+    "rfp": "Supply two full-time developers for 20 working days; the agreed daily rate is billed for the entire contracted period.",
+    "fte": "2",
+    "contracted_working_days_per_fte": "20",
+    "availability": "0.8",
+    "client_rate_per_contracted_day": "600",
+    "outcome_productive_days": "40",
+    "expected": {
+      "billable_person_days": "40",
+      "productive_capacity_person_days": "32.0",
+      "productive_shortfall_person_days": "8.0",
+      "client_bill": "24000"
+    }
+  },
+  "team_formation_case": {
+    "rfp": "Implement a client service in four weeks. The planned work requires two developers throughout and a security specialist during week three.",
+    "planning_basis": "Demand and allocations below are FTE on the same per-period capacity basis; conversion from productive effort has already been performed.",
+    "weeks": 4,
+    "demand": [
+      {
+        "role": "developer",
+        "week": 1,
+        "fte": "2"
+      },
+      {
+        "role": "developer",
+        "week": 2,
+        "fte": "2"
+      },
+      {
+        "role": "developer",
+        "week": 3,
+        "fte": "2"
+      },
+      {
+        "role": "developer",
+        "week": 4,
+        "fte": "2"
+      },
+      {
+        "role": "security",
+        "week": 3,
+        "fte": "1"
+      }
+    ],
+    "alternatives": [
+      {
+        "id": "short_specialist",
+        "assignments": [
+          {
+            "role": "developer",
+            "start_week": 1,
+            "end_week": 4,
+            "fte": "2"
+          },
+          {
+            "role": "security",
+            "start_week": 3,
+            "end_week": 3,
+            "fte": "1"
+          }
+        ],
+        "expected_gaps": [],
+        "expected_changes": 2,
+        "expected_fte_weeks": "9"
+      },
+      {
+        "id": "continuous_team",
+        "assignments": [
+          {
+            "role": "developer",
+            "start_week": 1,
+            "end_week": 4,
+            "fte": "2"
+          },
+          {
+            "role": "security",
+            "start_week": 1,
+            "end_week": 4,
+            "fte": "1"
+          }
+        ],
+        "expected_gaps": [],
+        "expected_changes": 0,
+        "expected_fte_weeks": "12"
+      },
+      {
+        "id": "missing_skill",
+        "assignments": [
+          {
+            "role": "developer",
+            "start_week": 1,
+            "end_week": 4,
+            "fte": "2"
+          }
+        ],
+        "expected_gaps": [
+          "security:3:1"
+        ],
+        "expected_changes": 0,
+        "expected_fte_weeks": "8"
+      }
+    ],
+    "decision": "human_review_required",
+    "notes": "These are comparable candidate allocations, not evidence that the specified rate, named staff, all task overlaps or the four-week deadline are feasible."
+  }
+}

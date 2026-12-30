@@ -1,0 +1,310 @@
+"""Synthetic specification probes, not a production implementation or AI evaluation.
+
+Fixture inputs include reviewer judgments and deliberately incomplete RFP cases.
+The checks expose contract consequences and gaps; they cannot establish semantic
+completeness, actual Dagu execution, authorization, persistence, or estimate quality.
+Run with: python3 -m unittest discover -s tests -p 'test_*.py' -v
+"""
+import ast
+import copy
+import json
+import unittest
+from decimal import Decimal
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+FIXTURE = ROOT / "fixtures" / "wp_rfp_scenarios.json"
+REPLAY = ROOT / "specifications" / "RFP-Acceptance-Replay.py"
+FIXTURES = json.loads(FIXTURE.read_text())
+CASES = {case["id"]: case for case in FIXTURES["cases"]}
+
+
+def audit(case):
+    """Check explicit links/statuses only, never infer what the RFP really means."""
+    issues = set()
+    wps = {wp["id"]: wp for wp in case["wps"]}
+    component_ids = {component["id"] for component in case["components"]}
+    for component in case["components"]:
+        if not any(component["id"] in wp["components"] for wp in wps.values()):
+            issues.add(f"solution_without_wp:{component['id']}")
+    covered = {req for wp in wps.values() for req in wp["requirements"]}
+    non_delivery = set(case.get("non_delivery_requirements", []))
+    for req in set(case["requirements"]) - non_delivery:
+        if req not in covered:
+            issues.add(f"uncovered_requirement:{req}")
+    for wp in wps.values():
+        if not set(wp["components"]) <= component_ids:
+            issues.add(f"unknown_component:{wp['id']}")
+        if not wp.get("deliverable"):
+            issues.add(f"unknown_deliverable:{wp['id']}")
+        if wp["origin"] == "requested" and not wp["requirements"]:
+            issues.add(f"unjustified_requested_work:{wp['id']}")
+        if wp["origin"] == "responder_proposed":
+            if not wp.get("rationale"):
+                issues.add(f"unexplained_proposed_work:{wp['id']}")
+            if wp.get("review") != "approved":
+                issues.add(f"proposed_work_pending:{wp['id']}")
+        if wp.get("estimate_days") is None and "capacity" not in wp:
+            issues.add(f"unknown_estimate:{wp['id']}")
+    for answer in case["answers"]:
+        for wp_id in answer["wp_refs"]:
+            if wp_id not in wps:
+                issues.add(f"unknown_wp:{wp_id}")
+        linked_requirements = {req for wp_id in answer["wp_refs"] if wp_id in wps
+                               for req in wps[wp_id]["requirements"]}
+        for req in case["questions"][answer["question"]]:
+            if req in non_delivery and not answer.get("evidence_refs"):
+                issues.add(f"missing_factual_evidence:{answer['question']}:{req}")
+            elif req not in non_delivery and req not in linked_requirements:
+                issues.add(f"answer_missing_work:{answer['question']}:{req}")
+    if case.get("capacity_relationship") == "unresolved":
+        issues.add("unresolved_capacity_relationship")
+    total = None if issues else sum((Decimal(wp["estimate_days"]) for wp in wps.values()
+                                     if wp.get("estimate_days") is not None), Decimal(0))
+    return {"issues": sorted(issues), "unique_effort_days": str(total) if total is not None else None}
+
+
+def capacity_amount(capacity):
+    """Illustrative paid-capacity basis, not productive effort or a contract price."""
+    days = Decimal(capacity["fte"]) * Decimal(capacity["paid_working_days_per_fte"])
+    return days, days * Decimal(capacity["day_rate"])
+
+
+def affected(graph, changed):
+    """Follow explicitly supplied dependency edges, not discovered relevance."""
+    pending = list(graph.get(changed, []))
+    seen = set()
+    while pending:
+        current = pending.pop()
+        if current not in seen:
+            seen.add(current)
+            pending.extend(graph.get(current, []))
+    return sorted(seen)
+
+
+def apply_proposal(current, proposal, decision, graph):
+    """Minimal reference transition; caller supplies the human decision."""
+    if decision != "approved":
+        return copy.deepcopy(current), []
+    if proposal["id"] != current["id"] or proposal["revision"] != current["revision"] + 1:
+        raise ValueError("incompatible proposal base")
+    return copy.deepcopy(proposal), affected(graph, current["id"])
+
+
+def finish_weeks(work_packages):
+    """Known finish-to-start durations; no capacity or calendar inference."""
+    pending = {wp["id"]: wp for wp in work_packages}
+    finish = {}
+    while pending:
+        ready = [wp for wp in pending.values() if all(dep in finish for dep in wp["depends"])]
+        if not ready:
+            return None
+        for wp in ready:
+            finish[wp["id"]] = max((finish[d] for d in wp["depends"]), default=0) + wp["weeks"]
+            del pending[wp["id"]]
+    return max(finish.values(), default=0)
+
+
+def compare_team(demand, assignments, weeks):
+    """Compare supplied role allocations; no named people or automatic team choice."""
+    capacity = {}
+    for row in assignments:
+        for week in range(row["start_week"], row["end_week"] + 1):
+            key = (row["role"], week)
+            capacity[key] = capacity.get(key, Decimal(0)) + Decimal(row["fte"])
+    gaps = []
+    for row in demand:
+        missing = Decimal(row["fte"]) - capacity.get((row["role"], row["week"]), Decimal(0))
+        if missing > 0:
+            gaps.append(f"{row['role']}:{row['week']}:{missing}")
+    roles = {role for role, _ in capacity}
+    changes = sum(capacity.get((role, week), Decimal(0)) != capacity.get((role, week - 1), Decimal(0))
+                  for role in roles for week in range(2, weeks + 1))
+    return {"gaps": sorted(gaps), "changes": changes, "fte_weeks": str(sum(capacity.values(), Decimal(0)))}
+
+
+def review_outcome(draft, current_candidate):
+    """Illustrate stale refusal and partial disposition; no human identity checks."""
+    if draft["candidate"] != current_candidate:
+        return "stale"
+    if all(item["disposition"] in {"accepted", "not_applicable"} for item in draft["items"]):
+        return "complete"
+    return "partial"
+
+
+def historical_check_route():
+    """Load only the pure routing function; do not execute the replay or mutate fixtures."""
+    module = ast.parse(REPLAY.read_text(), filename=str(REPLAY))
+    fn = next(node for node in module.body if isinstance(node, ast.FunctionDef) and node.name == "check_route")
+    namespace = {}
+    exec(compile(ast.Module(body=[fn], type_ignores=[]), str(REPLAY), "exec"), namespace)
+    return namespace["check_route"]
+
+
+class RfpShapes(unittest.TestCase):
+    def test_explicit_scenarios_and_independent_expected_findings(self):
+        for case in CASES.values():
+            with self.subTest(case=case["id"]):
+                result = audit(case)
+                self.assertEqual(result["issues"], case["expected"]["issues"])
+                if "unique_effort_days" in case["expected"]:
+                    self.assertEqual(result["unique_effort_days"], case["expected"]["unique_effort_days"])
+
+    def test_shared_wp_is_counted_once_not_per_answer(self):
+        case = CASES["defined_implementation"]
+        self.assertEqual(len(case["answers"]), 2)
+        self.assertEqual(audit(case)["unique_effort_days"], "30")
+        more_answers = copy.deepcopy(case)
+        more_answers["answers"].append({"question": "Q-INT", "wp_refs": ["WP-INT"]})
+        self.assertEqual(audit(more_answers)["unique_effort_days"], "30")
+
+    def test_unknown_implementation_effort_is_not_zero_or_a_complete_total(self):
+        case = CASES["discovery_led"]
+        result = audit(case)
+        self.assertIn("unknown_estimate:WP-IMPL", result["issues"])
+        self.assertIsNone(result["unique_effort_days"])
+
+    def test_requested_team_paid_capacity_not_implied_delivery_outcome(self):
+        case = CASES["team_capacity"]
+        self.assertEqual(len(case["wps"]), 1)
+        self.assertEqual(case["components"], [])
+        days, amount = capacity_amount(case["wps"][0]["capacity"])
+        self.assertEqual(str(days), case["expected"]["capacity_paid_days"])
+        self.assertEqual(str(amount), case["expected"]["capacity_amount"])
+
+    def test_paid_and_productive_days_cannot_be_interchanged_for_fte(self):
+        capacity = CASES["team_capacity"]["wps"][0]["capacity"]
+        paid_days, _ = capacity_amount(capacity)
+        productivity = Decimal("0.8")  # Illustrative assumption, not a rate recommendation.
+        productive_days = paid_days * productivity
+        denominator = Decimal(capacity["paid_working_days_per_fte"]) * productivity
+        self.assertEqual(productive_days / denominator, Decimal("2"))
+        self.assertEqual(paid_days / denominator, Decimal("2.5"))
+
+    def test_billability_is_full_contracted_time_not_productive_capacity(self):
+        case = FIXTURES["billability_case"]
+        billable = Decimal(case["fte"]) * Decimal(case["contracted_working_days_per_fte"])
+        productive = billable * Decimal(case["availability"])
+        shortfall = Decimal(case["outcome_productive_days"]) - productive
+        bill = billable * Decimal(case["client_rate_per_contracted_day"])
+        self.assertEqual(str(billable), case["expected"]["billable_person_days"])
+        self.assertEqual(str(productive), case["expected"]["productive_capacity_person_days"])
+        self.assertEqual(str(shortfall), case["expected"]["productive_shortfall_person_days"])
+        self.assertEqual(str(bill), case["expected"]["client_bill"])
+        self.assertNotEqual(bill, productive * Decimal(case["client_rate_per_contracted_day"]))
+
+    def test_mixed_team_and_outcome_cannot_be_summed_when_relationship_unknown(self):
+        result = audit(CASES["mixed_outcome_and_team"])
+        self.assertIn("unresolved_capacity_relationship", result["issues"])
+        self.assertIsNone(result["unique_effort_days"])
+
+    def test_proposed_enabling_work_requires_rationale_and_review(self):
+        case = copy.deepcopy(CASES["responder_enabling_work"])
+        self.assertIn("proposed_work_pending:WP-PLATFORM", audit(case)["issues"])
+        platform = next(wp for wp in case["wps"] if wp["id"] == "WP-PLATFORM")
+        platform["review"] = "approved"
+        self.assertEqual(audit(case)["unique_effort_days"], "30")
+        platform.pop("rationale")
+        self.assertIn("unexplained_proposed_work:WP-PLATFORM", audit(case)["issues"])
+
+    def test_new_requirement_reopens_scope_and_revision_replaces_old_estimate(self):
+        case = copy.deepcopy(CASES["evolving_scope"])
+        before = audit(case)
+        self.assertEqual(before["issues"], case["expected"]["issues"])
+        self.assertIsNone(before["unique_effort_days"])
+        case["wps"] = [case["approved_revision"]]
+        self.assertEqual(audit(case), case["after_expected"])
+        self.assertNotEqual(audit(case)["unique_effort_days"], "68")
+
+    def test_remove_wp_exposes_missing_solution_and_requirement(self):
+        case = copy.deepcopy(CASES["defined_implementation"])
+        case["wps"] = []
+        result = audit(case)
+        self.assertIn("solution_without_wp:SOL-INT", result["issues"])
+        self.assertIn("uncovered_requirement:REQ-INT", result["issues"])
+        self.assertIsNone(result["unique_effort_days"])
+
+    def test_existing_capability_answer_can_use_evidence_without_a_wp(self):
+        case = copy.deepcopy(CASES["factual_no_work"])
+        self.assertEqual(audit(case)["issues"], [])
+        case["answers"][0]["evidence_refs"] = []
+        self.assertIn("missing_factual_evidence:Q-CERT:REQ-CERT", audit(case)["issues"])
+
+    def test_requested_label_does_not_make_unlinked_work_a_client_request(self):
+        case = copy.deepcopy(CASES["responder_enabling_work"])
+        platform = next(wp for wp in case["wps"] if wp["id"] == "WP-PLATFORM")
+        platform["origin"] = "requested"
+        self.assertIn("unjustified_requested_work:WP-PLATFORM", audit(case)["issues"])
+
+    def test_approved_change_impacts_consumers_and_not_unrelated_answer(self):
+        case = FIXTURES["change_case"]
+        base = copy.deepcopy(case["base_wp"])
+        pending = copy.deepcopy(case["proposal"])
+        self.assertEqual(str(base["days"]), case["expected_old_total"])
+        self.assertEqual(pending["status"], "pending_review")
+        unchanged, no_impacts = apply_proposal(base, pending, "pending", case["dependencies"])
+        self.assertEqual(unchanged, base)
+        self.assertEqual(no_impacts, [])
+        revised, impacts = apply_proposal(base, pending, "approved", case["dependencies"])
+        self.assertEqual(impacts, case["expected_affected"])
+        self.assertTrue(set(case["unrelated"]).isdisjoint(impacts))
+        self.assertEqual(revised["days"], case["expected_new_total"])
+        with self.assertRaises(ValueError):
+            apply_proposal(revised, pending, "approved", case["dependencies"])
+
+    def test_deadline_conflict_is_visible_and_pending_alternative_is_not_baseline(self):
+        case = FIXTURES["deadline_case"]
+        result = finish_weeks(case["work_packages"])
+        self.assertEqual(result, case["expected_weeks"])
+        self.assertEqual(result > case["requested_weeks"], case["expected_deadline_breach"])
+        self.assertEqual(case["alternative_status"], "pending_review")
+        self.assertNotEqual(result, case["proposed_alternative_weeks"])
+
+    def test_delivery_cycle_does_not_produce_a_valid_schedule(self):
+        case = copy.deepcopy(FIXTURES["deadline_case"])
+        case["work_packages"][0]["depends"] = ["WP-BUILD"]
+        self.assertIsNone(finish_weeks(case["work_packages"]))
+
+    def test_team_formation_exposes_continuity_cost_and_skill_tradeoffs(self):
+        case = FIXTURES["team_formation_case"]
+        for option in case["alternatives"]:
+            with self.subTest(alternative=option["id"]):
+                result = compare_team(case["demand"], option["assignments"], case["weeks"])
+                self.assertEqual(result["gaps"], option["expected_gaps"])
+                self.assertEqual(result["changes"], option["expected_changes"])
+                self.assertEqual(result["fte_weeks"], option["expected_fte_weeks"])
+        self.assertEqual(case["decision"], "human_review_required")
+
+    def test_independent_annotation_exposes_unclassified_material_omission(self):
+        case = FIXTURES["missing_evidence_case"]
+        missed = sorted(set(case["annotated_relevant"]) - set(case["selected"]))
+        self.assertEqual(missed, case["expected_missing"])
+        self.assertEqual(missed, case["unclassified"])
+
+    def test_partial_review_is_not_complete_answer_acceptance(self):
+        case = FIXTURES["review_case"]
+        items = {item["aspect"]: item["disposition"] for item in case["items"]}
+        self.assertEqual(items["narrative"], "accepted")
+        self.assertEqual(items["assumption"], "changes_requested")
+        self.assertEqual(items["estimate"], "pending")
+        self.assertEqual(all(v in {"accepted", "not_applicable"} for v in items.values()), case["expected_complete"])
+        self.assertEqual(review_outcome(case, case["candidate"]), "partial")
+
+    def test_review_draft_is_stale_after_candidate_changes(self):
+        case = FIXTURES["review_case"]
+        self.assertEqual(review_outcome(case, "CANDIDATE-2"), "stale")
+
+
+class CurrentContractControls(unittest.TestCase):
+    def test_unreviewed_candidate_requires_check_even_without_explicit_trigger(self):
+        route = historical_check_route()
+        self.assertEqual(route({"baseline": "candidate", "trigger": False}), "check_required")
+
+    def test_missing_and_reviewed_baseline_controls(self):
+        route = historical_check_route()
+        self.assertEqual(route({"baseline": "missing", "trigger": False}), "baseline_required")
+        self.assertEqual(route({"baseline": "reviewed", "trigger": False}), "baseline_reuse")
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

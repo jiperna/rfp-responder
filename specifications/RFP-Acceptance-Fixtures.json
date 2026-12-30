@@ -885,6 +885,11 @@
           "trigger": true
         },
         {
+          "id": "unreviewed_without_trigger",
+          "baseline": "candidate",
+          "trigger": false
+        },
+        {
           "id": "conflict",
           "baseline": "reviewed",
           "trigger": true
@@ -1700,6 +1705,7 @@
       "expected": {
         "routine": "baseline_reuse",
         "new_baseline": "check_required",
+        "unreviewed_without_trigger": "check_required",
         "conflict": "check_required",
         "missing": "baseline_required",
         "blocked": "blocked",

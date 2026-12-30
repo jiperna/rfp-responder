@@ -249,6 +249,8 @@ h=F['F08']
 def check_route(case):
     if case.get('blocker'):return 'blocked'
     if case['baseline']=='missing':return 'baseline_required'
+    if case['baseline']=='candidate':
+        return 'exact_verdict_reuse' if case.get('exact_verdict') else 'check_required'
     if case.get('trigger'):
         return 'exact_verdict_reuse' if case.get('exact_verdict') else 'check_required'
     return 'baseline_reuse' if case['baseline']=='reviewed' else 'check_not_required'
