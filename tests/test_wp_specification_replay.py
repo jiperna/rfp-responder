@@ -123,6 +123,46 @@ def compare_team(demand, assignments, weeks):
     return {"gaps": sorted(gaps), "changes": changes, "fte_weeks": str(sum(capacity.values(), Decimal(0)))}
 
 
+def inventory_annotations_missing(annotations, inventory):
+    """Compare supplied synthetic labels; this is not semantic evaluation."""
+    entries = {item["id"]: item for item in inventory}
+    gaps = []
+    for source in annotations:
+        item = entries.get(source["id"])
+        if item is None:
+            gaps.append(f"missing:{source['id']}")
+            continue
+        if item.get("revision") != source["revision"] or item.get("source_ref") != source["source_ref"]:
+            gaps.append(f"source_or_revision:{source['id']}")
+        for field, value in source["material"].items():
+            if item.get("material", {}).get(field) != value:
+                gaps.append(f"material:{source['id']}:{field}")
+    return sorted(gaps)
+
+
+def planning_batch_gaps(inventory, batches, reconciled, mandatory_refs, budget):
+    """Check explicit IDs and supplied token estimates, not model reasoning."""
+    entries = {item["id"]: item for item in inventory}
+    processed = set()
+    issues = set()
+    for batch in batches:
+        refs = set(batch["context_refs"])
+        processed.update(batch["processed"])
+        for ref in (refs | set(batch["processed"])) - entries.keys():
+            issues.add(f"unknown_ref:{batch['id']}:{ref}")
+        for ref in set(batch["processed"]) - refs:
+            issues.add(f"processed_without_input:{batch['id']}:{ref}")
+        for ref in set(mandatory_refs) - refs:
+            issues.add(f"missing_cross_cutting:{batch['id']}:{ref}")
+        if sum(entries[ref]["estimated_tokens"] for ref in refs if ref in entries) > budget:
+            issues.add(f"budget_exceeded:{batch['id']}")
+    for ref in entries.keys() - processed:
+        issues.add(f"not_processed:{ref}")
+    for ref in entries.keys() - set(reconciled):
+        issues.add(f"not_reconciled:{ref}")
+    return sorted(issues)
+
+
 def review_outcome(draft, current_candidate):
     """Illustrate stale refusal and partial disposition; no human identity checks."""
     if draft["candidate"] != current_candidate:
@@ -304,6 +344,46 @@ class CurrentContractControls(unittest.TestCase):
         route = historical_check_route()
         self.assertEqual(route({"baseline": "missing", "trigger": False}), "baseline_required")
         self.assertEqual(route({"baseline": "reviewed", "trigger": False}), "baseline_reuse")
+
+
+class RequirementInventoryControls(unittest.TestCase):
+    def setUp(self):
+        self.case = copy.deepcopy(FIXTURES["inventory_case"])
+
+    def test_inventory_preserves_independently_annotated_material_labels_and_sources(self):
+        case = self.case
+        self.assertEqual(inventory_annotations_missing(case["reviewed_source_annotations"], case["inventory"]), [])
+        entry = next(item for item in case["inventory"] if item["id"] == "REQ-HIST")
+        del entry["material"]["exception"]
+        self.assertIn("material:REQ-HIST:exception", inventory_annotations_missing(case["reviewed_source_annotations"], case["inventory"]))
+
+    def test_two_bounded_batches_cover_identified_requirements_and_cross_cutting_clause(self):
+        case = self.case
+        self.assertEqual(planning_batch_gaps(case["inventory"], case["batches"], case["reconciled"], case["cross_cutting_refs"], case["batch_budget"]), [])
+        self.assertEqual(len(case["batches"]), 2)
+
+    def test_missing_batch_entry_and_missing_reconciliation_are_distinct(self):
+        case = self.case
+        case["batches"][1]["processed"].remove("REQ-HIST")
+        case["reconciled"].remove("REQ-HIST")
+        gaps = planning_batch_gaps(case["inventory"], case["batches"], case["reconciled"], case["cross_cutting_refs"], case["batch_budget"])
+        self.assertIn("not_processed:REQ-HIST", gaps)
+        self.assertIn("not_reconciled:REQ-HIST", gaps)
+
+    def test_missing_cross_cutting_clause_and_budget_overflow_are_not_silent(self):
+        case = self.case
+        case["batches"][0]["context_refs"].remove("REQ-DATE")
+        gaps = planning_batch_gaps(case["inventory"], case["batches"], case["reconciled"], case["cross_cutting_refs"], case["batch_budget"])
+        self.assertIn("missing_cross_cutting:B-1:REQ-DATE", gaps)
+        case["batches"][0]["context_refs"].extend(["REQ-DATE", "REQ-HIST"])
+        gaps = planning_batch_gaps(case["inventory"], case["batches"], case["reconciled"], case["cross_cutting_refs"], case["batch_budget"])
+        self.assertIn("budget_exceeded:B-1", gaps)
+
+    def test_identified_id_coverage_does_not_prove_all_source_regions_interpreted(self):
+        case = self.case
+        self.assertEqual(planning_batch_gaps(case["inventory"], case["batches"], case["reconciled"], case["cross_cutting_refs"], case["batch_budget"]), [])
+        unprocessed = [ref for ref, status in case["source_regions"].items() if status != "processed"]
+        self.assertEqual(unprocessed, ["ANNEX:p1"])
 
 
 if __name__ == "__main__":

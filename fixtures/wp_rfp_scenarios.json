@@ -654,5 +654,107 @@
     ],
     "decision": "human_review_required",
     "notes": "These are comparable candidate allocations, not evidence that the specified rate, named staff, all task overlaps or the four-week deadline are feasible."
+  },
+  "inventory_case": {
+    "rfp": "Implement two interfaces; retain seven years of history except records the client prohibits transferring; all delivery must finish by week 20. A further annex page has not been interpreted.",
+    "reviewed_source_annotations": [
+      {
+        "id": "REQ-INT",
+        "revision": 1,
+        "source_ref": "RFP:p2",
+        "material": {
+          "quantity": "2 interfaces"
+        }
+      },
+      {
+        "id": "REQ-HIST",
+        "revision": 1,
+        "source_ref": "RFP:p4",
+        "material": {
+          "retention": "7 years",
+          "exception": "exclude prohibited records"
+        }
+      },
+      {
+        "id": "REQ-DATE",
+        "revision": 1,
+        "source_ref": "RFP:p6",
+        "material": {
+          "deadline": "week 20"
+        }
+      }
+    ],
+    "inventory": [
+      {
+        "id": "REQ-INT",
+        "revision": 1,
+        "source_ref": "RFP:p2",
+        "summary": "Implement two interfaces.",
+        "material": {
+          "quantity": "2 interfaces"
+        },
+        "estimated_tokens": 15
+      },
+      {
+        "id": "REQ-HIST",
+        "revision": 1,
+        "source_ref": "RFP:p4",
+        "summary": "Retain seven years of history except prohibited records.",
+        "material": {
+          "retention": "7 years",
+          "exception": "exclude prohibited records"
+        },
+        "estimated_tokens": 18
+      },
+      {
+        "id": "REQ-DATE",
+        "revision": 1,
+        "source_ref": "RFP:p6",
+        "summary": "Complete delivery by week 20.",
+        "material": {
+          "deadline": "week 20"
+        },
+        "estimated_tokens": 10
+      }
+    ],
+    "batch_budget": 30,
+    "cross_cutting_refs": [
+      "REQ-DATE"
+    ],
+    "batches": [
+      {
+        "id": "B-1",
+        "processed": [
+          "REQ-INT"
+        ],
+        "context_refs": [
+          "REQ-INT",
+          "REQ-DATE"
+        ]
+      },
+      {
+        "id": "B-2",
+        "processed": [
+          "REQ-HIST",
+          "REQ-DATE"
+        ],
+        "context_refs": [
+          "REQ-HIST",
+          "REQ-DATE"
+        ]
+      }
+    ],
+    "reconciled": [
+      "REQ-INT",
+      "REQ-HIST",
+      "REQ-DATE"
+    ],
+    "source_regions": {
+      "RFP:p2": "processed",
+      "RFP:p4": "processed",
+      "RFP:p6": "processed",
+      "ANNEX:p1": "uninterpreted"
+    },
+    "notes": "Material annotations and batch dispositions are independently supplied synthetic judgments; matching labels does not prove a model preserved semantics or found all source requirements."
   }
 }
