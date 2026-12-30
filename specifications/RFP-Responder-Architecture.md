@@ -1,7 +1,7 @@
 # Agentic RFP Responder — Solution Architecture
-**Architecture design v0.2 | 30 December 2026**
+**Architecture design v0.3 | 30 December 2026**
 
-**Companion to:** RFP-Responder-Specification.md v0.19 and RFP-Responder-LLD.md v0.6
+**Companion to:** RFP-Responder-Specification.md v0.20 and RFP-Responder-LLD.md v0.7
 
 **Status:** Agreed architectural direction; implementation defaults and Dagu/Claude Code bindings subject to Phase 0 runtime validation.
 
@@ -269,9 +269,13 @@ No cross-bid knowledge reuse, managed skill lifecycle or automatic promotion fro
 
 ## 8. Delivery and commercial architecture
 
-The answer may propose work and role-level effort with assumptions, maturity, ranges and dependencies. Several answers can reference one canonical WP; do not aggregate answer-level estimates as independent work. Record discovery objectives/decision gates and distinguish effort, duration, capacity and FTE. Do not equate business definitions left for delivery with bounded scope.
+The initial solution direction leads to a provisional WP register covering all proposed delivery, including discovery, definition and build. WPs link to solution components and client requirements, carry intended deliverables or explicit unknowns, framing assumptions, early role effort or unknowns, and dependencies. They are the canonical model for proposed work and its estimate; responder-proposed work not explicitly requested is identified and explained. Deliverables can support fixed-price acceptance/billing when contractually applicable and may be informational under other models. A broad WP may be estimated as a whole; detailed breakdown is optional.
 
-Consolidate WPs and assumptions under reviewed authority. The delivery module calculates a deterministic bid-level schedule, role staffing and capacity warnings using dependencies and calendars. The commercial module applies rate/pricing policy, conditional or optional scope, costs and margin. Publish a coherent scenario from matching input fingerprints; keep numeric estimate distinct from qualification/commitment eligibility. Changed assumptions, new design or client clarification can invalidate a scenario or require authority reassessment even when numeric inputs are unchanged.
+For a pure staff-augmentation request, classification and planning use one team-capacity WP for the requested roles, allocation and period, with calendar assumptions, effort or explicit unknowns and provision of the team as its intended deliverable. No outcome or technical solution is invented. A mixed request can include outcome and team WPs; avoid double counting and assess whether requested staffing supports the outcome during delivery planning.
+
+Each section/question is a completeness pass over the current solution and relevant WPs: an answer can propose refinement, missing work or a design change, reviewed and propagated through the existing worklist. Factual answers may rely on direct evidence and have no delivery work. Several answers can reference one canonical WP; do not aggregate answer-level estimates as independent work. Record discovery objectives/decision gates and distinguish effort, duration, capacity and FTE. Do not equate business definitions left for delivery with bounded scope.
+
+Consolidate WPs and assumptions under reviewed authority. Capture deadlines and resource constraints and flag apparent conflicts early; the delivery module assesses schedule feasibility using WP dependencies, effort, capacity and calendars. Infeasibility can trigger an authorised solution/delivery alternative or qualification and targeted re-entry. The commercial module applies rate/pricing policy, conditional or optional scope, costs and margin to the reconciled basis. Publish a coherent scenario from matching input fingerprints; keep numeric estimate distinct from qualification/commitment eligibility. Changed assumptions, new design or client clarification can invalidate a scenario or require authority reassessment even when numeric inputs are unchanged.
 
 Final narrative and export reference the approved immutable baseline only. A complete answer list or computable conditional price is not proof of a supportable fixed-price offer. If client approvals, rework and undefined requirements create unbounded or ineffective qualifications, the system must flag the incompatibility and obtain human disposition; no-bid preserves residual work without forcing fictitious completion.
 
@@ -314,4 +318,4 @@ The earlier Meridian walkthrough and fixed-price undefined transformation case a
 
 Do not build enterprise multi-tenancy, automated full-text or similarity retrieval, cross-bid reusable knowledge or skill lifecycle management, graph/vector infrastructure, a distributed scheduler, rich collaborative editing, autonomous approval, fine-tuning or full execution of the future client project. The design prioritises a small complete system that can generate, challenge, revise and improve a bid under human control.
 
-**Normative cross-references:** functional specification v0.19 §§3–4 (architecture and storage), §§5–7 (intake, context, task and answer contracts), §8 (feedback/learning), §9 (dependency and readiness), §§10–12 (delivery/commercial), §13 (orchestration interfaces), §14 (human interaction), §16 (acceptance and worked cases), §17 (Phase 0 and MVP); subordinate implementation design: LLD v0.6. No live integration, token efficiency or runtime security claim is made by this design.
+**Normative cross-references:** functional specification v0.20 §§3–4 (architecture and storage), §§5–7 (intake, context, task and answer contracts), §8 (feedback/learning), §9 (dependency and readiness), §§10–12 (delivery/commercial), §13 (orchestration interfaces), §14 (human interaction), §16 (acceptance and worked cases), §17 (Phase 0 and MVP); subordinate implementation design: LLD v0.7. No live integration, token efficiency or runtime security claim is made by this design.
