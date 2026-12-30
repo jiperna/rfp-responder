@@ -153,8 +153,9 @@ Dagu controls the MVP Generate and Revise workflow families, approval workflows 
 
 ```mermaid
 flowchart TD
-    I[Intake, interpret, profile] --> P[Assess commitments and approve initial plan]
-    P --> Q[Query next eligible operation]
+    I[Intake, interpret, profile and adversarial intake review] -->|"reviewed intake available"| D[Propose initial solution and WPs]
+    D -->|"initial plan reviewed"| P[Assess commitments and obtain human disposition]
+    P -->|"detailed work authorised"| Q[Query next eligible operation]
     Q -->|Scope| S[Scope pass: query next eligible member]
     S --> T[Prepare / conditional context check / invoke / review]
     T --> U[Publish or stage approval / yield]
@@ -170,7 +171,7 @@ flowchart TD
     Q -->|Authorised no-bid| N[Stop bid dispatch and fence late writes]
 ```
 
-The graph is conceptual, not deployable Dagu YAML. Each repeated child queries current readiness **inside** its iteration. The controller branches on typed output, not on model-generated commands or a one-time static array. The application computes eligibility/FIFO; Dagu decides when to call the query and dispatch, handles repeat bounds and invokes the child. At blocked-only state it yields instead of polling. An empty list requires final readiness checks. No-bid is a valid separately authorised terminal disposition.
+The specification §5.2 walkthrough provides the detailed end-to-end diagram, review triggers, feedback handoffs and examples. The graph is conceptual, not deployable Dagu YAML. Each repeated child queries current readiness **inside** its iteration. The controller branches on typed output, not on model-generated commands or a one-time static array. The application computes eligibility/FIFO; Dagu decides when to call the query and dispatch, handles repeat bounds and invokes the child. At blocked-only state it yields instead of polling. An empty list requires final readiness checks. No-bid is a valid separately authorised terminal disposition.
 
 Use a separate asynchronous Dagu approval run (or tested equivalent) for nonblocking dependent review, so a synchronously waiting child cannot prevent the outer loop from advancing. This is a PoC hypothesis. The application persists approval request and blocker before Dagu enqueues; run identity is correlated and duplicate launches reconciled. A rejected gate may terminate its own workflow, so explicit decision/status reconciliation is required. Human-triggered Dagu re-entry is sufficient for MVP.
 

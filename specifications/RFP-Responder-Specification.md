@@ -27,7 +27,7 @@ Dagu is the sole workflow execution controller for MVP Generate and Revise, with
 ### Reader tips
 
 - For the product vision, target users, value, success metrics and product scope, start with §0 (PRD); for the detailed product boundary and principles, read §§1–3 and §17. Sections 3.1–3.3 are the integrated solution architecture, §4 defines storage/publication, §13 the execution interfaces, and §14 the reviewer workspace and human-input contracts.
-- For the business workflow, uncertainty and context selection, read §§5–8. §5.1.1 distinguishes source conversion from AI interpretation; §6.3 is the definitive catalogue and execution contract: 13 MVP tasks plus two deferred learning tasks.
+- For the business workflow, uncertainty and context selection, read §§5–8. The end-to-end walkthrough and labelled feedback diagram follow §5.2; §5.1.1 distinguishes source conversion from AI interpretation; §6.3 is the definitive catalogue and execution contract: 13 MVP tasks plus two deferred learning tasks.
 - For the single worklist and change propagation, read §§9.3–9.4; §13 defines the canonical orchestration sequence, Dagu-owned loops and typed handoff contracts, including approval/yield, controller fencing and publication receipts. §16.3 replays both cases at that boundary; the Phase 0 PoC checklist (§17) records the runtime tests still to be performed.
 - For estimation, FTE, delivery and commercials, read §§10–12.
 - For concrete examples rather than abstract rules, read §16.1 (regional onboarding/change and learning) and §16.2 (fixed-price transformation with undefined scope, client approvals and no-bid), alongside §16 (tests).
@@ -694,6 +694,128 @@ Steps 2–6 may repeat from any material new finding, client response or human c
 Detailed section/question processing is a second pass over RFP coverage using the current solution, relevant WPs, assumptions and evidence. It can expose omitted work, refine an estimate or WP, or propose a solution change; authorised changes propagate to affected WPs and answers through the existing worklist. Questions about existing capabilities or facts may have no WP and use direct evidence. Record known deadlines and resource constraints and flag apparent conflicts early without claiming schedule feasibility. Delivery planning subsequently assesses WP effort, dependencies, capacity and deadlines; infeasibility may lead to a human-authorised solution/delivery alternative or qualification and targeted re-entry. Costing uses the reconciled WP and scenario basis; neither a schedule nor a calculable cost alone authorises a commitment.
 
 For outcome-based work, estimate productive effort by role/skill before forming a team. First produce an initial dependency-based plan and role demand by period; then form a role-based delivery team and allocations against that plan. The delivery owner balances continuity of team membership against deadline, required skills, capacity and cost, reviews gaps and short assignments, and may revise the plan or propose a solution/WP change. A client-requested staff-augmentation team is an input constraint, not a team inferred from the outcome plan. In a mixed request for an outcome and an additional team, assume the team is for separate work unless the RFP establishes otherwise or the bid team explicitly proposes an allocation to the outcome. Record that basis as an assumption, not a client fact; where wording is materially ambiguous or conflicts with the proposed basis, seek clarification or record an explicit assumption for review. During team formation record any allocation to outcome work and resolve its impact on capacity and cost; an unresolved material relationship is not a complete combined basis. Cost the reconciled team/time and work basis only after this assessment.
+
+#### End-to-end flow, reviews and feedback
+
+This walkthrough explains how the stages above work together in the MVP. It is a reading guide to the task contracts in §6.3, the human review rules in §7.2.1 and the operation inventory in §13.1; it does not add an approval, agent, queue or task contract. The diagram shows the usual route and the material return paths, not a requirement to execute every optional reviewer on every item. The labels on the arrows state what causes the transition.
+
+```mermaid
+flowchart TD
+    SRC[Register and convert original sources]
+    EX[AI-01: interpret source batches]
+    PROF[AI-02: propose profile and section/topic seeds]
+    INREV[AI-15: challenge intake against original sources]
+    IH[Human: resolve material intake findings and review seeds]
+    SUP[Interpret and review supporting source batches]
+    SOL[AI-04: propose initial solution]
+    WP[AI-05: propose sections, questions and WPs]
+    PLANREV[Code checks and human: review solution and plan]
+    EARLY[AI-03: assess initial proposal against client terms]
+    START[Human: decide whether and how to proceed]
+    CTX[AI-06: prepare or refresh section context]
+    CTXREV[AI-07: adversarial context check]
+    CTXH[Human: review context and findings]
+    ANS[AI-08: prepare answer package]
+    STRUCT[Code: check structure, refs and current base]
+    REVIEW[AI-09: independent answer review when applicable]
+    ANSH[Human: review complete answer package]
+    SCOPE[Consolidate section and disposition its members]
+    DELIVERY[Reconcile WPs; plan dependencies, demand and team]
+    COST[Calculate cost and price from the same scenario]
+    FEAS[AI-03: reassess commitments against the scenario]
+    COMH[Human: review feasibility and commercial treatment]
+    NARR[AI-12: prepare consolidated narrative]
+    FINAL[Final reconciliation and required human approvals]
+    EXPORT[Publish and export approved baseline]
+    FEEDBACK[Record finding and route relevant feedback]
+    DECIDE[Human owner: decide material change, uncertainty or dispute]
+    IMPACT[Publish authorised change; identify affected work]
+    PAUSE[Pause or authorised no-bid]
+
+    SRC -->|"readable source and anchors available"| EX
+    EX -->|"primary RFP interpreted"| PROF
+    PROF -->|"candidate interpretation and seeds ready"| INREV
+    INREV -->|"finding or uncertainty"| FEEDBACK
+    INREV -->|"review completed; findings presented"| IH
+    IH -->|"seeds reviewed; material issues dispositioned"| SUP
+    SUP -->|"supporting batches interpreted and AI-15 reviewed"| SOL
+    SUP -->|"intake finding or source gap"| FEEDBACK
+    SOL -->|"initial solution candidate available"| WP
+    WP -->|"initial sections and WP candidates available"| PLANREV
+    PLANREV -->|"initial direction and plan authorised"| EARLY
+    PLANREV -->|"automatic check fails or human requests revision"| FEEDBACK
+    EARLY -->|"assessment and open exposures available"| START
+    START -->|"ordinary or bounded diagnostic work authorised"| CTX
+    START -->|"pause or no-bid authorised"| PAUSE
+    START -->|"revised solution or WP requested"| FEEDBACK
+    CTX -->|"candidate baseline and evidence prepared"| CTXREV
+    CTXREV -->|"check complete; findings presented"| CTXH
+    CTXREV -->|"omission, conflict or insufficient evidence"| FEEDBACK
+    CTXH -->|"baseline reviewed and permitted for this purpose"| ANS
+    CTXH -->|"human requests context correction"| FEEDBACK
+    ANS -->|"candidate answer and delivery impact produced"| STRUCT
+    STRUCT -->|"structural check fails or base is stale"| FEEDBACK
+    STRUCT -->|"checks pass; AI review required or selected"| REVIEW
+    STRUCT -->|"checks pass; AI review not required"| ANSH
+    REVIEW -->|"review findings available"| ANSH
+    REVIEW -->|"unsupported claim, omission or other issue"| FEEDBACK
+    ANSH -->|"required package dispositions complete"| SCOPE
+    ANSH -->|"human requests correction or material change"| FEEDBACK
+    SCOPE -->|"another question can reuse reviewed context"| ANS
+    SCOPE -->|"new section or shared context needs preparation"| CTX
+    SCOPE -->|"relevant upstream work ready for planning"| DELIVERY
+    DELIVERY -->|"reconciled plan and staffing basis eligible"| COST
+    DELIVERY -->|"deadline, skill, capacity or dependency conflict"| FEEDBACK
+    COST -->|"consistent scenario calculated or explicit gaps retained"| FEAS
+    FEAS -->|"assessment and scenario available"| COMH
+    COMH -->|"eligible scenario and qualifications reviewed"| NARR
+    COMH -->|"solution, plan or commercial revision requested"| FEEDBACK
+    COMH -->|"pause or no-bid authorised"| PAUSE
+    NARR -->|"narrative reviewed with underlying scenario"| FINAL
+    FINAL -->|"exact eligible baseline approved"| EXPORT
+    FINAL -->|"reconciliation or human review finds a defect"| FEEDBACK
+    FEEDBACK -->|"local repair permitted; route existing task"| ANS
+    FEEDBACK -->|"context-only correction; refresh and review"| CTX
+    FEEDBACK -->|"source conversion needs correction"| SRC
+    FEEDBACK -->|"source interpretation or mapping needs correction"| EX
+    FEEDBACK -->|"engagement profile or seed needs reconsideration"| PROF
+    FEEDBACK -->|"material decision, dispute or unclear impact"| DECIDE
+    DECIDE -->|"owner requests solution reconsideration"| SOL
+    DECIDE -->|"owner requests WP or estimate reconsideration"| WP
+    DECIDE -->|"owner authorises current-bid correction"| IMPACT
+    DECIDE -->|"pause or no-bid authorised"| PAUSE
+    IMPACT -->|"shared section context needs refresh"| CTX
+    IMPACT -->|"answer affected; current context still valid"| ANS
+    IMPACT -->|"delivery or commercial basis changed"| DELIVERY
+```
+
+**How to read the return paths.** An arrow into `Record finding` does not mean that the failed artifact was approved or changed. Code, AI-15, AI-07, AI-09 and a human can each report a finding. Dagu uses the existing operations to route it: a permitted local repair can be proposed without first obtaining a new material business decision, while a material scope, solution, estimate, assumption or commitment change follows its existing human authority. An uncertain or disputed impact is sent to the responsible human. A task may stage a correction; it cannot make a material decision effective. Once an authorised change is published, the application identifies affected records and returns them to the same scope worklist. A previously accepted answer is reconsidered if affected; it is not automatically rewritten. Unrelated ready work can continue where its prerequisites and purpose permit.
+
+A failed check can also yield a **blocker**, rather than an immediate repair: missing or inaccessible mandatory evidence, a budget that cannot hold required evidence, an unresolved conflict, an exhausted retry limit or missing authority is recorded with its owner and disposition. The affected acceptance or commitment stays blocked; a specifically authorised diagnostic draft can proceed only within its stated limits. The human can request clarification, accept an eligible qualification, pause or choose no-bid. A human no-bid decision can occur earlier than shown. For clarity, the diagram omits repeated arrows to pause and from each intermediate human gate back to feedback; these rules apply throughout the flow.
+
+**1. Intake: interpret and challenge the original RFP.** Code registers and converts the primary RFP, retaining the original source and location anchors; conversion gaps are not treated as empty content. AI-01 interprets bounded source batches. AI-02 uses the initial interpretation to propose the engagement profile and provisional sections/topics. AI-15 independently compares each original batch with those candidates, looking for missing or distorted requirements, lost conditions and incorrect mappings. Human review dispositions material findings and approves the seeds needed for supporting-document classification. Supporting documents are then interpreted and reviewed in bounded batches under the same principle. If a finding concerns conversion, correct or obtain the source representation first; if it concerns interpretation or classification, route the evidence to AI-01 or AI-02. Do not silently publish an unreviewed correction or infer that a clean AI review proves completeness.
+
+**2. Initial solution and work packages: turn the RFP into a delivery proposal.** AI-04 proposes the business and technical direction at the level supported by the evidence, including discovery or definition where needed. AI-05 uses that direction and the identified requirement inventory to propose the response structure and WPs. A WP can cover software, discovery, definition or another delivery activity; it records its purpose, intended deliverable or unknown, relevant assumptions, dependencies and indicative role effort or unknown. Code checks explicit coverage, references and prerequisite consistency; the human reviews the solution direction, meaningful WP cuts, scope, estimate basis and gaps. A missing requirement, overlapping WP or unsupported estimate becomes feedback to AI-04 and/or AI-05. The proposed correction follows the same plan and authority rules as the original; no feedback-specific agent or output schema is introduced.
+
+After the initial solution and WP plan are reviewed, AI-03 assesses the proposed approach against the client terms. The human decides whether detailed response work may proceed, be limited to a diagnostic purpose, pause or stop. This is a preliminary assessment: an approved initial plan does not establish a feasible schedule, price or final commitment. For pure staff augmentation, the plan can be a single capacity WP and does not invent an outcome or technical design.
+
+**3. Section context: review the evidence before reusing it.** For a ready section, code selects authorised, current evidence and AI-06 proposes a compact baseline. AI-07 challenges a new or changed baseline before human review. A full review considers a new baseline or broad/uncertain change; a targeted review can use a smaller context and an approved cheaper model or budget for a local change, provided it includes the changed passage, relevant surrounding context, feedback and original evidence. If the check or human finds a missing condition, misstatement or conflict, the finding returns to the appropriate source/mapping correction or AI-06 refresh and is reviewed again as applicable. Unknown impact, insufficient mandatory evidence or budget overflow expands the review or escalates; it is not a pass. A reviewed baseline is reused for ordinary questions until a relevant change requires reconsideration. AI-07 cannot discover evidence absent from what it is given; AI-15 addresses intake separately, without making completeness certain.
+
+**4. Questions: answer from the evolving solution and WPs.** For each ready question, AI-08 receives its exact requirement, the reviewed baseline, relevant source evidence, solution, WPs and assumptions. It produces an answer candidate and its declared coverage, evidence, assumptions, design contribution and delivery impact: reuse a WP, propose a new WP or revision, state no incremental work with a reason, or report unknown impact. Code rejects invalid structure, missing required references or an incompatible base and can route a bounded repair. AI-09 independently reviews the candidate when policy or the case calls for it. Regardless of an AI pass, a human reviews every applicable part of the complete answer package before acceptance, including the estimate or assumption consequences. The reviewer can accept compatible parts, request specific changes or leave parts pending; partial acceptance is not approval of the whole answer.
+
+A question can reveal that the earlier interpretation, context, solution or WP was incomplete. Capture that observation as feedback with its source and target; route it to the relevant earlier task. Until the proposed material change is reviewed and published, the existing authorised record remains the current basis and affected claims remain pending or explicitly conditional. The human may permit an independent draft using a reviewed provisional record, but a pending candidate is not silently treated as an approved commitment. After publication, reconsider affected answers and preserve an unchanged answer only with an appropriate review or no-effect disposition.
+
+**5. Delivery, teams and costing: test the proposal as one scenario.** Once the relevant work is ready, consolidate the canonical WPs; use AI-11 only where semantic reconciliation is needed and the delivery owner reviews material estimate changes. Calculate an initial dependency-based plan and role/skill demand from productive effort, then form and review a team against that plan, considering continuity, skills, capacity and dates. A client-requested additional team is treated under the reviewed separate-work assumption unless it is explicitly allocated to outcome work. Convert outcome effort to contracted time using the reviewed availability assumption; do not discount the billable time in a pure staff-augmentation request. Cost the reconciled team/time and work basis once, using the same scenario inputs and applicable rate units.
+
+A missed deadline, skill gap, unknown estimate or commercial conflict is a finding, not an instruction to silently reduce scope or increase staffing. The human reviews viable alternatives. A material solution or WP change returns to AI-04/AI-05 with the relevant constraints and normal approvals; affected answers and derived scenarios are reconsidered. AI-03 then assesses the calculated scenario and relevant client terms. A calculable number alone does not establish that the commitments or qualifications are eligible.
+
+**6. Consolidated proposal and final review.** When its scenario and accepted underlying inputs are eligible for the intended purpose, AI-12 prepares the consolidated narrative through the normal member flow. Code reconciles the required artifacts, revisions and numerical references; AI-09 or a human performs targeted final semantic review, and the authorised owners make the required decisions on the exact baseline. A failed final check or requested correction returns a finding to the same routing process. Only an eligible approved baseline is exported; submission remains a human action. An authorised no-bid preserves the residual work and stops bid execution without pretending the proposal is complete.
+
+**What travels back as feedback.** The common feedback record carries the observation, origin, exact target and revision, supporting source/evidence, owner and status; it links the original candidate and manifest when needed, plus the current applicable base and relevant constraints. The receiving task gets only the feedback and artifacts relevant to its existing purpose: for example, AI-01 receives the source passage and interpretation being challenged; AI-04 receives the affected design and constraints; AI-05 receives the relevant requirements, solution, WP/plan revisions and estimate basis; AI-06 receives the context and evidence; AI-08 receives the answer and current authorised basis. Feedback is an observation to assess, not a command, approved change or automatic client clarification. A finding against an older revision must be explicitly checked or rebound against the current base. Record the review decision, resulting candidate and publication/disposition so reviewers can trace why a change occurred.
+
+**Worked return path A — a question exposes a third interface already in the RFP.** Initial intake and the integration WP describe two interfaces. While answering a later question from the same original RFP, AI-08 notices wording that suggests a third. The question and its original source anchor enter the feedback record; no new client clarification is assumed. The reviewer assesses the evidence. If the source was misinterpreted, AI-01 reconsiders that source under its normal contract; AI-04 reassesses the solution if needed; AI-05 proposes the affected WP, assumption and estimate changes. The appropriate human reviewers accept, request revision or reject each material proposal. When an authorised revision is published, the affected section contexts, answers and delivery/commercial scenario are reconsidered through the existing worklist. If the wording does not establish a third interface, the finding is resolved or remains an explicit uncertainty; the system does not manufacture one.
+
+**Worked return path B — delivery planning cannot meet the requested date.** The WP estimates and dependencies produce a preliminary plan that exceeds the RFP deadline. The delivery owner considers team capacity, skills, continuity and feasible alternatives. If an alternative requires changing the solution or WP scope, the schedule finding and the date/skill constraints are supplied as feedback to AI-04/AI-05; their candidates go through normal review. Once an alternative is authorised, affected question responses and WPs are reconsidered, the plan and price are recalculated from one current scenario, and AI-03 reassesses the commitment. A later date or reduced scope remains a proposal or qualification unless the relevant client terms and authority establish otherwise. If no eligible approach is supported, the human pauses, seeks clarification or authorises no-bid.
 
 ### 5.2.1 Compact RFP profile and engagement classification (bootstrap contract)
 
@@ -1589,7 +1711,7 @@ The initial OP-2.7 human disposition must permit ordinary or explicitly limited 
 | OP-3.7 | Human: section review checkpoint; review every outstanding answer package and approve material decisions | Complete member packages, prior component decisions, assumption/design/WP/estimate/dependency refs and findings | Exact per-member/component dispositions, authorised compatible approvals or correction/blocker; OP-3.8/OP-X or replan; no scope acknowledgement without complete required human reviews |
 | OP-3.8 | Code: publish state/acknowledge generation | Member dispositions and approved changes, frozen/current inputs | Atomic scope state, reviewed *actual* generation only if complete, merge impacts and rebuild/verify index; yield blocked/incomplete scope without false closure; OP-3.1 |
 
-If a member has review-only/no-effect disposition, execute only the required structural/semantic review (AI-06 or AI-09 where needed) and record actual inputs/evidence; no automatic main-model regeneration. A changed input mid-pass stays pending unless every applicable member has explicitly been reviewed against it. Early material findings can re-enter OP-1.4/1.5/2.1/2.2 without waiting for all scope members. Review/repair operations and conditional AI-07 use the same shared runner for all agentic purposes, not just OP-3.5. Candidate publication is not reviewed acceptance. Queue state is derived from the scope register, never a frozen list of section IDs.
+If a member has review-only/no-effect disposition, execute only the required structural/semantic review (AI-06 or AI-09 where needed) and record actual inputs/evidence; no automatic main-model regeneration. A changed input mid-pass stays pending unless every applicable member has explicitly been reviewed against it. Early material findings can re-enter intake, OP-2.1/2.2 or the applicable commitment assessment without waiting for all scope members. Review/repair operations and conditional AI-07 use the same shared runner for all agentic purposes, not just OP-3.5. Candidate publication is not reviewed acceptance. Queue state is derived from the scope register, never a frozen list of section IDs.
 
 **Stage 4 — Consolidation, calculation and feasibility (eligible upstream inputs; may occur before downstream scope drain)**
 
