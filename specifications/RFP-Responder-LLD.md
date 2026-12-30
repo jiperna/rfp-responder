@@ -1,17 +1,17 @@
 # Agentic RFP Responder — Low-Level Design
 
-**Version:** 0.15 — adversarial section context review
+**Version:** 0.16 — independent intake review
 
 **Date:** 30 December 2026
 
 **Status:** Proposed implementation decisions for review; Phase 0 PoCs and implementation not executed  
-**Governing specification:** RFP-Responder-Specification.md, v0.28
+**Governing specification:** RFP-Responder-Specification.md, v0.29
 
-**Acceptance baseline:** specification v0.28 §§16.6–16.14 and revised AC-142/150; prior fixture/replay suite (schema 2) is historical pending adaptation; 157 AC anchors, 14 PoCs. PT-01–10, ET-01–08, AN-01–07, RB-01–05, IP-01–04, EB-01–05 and FC-01–06, and CB-01–04 specify expected behavior; actual semantic, human, contractual and runtime acceptance remains unexecuted.
+**Acceptance baseline:** specification v0.29 §§16.6–16.15 and revised AC-142/150; prior fixture/replay suite (schema 2) is historical pending adaptation; 157 AC anchors, 14 PoCs. PT-01–10, ET-01–08, AN-01–07, RB-01–05, IP-01–04, EB-01–05 and FC-01–06, and CB-01–04, and IR-01–04 specify expected behavior; actual semantic, human, contractual and runtime acceptance remains unexecuted.
 
 ## 0. Authority and purpose
 
-The high-level specification remains authoritative for product requirements, functional behavior, architecture boundaries, MVP scope and acceptance outcomes. This LLD is subordinate: it defines concrete engineering decisions, data representations, state transitions, algorithms, interfaces and initial configuration from which the MVP can be built. It does not redefine the PRD or expand the scope. A conflict with v0.28 requires an explicit design decision before altering behavior.
+The high-level specification remains authoritative for product requirements, functional behavior, architecture boundaries, MVP scope and acceptance outcomes. This LLD is subordinate: it defines concrete engineering decisions, data representations, state transitions, algorithms, interfaces and initial configuration from which the MVP can be built. It does not redefine the PRD or expand the scope. A conflict with v0.29 requires an explicit design decision before altering behavior.
 
 Use this LLD alongside the specification and its acceptance fixtures. Update only the LLD for implementation choices; update the high-level specification only when a requirement or architectural contract genuinely changes. Executable schemas, task configurations, workflows and tests will be checked into the implementation repository and versioned; do not copy all implementation source into both specifications.
 
@@ -19,7 +19,7 @@ Use this LLD alongside the specification and its acceptance fixtures. Update onl
 - **PoC-dependent** means candidate design whose runtime capability must be demonstrated. No untested Dagu/Claude flags, authentication or license assumptions may become mandatory integration dependencies.
 - **Open** means a decision or executable artifact remains to be produced; do not declare it tested.
 
-This is a starting LLD, not a fully build-ready schema package or working application. It addresses the remaining implementation readiness gaps from v0.28: context algorithm, task bindings, state transitions, operation contracts, representative corpus, build sequence, runtime proof and consolidated review interaction. The 14 agentic task IDs are logical contracts, not separately deployed services or a mandatory chain of calls.
+This is a starting LLD, not a fully build-ready schema package or working application. It addresses the remaining implementation readiness gaps from v0.29: context algorithm, task bindings, state transitions, operation contracts, representative corpus, build sequence, runtime proof and consolidated review interaction. The 15 agentic task IDs are logical contracts, not separately deployed services or a mandatory chain of calls.
 
 ### 0.1 Traceability
 
@@ -197,14 +197,16 @@ Initial physical fragmenting policy (provisional values for calibration):
 - Natural heading/page/page range/table row-group boundaries; retain adjacent links. Split only if necessary to meet bounded interpretation/synthesis payload; preserve exact offsets and physical continuity. No mandatory fine-grained chunk target.
 - Oversized unsplittable/material unreadable → flag for manual conversion/review, not silent truncation.
 - Allocate stable fragment identity per source revision + anchor/span + hash in staging; duplicate identical conversion reuses ID. Corrected/new source revision records supersession/anchor mapping where known, does not overwrite prior refs.
-- Batch AI-01 payloads (~8,000 estimated context tokens). Complete primary RFP batch interpretation dispositions and publish provisional profile/sections/topics before supporting-document interpretation. A partially read RFP is not a completed seed profile. Intake gap authority may pause or permit limited work. Dagu controls batch iteration.
+- Batch AI-01 payloads (~8,000 estimated context tokens). Complete primary RFP batch interpretation and AI-15 review dispositions, and publish reviewed provisional profile/sections/topics before supporting-document interpretation. Review each supporting batch with AI-15. A partially read or materially unresolved RFP is not a completed seed profile. Intake gap authority may pause or permit limited work. Dagu controls batch iteration.
 - Code merges structured candidates and checked anchors/refs. Duplicate conflicting payload at same ref/rev rejects. Semantic requirement extraction and relevance are AI/human judgments, not parser outputs.
 
 For initial estimated budgets use ceil(UTF-8 byte length / 3), plus configurable overhead; this is deliberately conservative-looking heuristic, **not guaranteed model token upper bound**. Calibrate with observed actual CLI usage by language/format; if inadequate lower size limits or choose vetted compatible tokenizer. Also cap bytes, calls and provider-safe limits independently. Distinguish estimated from observed usage.
 
 ### 3.2 Classification
 
-Dagu: OP-1.1 convert primary RFP → AI-01 interpret bounded batches → AI-02 provisional profile, response section IDs and bid-local business tags → same intake for client and responder supporting documents/knowledge → reviewed refinement → AI-03 feasibility → OP-2 plan. No supporting classification before seeds except explicitly registered bootstrap mandate. Reuse classification in extraction, no additional model call per page or question.
+Dagu: OP-1.1 convert primary RFP → AI-01 interpret bounded batches → AI-02 provisional profile, response section IDs and bid-local business tags → OP-1.4a AI-15 adversarial review of primary batches and seeds, human disposition of findings and required authority → AI-01 interpretation and AI-15 review of supporting batches → reviewed refinement → AI-03 feasibility → OP-2 plan. No supporting classification before reviewed seeds except explicitly registered bootstrap mandate. Classification remains in extraction; AI-15 is a separate bounded batch-review task, not a call per page or question.
+
+AI-15 uses its own task definition, prompt, context recipe, model profile and output schema. Pin original source representation/anchors and coverage, candidate AI-01 extraction, fragment classifications (including unclassified), and current AI-02 profile/seeds where applicable. Compare the source with the interpretation and mappings adversarially; return evidence-linked omission, distortion, lost condition, missing or incorrect mapping and uncertainty findings. The common feedback mechanism routes findings to AI-01/02 with exact bases and existing human authority; AI-15 cannot change records or approve itself. The reviewer sees findings and required decisions with full source access, not an obligatory manual re-reading of every clean batch. Review coverage records preserve exact source/candidate revisions, required batch status and gaps; split/broaden or escalate missing evidence, cross-batch uncertainty and budget overflow. A clean verdict is not a completeness guarantee. Actual model/profile, output schema and budget are configured and measured, not assumed; AI-09 continues its existing answer/plan/final review.
 
 Only two retrieval dimensions: business topic IDs local to RFP and potential candidate response-section IDs, each zero or more. Normalize within bid (NFKC/casefold/whitespace; stable generated ID with editable label); duplicates/disagreements reviewed, no alias or shared taxonomy engine. No information-type or generic applicability field on fragment classification. Canonical requirement/fact/decision types and business scopes remain. Use natural headings/pages/page ranges/table blocks, split only for size and preserve neighbors.
 
@@ -370,7 +372,7 @@ Shared configured definitions resolve named prompt, required/conditional skills,
 
 Feedback is optional context supported by the existing task binding and manifest, not a new task contract. Include relevant observation, exact target/revision, supporting evidence, current approved changes and original candidate/manifest when needed. Preserve feedback origin and historical target separately from the current input base; require explicit compatibility/rebind or refusal before applying a stale proposed change. Task output, permissions and human review remain unchanged, and feedback has no independent authority. AI-04/05/08 perform their ordinary solution/planning/answer responsibilities with that context. No full prior conversation or unrelated artifact is loaded by default; mandatory evidence still applies.
 
-Use the task-specific feedback context examples in specification §6.3 to resolve the existing recipe: source/anchor and extraction for AI-01; profile/source for AI-02; clauses/assessment/scenario for AI-03; solution, plan, baseline or answer refs for AI-04–06/08; review target/manifest/evidence for AI-07/09; scope, WP or narrative refs for AI-10–12; failure, candidate and replay/control refs for AI-13/14. These are selection hints under the existing common feedback schema, not mandatory fields or independent agents per example. Missing optional evidence is explicit; mandatory task inputs and access rules still apply. An accepted correction is supplied to AI-13 if available but is not required to start diagnosis. AI-07/09/14 assess prior feedback only when normally invoked, without treating it as authoritative, recursively reviewing review, changing evaluation criteria or promoting a proposal.
+Use the task-specific feedback context examples in specification §6.3 to resolve the existing recipe: source/anchor and extraction for AI-01; profile/source for AI-02; clauses/assessment/scenario for AI-03; solution, plan, baseline or answer refs for AI-04–06/08; review target/manifest/evidence for AI-07/09 and source batch/extraction/mappings for AI-15; scope, WP or narrative refs for AI-10–12; failure, candidate and replay/control refs for AI-13/14. These are selection hints under the existing common feedback schema, not mandatory fields or independent agents per example. Missing optional evidence is explicit; mandatory task inputs and access rules still apply. An accepted correction is supplied to AI-13 if available but is not required to start diagnosis. AI-07/09/14/15 assess prior feedback only when normally invoked, without treating it as authoritative, recursively reviewing review, changing evaluation criteria or promoting a proposal.
 
 Provisional model profiles lightweight (classification/check if supported), standard (interpretation/synthesis/answer), reasoning (complex feasibility/uncertainty/reconciliation). Actual model IDs/flags/availability/usage verified POC-10. Deterministic task variants from reviewed RFP-level engagement type membership, task mode and materiality, explicit priority; no LLM to choose model/skill. Unresolved collisions → configuration error; no automatic API/provider fallback.
 
@@ -390,8 +392,9 @@ Provisional model profiles lightweight (classification/check if supported), stan
 | AI-12 | Final eligible narrative based on pinned approved sections/scenario; normal member loop | standard |
 | AI-13 | Diagnose feedback, stage exact improvement diff/test plan | conditional, human equivalent possible |
 | AI-14 | Compare replay outputs independently with rubric | conditional, human equivalent possible |
+| AI-15 | Independently challenge intake source batches against interpretation, profile and section/topic mappings; report evidence-linked findings | configurable lightweight/standard |
 
-First implement shared schema and resolver then concrete tasks per vertical slice; do not build general skill framework or 14 separate services. Actual prompt/skill files must be reviewed before active use; record actual content hashes.
+First implement shared schema and resolver then concrete tasks per vertical slice; do not build general skill framework or 15 separate services. Actual prompt/skill files must be reviewed before active use; record actual content hashes.
 
 ### 5.1.1 AI-04 binding and design candidate contract
 
@@ -587,7 +590,7 @@ Statuses per §13.2: success, retryable_failure, stale_input/rebind_required, re
 
 ### 6.4 Dagu logical workflow (not deployable YAML)
 
-- Generate/Revise: admit controller → OP-1.* where needed → owner intake disposition → OP-2.* plan, then repeated controller child.
+- Generate/Revise: admit controller → OP-1.* where needed, including Dagu-controlled AI-15 batch review after AI-01/02 and feedback/review disposition → owner intake disposition → OP-2.* plan, then repeated controller child.
 - Controller child OP-3.1 current readiness query; branch scope / scenario / assessment / activation / owner / blocked / final. Re-query each iteration, no static scope list.
 - Scope child OP-3.2 freeze pass, resolve typed prerequisite states and upstream refs → OP-3.3 AI-06 if initial/refresh/reconsideration needed and required inputs ready, AI-07 adversarial check then human review, current baseline receipt (can satisfy consumer prerequisite before producer closure) → repeated OP-3.4 next ready member → OP-3.5a prepare → route check enum → OP-3.5c invoke one → OP-3.5d structural check → OP-3.5e AI-09 assistance as appropriate and mandatory human package disposition before acceptance (may batch at checkpoint) → OP-3.5f publish permitted stage → requery. Owner material changes through OP-X and same loop.
 - OP-3.6/3.7/3.8 consolidate/review/acknowledge actual generation. Independent member/scope work proceeds despite pending gate. When nothing eligible, yield/pause, manual authorised Dagu re-entry sufficient; no waiting loops in Python.
@@ -637,7 +640,7 @@ Scenario pins canonical WP refs, assumptions/decision bounds, calendars/capacity
 
 Use specification §§16.6–16.7 acceptance deltas for retrieval/local feedback and context-affinity/shared foundation. PT-01–10 add independent input/expected traces; none executed. Implement unit/contract checks and actual semantic/human runtime evidence per test group. Historical v0.14 fixtures/replays have not been adapted or rerun; earlier FTS/cross-bid checks are not current MVP requirements. Implement new independent expected tests from those rows before reference or runtime sign-off.
 
-Preserve unaffected F01–F11 and CT/AT expectations; substitute v0.28 §16.6 for superseded retrieval/reuse tests. Reference replay is not implementation. Create one complete synthetic document pack as first implementation fixture (next artifact, not yet present as original files):
+Preserve unaffected F01–F11 and CT/AT expectations; substitute v0.29 §16.6 for superseded retrieval/reuse tests. Reference replay is not implementation. Create one complete synthetic document pack as first implementation fixture (next artifact, not yet present as original files):
 - RFP for small customer onboarding transformation, 3 sections (business definition, data migration, delivery/commercial). Questions on discovery, process definitions/unknowns, migration reconciliation, existing authentication, role effort/dependencies and assumptions.
 - Annex with jointly relevant migration/reporting clause, untagged checksum evidence, client approval gate. Technical note with misleading heading and irrelevant unrelated method; separate private prior-bid example inaccessible. Include actual anchored PDF/text and later supported table format.
 - Responder mandate/knowledge: approved migration reconciliation/auth capability, role estimation practice, client approval responsibility, allowed qualification, no invented guarantees and synthetic rates.
@@ -697,12 +700,12 @@ Retain pinned versions/config, exact supported bindings/commands, input/result r
 |---|---|---|
 | B0 — PoC | Minimal Dagu/CLI/Claude compatibility and recovery harness | Gates A–D or explicit architecture decision for unsupported interfaces |
 | B1 — Core contracts | Project scaffold, executable Pydantic schemas/enums/transitions, operation registry, document/index/ledger interface, generated JSON Schema, source conversion and complete fixture corpus | Contract tests, actual index/rebuild/receipt, canonical ref/digest tests |
-| B2 — Context vertical slice | AI-01/02/05 initial config for RFP-first classification/plan, section/tag/exact-link retrieval, AI-06 local/upstream baseline/AI-08 fresh question, AI-07 conditional + mandatory human package review and AI-09 assistance, manifest/overlay | CT-01–06, 12–14, 16, PT-01–04/08 plus semantic fixture; no routine question AI-07, real session/call/usage evidence |
+| B2 — Context vertical slice | AI-01/02/15/05 initial config for RFP-first classification, independent intake review and plan, section/tag/exact-link retrieval, AI-06 local/upstream baseline/AI-08 fresh question, AI-07 conditional + mandatory human package review and AI-09 assistance, manifest/overlay | CT-01–06, 12–14, 16, PT-01–04/08 plus semantic fixture; no routine question AI-07, real session/call/usage evidence |
 | B3 — Complete small RFP | AI-03/04 RFP-type-driven business/technical solution and separate commitment assessment, full nested processing + thin complete-package reviewer views, canonical WP-level role effort/FS timeline/price, AI-12 narrative and exact approved export | Complete positive bid, all required units, evidence, human review and coherent estimate/narrative; ET-01–03/05–06, AN-01–05, not subset generation |
 | B4 — Revision/learning | OP-X impact/mid-pass re-entry, targeted local/shared refresh, OP-L staged knowledge/rule improvements and replay/approval, same-bid use | CT-07–11, 15, 19–21, PT-05–07, ET-04/06, AN-06–07, learning/regeneration controls, actual gates |
-| B5 — Pilot hardening | Supported-format gaps, discovery/uncertainty/fixed-price controls, recovery/security, comparative human/quality/usage | v0.28 all applicable ACs and Phase 0 evidence; CT-17–22, PT-01–10, ET-01–08, AN-01–07, RB-01–04 actual tests and owner acceptance; RB-05 remains deferred |
+| B5 — Pilot hardening | Supported-format gaps, discovery/uncertainty/fixed-price controls, recovery/security, comparative human/quality/usage | v0.29 all applicable ACs and Phase 0 evidence; CT-17–22, PT-01–10, ET-01–08, AN-01–07, RB-01–04 actual tests and owner acceptance; RB-05 remains deferred |
 
-B2 proof is a build milestone, not product acceptance or replacement of v0.28 Phase 1 requiring complete small RFP. For B2 use an explicitly reviewed test-fixture mandate, initial commitment disposition and provisional solution envelope/response plan where AI-03/04 are not yet integrated; demonstrate actual AI section synthesis and question answering. This fixture shortcut is not a production route or permission to bypass pre-generation feasibility/plan gates in B3. Human-equivalent semantic operation uses the same typed result/review contract. Human review is not optional, no extra formal approvals for routine candidate drafting unless authority requires. Do not build every task definition or polished UI before core context pipeline works.
+B2 proof is a build milestone, not product acceptance or replacement of v0.29 Phase 1 requiring complete small RFP. For B2 use an explicitly reviewed test-fixture mandate, initial commitment disposition and provisional solution envelope/response plan where AI-03/04 are not yet integrated; demonstrate actual AI section synthesis and question answering. This fixture shortcut is not a production route or permission to bypass pre-generation feasibility/plan gates in B3. Human-equivalent semantic operation uses the same typed result/review contract. Human review is not optional, no extra formal approvals for routine candidate drafting unless authority requires. Do not build every task definition or polished UI before core context pipeline works.
 
 ## 11. Open engineering decisions / deliverables
 
@@ -713,7 +716,7 @@ The MVP must keep the review package/context pin, source/evidence permissions, s
 | Open item | Why not settled | Next artifact / decision |
 |---|---|---|
 | Actual Dagu/Claude versions, supported official automation/auth, profiles/usage, isolation, tool transport | Runtime unproven | Phase 0 compatibility report and runnable minimal DAGs/adapter tests |
-| Executable JSON schemas / state transition package | Initial concrete shapes and tables above, not generated schemas | B1 Pydantic models, generated schema, state tests; reconcile any gaps with v0.28 |
+| Executable JSON schemas / state transition package | Initial concrete shapes and tables above, not generated schemas | B1 Pydantic models, generated schema, state tests; reconcile any gaps with v0.29 |
 | Source converter(s), coverage and full corpus | Format support and annotation quality unproven | Selected dependencies, source format fixture set, independently adjudicated complete RFP dossier |
 | Context budgets and stable selection calibration | Provisional starting values only | Recipe files and deterministic tests, actual quality/usage measurement |
 | Full concrete task prompt/skill files | AI-08 starter and responsibilities, not complete tested prompts | Reviewed initial prompts/skill paths per vertical slice with semantic acceptance and binding digests |
@@ -724,7 +727,7 @@ The MVP must keep the review package/context pin, source/evidence permissions, s
 
 ## 12. Development agent instructions
 
-- High-level v0.28 is authoritative; resolve discrepancies explicitly. No speculative product features from illustrative field names or diagrams.
+- High-level v0.29 is authoritative; resolve discrepancies explicitly. No speculative product features from illustrative field names or diagrams.
 - Implement vertical slices with executable versioned interface contracts and independently expected tests. Do not weaken acceptance targets to pass.
 - No custom orchestration loop, private dispatcher, distributed scheduler, agent self-approval or hidden multi-model calls. Dagu execution master, application owner of business state.
 - Distinguish semantic human/AI judgment from deterministic explicit checks. Neither tags, valid schema, passed AI-07 nor estimated effort proves completeness, truth or eligible client commitment.

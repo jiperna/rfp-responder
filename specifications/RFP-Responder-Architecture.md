@@ -1,7 +1,7 @@
 # Agentic RFP Responder — Solution Architecture
-**Architecture design v0.11 | 30 December 2026**
+**Architecture design v0.12 | 30 December 2026**
 
-**Companion to:** RFP-Responder-Specification.md v0.28 and RFP-Responder-LLD.md v0.15
+**Companion to:** RFP-Responder-Specification.md v0.29 and RFP-Responder-LLD.md v0.16
 
 **Status:** Agreed architectural direction; implementation defaults and Dagu/Claude Code bindings subject to Phase 0 runtime validation.
 
@@ -16,7 +16,7 @@ The architecture is driven by four equally important concerns:
 - **Incremental revision:** use versioned applicability scopes and recorded typed dependencies to identify potentially stale content without an LLM rereading the entire RFP.
 - **Human governance:** enable convenient feedback, correction and approval; learn from observed failures only through scoped, evaluated and human-approved improvements.
 
-The functional specification is normative for business rules, the 14 AI task definitions, operation inventory, readiness selection, acceptance tests and worked RFP examples; the LLD is subordinate implementation design. This document consolidates the architecture and does not replace either document or claim that runtime tests have passed.
+The functional specification is normative for business rules, the 15 AI task definitions, operation inventory, readiness selection, acceptance tests and worked RFP examples; the LLD is subordinate implementation design. This document consolidates the architecture and does not replace either document or claim that runtime tests have passed.
 
 ## 2. Architectural decision
 
@@ -212,7 +212,9 @@ No opaque application process_entire_rfp(), autonomous sub-agent fanout or hidde
 
 ## 6. Context engineering and AI execution
 
-The context engine is a deterministic application module shared by all named tasks. AI-01..AI-14 cover intake interpretation, profiling, commitment feasibility, solution evolution, response planning, section context synthesis and reconsideration, context validation, answer/revise, semantic review, scope consolidation, WP reconciliation, narrative synthesis, learning diagnosis and evaluation. These are task contracts, not separately deployed agents or a mandatory call chain.
+The context engine is a deterministic application module shared by all named tasks. AI-01..AI-15 cover intake interpretation, profiling, commitment feasibility, solution evolution, response planning, section context synthesis and reconsideration, context validation, answer/revise, semantic review, scope consolidation, WP reconciliation, narrative synthesis, learning diagnosis and evaluation, and independent adversarial intake review. These are task contracts, not separately deployed agents or a mandatory call chain.
+
+Before solution planning, AI-15 independently compares each bounded original primary RFP batch with its AI-01 interpretation and AI-02 profile/section/topic seeds; material findings are resolved under existing feedback and human authority before supporting classification uses the seeds. It similarly reviews each supporting batch against its interpretation and mappings. Dagu owns iteration, correction routing and review gates; AI-15 has its own prompt/context/output contract, not a separate service. AI-09 retains its existing answer, plan and final-output review role. Batching, explicit coverage/gaps and usage measurement protect the token budget; no reviewer can guarantee complete interpretation.
 
 The shared preparation and execution pattern is:
 1. Bind approved task ID, mode, prompt, skills, model profile, recipe, schema and limits with exact revisions.
@@ -324,4 +326,4 @@ The earlier Meridian walkthrough and fixed-price undefined transformation case a
 
 Do not build enterprise multi-tenancy, automated full-text or similarity retrieval, cross-bid reusable knowledge or skill lifecycle management, graph/vector infrastructure, a distributed scheduler, rich collaborative editing, autonomous approval, fine-tuning or full execution of the future client project. The design prioritises a small complete system that can generate, challenge, revise and improve a bid under human control.
 
-**Normative cross-references:** functional specification v0.28 §§3–4 (architecture and storage), §§5–7 (intake, context, task and answer contracts), §8 (feedback/learning), §9 (dependency and readiness), §§10–12 (delivery/commercial), §13 (orchestration interfaces), §14 (human interaction), §16 (acceptance and worked cases), §17 (Phase 0 and MVP); subordinate implementation design: LLD v0.15. No live integration, token efficiency or runtime security claim is made by this design.
+**Normative cross-references:** functional specification v0.29 §§3–4 (architecture and storage), §§5–7 (intake, context, task and answer contracts), §8 (feedback/learning), §9 (dependency and readiness), §§10–12 (delivery/commercial), §13 (orchestration interfaces), §14 (human interaction), §16 (acceptance and worked cases), §17 (Phase 0 and MVP); subordinate implementation design: LLD v0.16. No live integration, token efficiency or runtime security claim is made by this design.
