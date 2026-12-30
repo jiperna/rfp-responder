@@ -1,6 +1,8 @@
 # Agentic RFP Responder — Solution Architecture
-**Architecture design v0.1 | 26 December 2026**  
-**Companion to:** RFP-Responder-Specification.md, v0.10  
+**Architecture design v0.2 | 30 December 2026**
+
+**Companion to:** RFP-Responder-Specification.md v0.19 and RFP-Responder-LLD.md v0.6
+
 **Status:** Agreed architectural direction; implementation defaults and Dagu/Claude Code bindings subject to Phase 0 runtime validation.
 
 ## 1. Purpose and design drivers
@@ -10,11 +12,11 @@ Build a document-first, human-governed bid-engineering system. It understands an
 The architecture is driven by four equally important concerns:
 
 - **Coherent delivery:** generate business, technical and commercial responses from an evolving common solution, including discovery-led and fixed-price bids with unresolved definitions.
-- **Context efficiency:** select small, purpose-specific context packages in code; separately validate them with a lightweight model; use fresh substantive AI sessions and capture exact provenance.
+- **Context efficiency:** select bounded evidence in code, synthesise and reuse reviewed section context, conditionally validate when policy or material changes require it, and capture exact provenance in fresh answer sessions.
 - **Incremental revision:** use versioned applicability scopes and recorded typed dependencies to identify potentially stale content without an LLM rereading the entire RFP.
 - **Human governance:** enable convenient feedback, correction and approval; learn from observed failures only through scoped, evaluated and human-approved improvements.
 
-The functional specification remains normative for business rules, the 14 AI task definitions, operation inventory, readiness selection, acceptance tests and worked RFP examples. This document consolidates the technical architecture; it does not replace those details or claim any runtime tests have passed.
+The functional specification is normative for business rules, the 14 AI task definitions, operation inventory, readiness selection, acceptance tests and worked RFP examples; the LLD is subordinate implementation design. This document consolidates the architecture and does not replace either document or claim that runtime tests have passed.
 
 ## 2. Architectural decision
 
@@ -32,7 +34,7 @@ flowchart TD
     DAGU -->|Bounded commands / typed results| API
     API --> CORE[Python domain modules]
     CORE --> DOC[Authoritative Markdown / YAML / Git]
-    CORE --> IDX[Rebuildable SQLite / FTS5 index]
+    CORE --> IDX[Rebuildable SQLite relational index]
     CORE --> LEDGER[Protected operational ledger]
     CORE -->|Single explicitly requested invocation| CLI[Authenticated Claude Code CLI]
 ```
@@ -64,7 +66,7 @@ One Python codebase has cohesive modules. These are not distinct processes or mi
 | Domain | Intake, solution/commitments, scope/readiness, context, task binding, feedback/learning, impact, delivery, commercial | Business logic and deterministic decisions |
 | Infrastructure | Document/Git adapter, index, ledger, source conversion, Claude CLI | Files, transactional state, retrieval, process execution |
 
-Proposed implementation defaults: Python, Pydantic/JSON Schema, Markdown/YAML, Git, SQLite/FTS5, Dagu YAML, Claude Code CLI, FastAPI with server-rendered HTML/HTMX (or equivalent), pytest. Use ordinary processes on one machine; run the worker with explicit filesystem and command permissions. The UI and CLI share domain interfaces, not frontend-specific business state. Avoid building a public API, message broker, graph/vector database, custom scheduler, SPA or collaborative editor initially.
+Proposed implementation defaults: Python, Pydantic/JSON Schema, Markdown/YAML, Git, SQLite relational index, Dagu YAML, Claude Code CLI, FastAPI with server-rendered HTML/HTMX (or equivalent), pytest. Use ordinary processes on one machine; run the worker with explicit filesystem and command permissions. The UI and CLI share domain interfaces, not frontend-specific business state. Automated full-text or similarity retrieval is deferred, as are a public API, message broker, graph/vector database, custom scheduler, SPA and collaborative editor.
 
 Illustrative code layout (not a commitment to all of these files or an executable project):
 
@@ -79,7 +81,7 @@ rfp-responder/
   tests/              # unit, contract, fault and scenario tests
 ```
 
-Do not confuse application code with bid and knowledge data. Store versioned task, prompt, skill and recipe definitions separately from Python implementation; use the existing canonical task catalogue rather than inventing a second set of agents.
+Do not confuse application code with bid and knowledge data. Keep versioned task, prompt and recipe definitions separate from Python implementation and record the exact approved existing skill content used. Use the existing canonical task catalogue rather than inventing a second set of agents; managed skill lifecycle is outside the MVP.
 
 ## 4. Data architecture
 
@@ -87,7 +89,7 @@ Authoritative business records are human-readable. Large independently reviewed 
 
 ```text
 rfp-workspace/
-  knowledge/                   # approved facts, guidelines, lessons
+  knowledge/                   # authorised input/configuration; bid-local improvements remain scoped to their bid
     context-rules.yaml
     estimation/
   tasks/                       # named agentic task definitions
@@ -129,7 +131,7 @@ rfp-workspace/
 | Store | Contents | Recovery requirement |
 |---|---|---|
 | Documents and Git | Sources, accepted entity revisions, scopes, approved configuration, decisions/evidence, pinned baselines | Preserve exact hashes, IDs and version history; candidate edits require controlled publication |
-| Search index | FTS fragments, metadata, reverse relationships, derived readiness and view data | Rebuild from committed artifacts; verify snapshot before use |
+| Relational index | Fragment anchors, bid-local tags and section mappings, exact links, metadata, reverse relationships, derived readiness and view data | Rebuild from committed artifacts; verify snapshot before use |
 | Operational ledger | Controller epochs, idempotency receipts, publication intent, approval/run correlations, reconciliation state | Transactionally protected; coordinated backup with repository; never discard as cache |
 | Execution artifacts | Context manifests, candidate output, model / validation records and review evidence | Per-attempt isolation and retention; not active business content by default |
 
@@ -143,18 +145,18 @@ A filesystem/Git update and SQLite transaction are not a single ACID transaction
 
 Index stable IDs/revisions with directed typed edges (requirement satisfaction, used fact, assumption, guideline/configuration, WP, derived scenario, prerequisite). Maintain logical provenance, generation and delivery views over one index. A change expands through both declared applicability and known reverse edges. The MVP's processing scope is a section; the model allows future finer/overlapping scopes without changing artifact identity.
 
-Keep one derived list of scopes requiring work, whether new, incompletely processed or potentially stale. Blocked entries remain visible but not eligible for dispatch. A scope generation is acknowledged only after the required members of that generation have been reviewed/dispositioned. A later change reopens that same scope; no separate revision queue. Distinguish stale from definitely incorrect.
+Keep one derived list of active scopes requiring work, whether new, incompletely processed or potentially stale. A scope is ready when at least one authorised member, baseline or review operation can proceed; blocked members remain visible while independent work proceeds. Required planned but dormant scopes remain visible and activate on their prerequisites. A scope generation is acknowledged only after the required members of that generation have been reviewed/dispositioned against that generation. A later change reopens that same scope; no separate revision queue. Distinguish stale from definitely incorrect.
 
 ## 5. Execution architecture
 
-Dagu controls the Generate, Revise and Learn workflow families, approval workflows and reusable single-task child. Initial intake registers and converts documents with anchors; AI interprets content/sections and requirements. Initial feasibility, provisional solution and response plan are reviewed; detailed processing may later change those assumptions, design and work packages.
+Dagu controls the Generate, Revise and Learn workflow families, approval workflows and reusable single-task child. Intake registers and converts the RFP first; AI interprets its sections, questions and bid-local tags before supporting sources are mapped to exact fragments. Unclassified and ambiguous material remains available for review. Initial feasibility, provisional business/technical solution and response plan are reviewed; detailed processing may later change assumptions, design and work packages. Delivery and commercial responsibilities remain distinct from solution design.
 
 ```mermaid
 flowchart TD
     I[Intake, interpret, profile] --> P[Assess commitments and approve initial plan]
     P --> Q[Query next eligible operation]
     Q -->|Scope| S[Scope pass: query next eligible member]
-    S --> T[Prepare / validate context / invoke / review]
+    S --> T[Prepare / conditional context check / invoke / review]
     T --> U[Publish or stage approval / yield]
     U -->|Current scope has eligible work| S
     U -->|Close or yield pass| Q
@@ -210,14 +212,14 @@ No opaque application process_entire_rfp(), autonomous sub-agent fanout or hidde
 
 ## 6. Context engineering and AI execution
 
-The context engine is a deterministic application module shared by all named tasks. AI-01..AI-14 cover intake interpretation, profiling, commitment feasibility, solution evolution, response planning, scope reconsideration, context validation, answer/revise, semantic review, scope consolidation, WP reconciliation, narrative synthesis, learning diagnosis and evaluation.
+The context engine is a deterministic application module shared by all named tasks. AI-01..AI-14 cover intake interpretation, profiling, commitment feasibility, solution evolution, response planning, section context synthesis and reconsideration, context validation, answer/revise, semantic review, scope consolidation, WP reconciliation, narrative synthesis, learning diagnosis and evaluation. These are task contracts, not separately deployed agents or a mandatory call chain.
 
-For each task:
+The shared preparation and execution pattern is:
 1. Bind approved task ID, mode, prompt, skills, model profile, recipe, schema and limits with exact revisions.
-2. Select mandatory inputs (source/mandate/envelope, dependencies and applicable rules); retrieve ranked optional knowledge using metadata/FTS, scope and related evidence; deduplicate, filter superseded or unauthorised content and fit budget without dropping mandatory evidence silently.
-3. Produce a context package plus manifest: exact selected items, revisions, reasons, dependencies, retrieval decisions and size estimate. Include relevant current feedback, not full previous conversation.
-4. Dagu invokes AI-07 or uses an exact still-valid validation. A bounded request for additional evidence triggers deterministic retrieval and a revalidation step; unresolved conflict or missing mandatory input blocks/escalates.
-5. Dagu invokes the named substantive task once via Claude Code. Check structured result, evidence, candidate references and semantic review (AI-09 or permitted human equivalent). Publish only with necessary business authority.
+2. Select mandatory inputs and candidates using RFP-local section mappings, bid-local tags, exact source and dependency links and applicable rules. Deduplicate and filter superseded or unauthorised content; never silently drop mandatory evidence to fit a budget. Automated full-text and similarity retrieval are deferred.
+3. When a section baseline is first needed or requires material refresh, AI-06 synthesises it from selected original fragments, requirements and applicable state. Review the baseline under policy; material decisions require human authority. A consumer may use relevant entries of a reviewed upstream baseline with exact lineage and original evidence. Reuse the current local baseline whole by default across questions, with question-specific evidence and a current state overlay. Other tasks use their own recipes and do not necessarily require a section baseline.
+4. Produce a context package and manifest with exact selected revisions, reasons, dependencies, baseline and configuration refs, check disposition and size estimate. Missing or incompatible baselines route back to preparation; mandatory missing evidence or unresolved conflict blocks or escalates. AI-07 or an authorised human check is conditional on policy or a trigger; an exact still-valid verdict may be reused. Ordinary questions do not require a new semantic pre-check.
+5. Dagu invokes the named substantive task once via Claude Code. Check structured result, evidence and candidate references; AI-09 may assist review. Every complete answer package requires substantive human review before acceptance. Publish only with necessary business authority.
 
 Resolve prompts/skills/model per task, not per entire RFP. Use fresh sessions by default; session resume is explicit and bound to unchanged context. The CLI adapter must honour the existing subscription, official automation/authentication support, quotas, model profile and permitted tools without API-key fallback; control ambient instructions, memory and unrelated workspace access. Test native Dagu harness versus thin one-call wrapper. Record available token counts, latency and attempts, explicitly mark missing counts unknown.
 
@@ -228,7 +230,7 @@ The MVP includes a **thin RFP web workspace** rather than requiring reviewers to
 | View | What humans do |
 |---|---|
 | RFP overview | Inspect bid viability, coverage, processing status, blockers and pending decisions |
-| Section/question detail | Read source, candidate/accepted answer, revision diff, assumptions, unique WPs, role effort and dependencies; submit feedback or staged correction |
+| Section/question detail | Read source, baseline/manifest, candidate/accepted answer, revision diff, assumptions, unique WPs, role effort and dependencies; prepare one multi-aspect review draft |
 | Context inspector | See selected evidence/rules, retrieval reasons, used/declared-used references, validation and task binding |
 | Feedback inbox | Review human/AI/code findings, evidence, classification, owner, linked changes and disposition |
 | Approval inbox | Review exact candidate, diff, scope/impact, authority and evaluation; make or navigate to one governed decision |
@@ -237,15 +239,20 @@ The MVP includes a **thin RFP web workspace** rather than requiring reviewers to
 
 A typical question view comprises source question and requirements, proposed answer, assumptions and unresolved boundaries, linked canonical work packages, context/evidence, open findings and revision history. The user can submit free-text feedback with optional suspected issue type and evidence. They are not required to diagnose an AI failure. Simple forms, Markdown rendering, tables and revision comparison are sufficient.
 
+These are capabilities, not a requirement for seven separate screens. The MVP uses three thin primary views: opportunity overview, section/question review, and review/decision inbox; the other information can be presented within them.
+
 ### 7.1 Human input contracts
 
 - **Submit feedback:** actor, target artifact/revision, observation, optional suspected class/severity/evidence; durable feedback ID and links to context/execution if available. A stale historical comment remains historical; it does not amend the latest answer.
 - **Stage correction:** exact base, proposed diff/content, material rationale; candidate digest, review requirements and impact preview. Direct editor/Git modifications follow the same import and validation contract.
+- **Review bundle:** save, resume or discard one local draft spanning wording, evidence, assumptions, design, delivery/WPs, estimates, dependencies and findings. An unsent draft does not mutate authoritative records, change readiness or dispatch Dagu. Submission validates the exact candidate, accepted base and manifest and records one immutable bundle with independent item dispositions, actor, authority and rationale as applicable. A stale draft is refused or explicitly rebased with reviewer confirmation. Partial acceptance does not satisfy complete-unit prerequisites or authorise pending/rejected dependencies; compatible unrelated dispositions may be retained under the normal review and publication rules.
 - **Decide:** request ID, exact candidate digest and relevant base, current review attempt, actor/authority, approve/reject/request-changes and rationale. Native Dagu gate response is not business publication. Record validated decision and separate publication receipt; reject stale or unauthorised attempts.
 - **Clarification:** preserve client document/mandate and authority; route as source change, not automatic accepted assumption.
 - **Start/resume/cancel:** explicit authorised human execution action via Dagu; the application checks controller admission and fencing. No background UI dispatcher.
 
 Use one decision path per pending gate: native Dagu approval with a link from workspace evidence, or tested human-initiated Dagu decision adapter. Phase 0 selects the interface; no competing approval store or buttons with different effects. Protect source and commercial data per viewer. A UI read must not execute a task.
+
+Post-MVP brainstorming remains an ephemeral, non-authoritative activity: only suggestions explicitly selected by the reviewer enter the normal review draft. It cannot itself create feedback, approve content or change business state.
 
 ### 7.2 Correction and learning are separate outcomes
 
@@ -254,11 +261,11 @@ Example: the reviewer reports that Q-08 rev3 omitted an existing migration recon
 1. Store one FB record with target revision, manifest, relevant guideline and observation.
 2. Diagnose absent knowledge versus failed retrieval versus supplied-but-ignored evidence, reasoning or task contract.
 3. Dagu runs targeted current-bid correction and review; publish using the ordinary answer/WP update contract.
-4. Separately stage a proposed reusable change to context selection (or knowledge, prompt, skill, validation rule, model profile as causally appropriate). Preserve exact base and rationale.
-5. Dagu replays baseline/candidate on original failure and held-out control, evaluates correctness, retrieval relevance, effort and available token data.
-6. Human approves exact evaluated change or rejects it. Only approved promotion affects applicable future contexts and triggers indexed impact review. Rejection leaves old policy unchanged and does not undo a valid bid correction.
+4. Separately stage a bid-local mapping, exact link, fact or guideline correction where appropriate, preserving exact base and rationale. Record prompt, skill or model defects for external manual follow-up; MVP does not promote or optimise these assets.
+5. Dagu replays baseline/candidate on the original failure and an unrelated or misleading control within the bid; evaluate correctness, selection relevance, effort and available token data.
+6. Human approves the exact evaluated bid-local change or rejects it. Only an approved change affects applicable future contexts and triggers indexed impact review. Rejection leaves the active rules unchanged and does not undo a valid bid correction.
 
-No automatic promotion from feedback, no duplicate guideline when the real issue is retrieval, no reflection call for every cosmetic edit.
+No cross-bid knowledge reuse, managed skill lifecycle or automatic promotion from feedback; no duplicate guideline when the real issue is selection, and no reflection call for every cosmetic edit.
 
 ## 8. Delivery and commercial architecture
 
@@ -278,17 +285,17 @@ Agent processes read authorised inputs and write staged candidate outputs only. 
 
 ## 10. Implementation and validation
 
-The companion specification contains 14 numbered PoC tests and 107 acceptance criteria; these remain the authoritative test inventory. The PoC is small and deliberately adversarial, not an RFP product prototype. Use synthetic doc fixtures, actual Dagu, simulated AI outcomes for most paths, a few real subscription CLI calls, and inject faults. Capture executable definitions, pinned versions, run/attempt IDs, exact envelopes, manifests, approval/receipt refs, pass/fail and known limitations.
+The companion specification contains 14 numbered PoC tests and 157 acceptance criteria, including RB-01–04 for multi-aspect review; it remains the authoritative test inventory. The PoC is planned, not executed: use synthetic document fixtures, actual Dagu, simulated AI outcomes for most paths, a few real subscription CLI calls, and injected faults. Capture executable definitions, pinned versions, run/attempt IDs, exact envelopes, manifests, approval/receipt refs, pass/fail and known limitations. Historical fixture/replay evidence does not establish current acceptance; adapt and rerun the companion suite before claiming coverage of the current specification.
 
 | PoC focus | Evidence required |
 |---|---|
 | POC-01..03 | Dynamic nested repeated subworkflows, typed refs and branches, FIFO/reopened scopes, explicit convergence |
-| POC-04 | Programmatic context, cheap-model validator loop, exact reuse and indexed impact |
+| POC-04 | RFP-first mapping, reviewed section baseline reuse, conditional validation, exact reuse and indexed impact |
 | POC-05..06 | Detached nonblocking approval, rejection/revision, durable correlation and re-entry |
 | POC-07..08 | Retry/recovery, controller fence and terminal no-bid |
 | POC-09..10 | Separate governed learning replay and actual Claude Code subscription/session/config/usage behaviour |
 | POC-11..12 | Human authority, observable execution, late clarification and commercial eligibility |
-| POC-13..14 | Thin human input/read/decision interface, protected ledger and rebuild/recovery |
+| POC-13..14 | Thin complete-package human review and decision interface, protected ledger and rebuild/recovery |
 
 After a successful architectural gate, build a vertical slice: document ingestion and plan, shared domain operations and thin reviewer views; nested generation/revision and human-governed learning; delivery/commercial reconciliation and final approval/export. All three are MVP capabilities, not later optional features. Preserve extension boundaries for new retrieval technology, alternate model adapter, richer collaboration, finer scopes, additional formats and parallel execution.
 
@@ -305,6 +312,6 @@ The earlier Meridian walkthrough and fixed-price undefined transformation case a
 | Web framework and exact layouts | FastAPI/server-rendered HTML/HTMX as replaceable defaults; simple review forms/views first |
 | Token/model budgets, permission and retention policy | Set against real pilot, provider and organisation constraints |
 
-Do not build enterprise multi-tenancy, graph/vector infrastructure, a distributed scheduler, rich collaborative editing, autonomous approval, fine-tuning or full execution of the future client project. The design prioritises a small complete system that can generate, challenge, revise and improve a bid under human control.
+Do not build enterprise multi-tenancy, automated full-text or similarity retrieval, cross-bid reusable knowledge or skill lifecycle management, graph/vector infrastructure, a distributed scheduler, rich collaborative editing, autonomous approval, fine-tuning or full execution of the future client project. The design prioritises a small complete system that can generate, challenge, revise and improve a bid under human control.
 
-**Normative cross-references:** functional specification v0.10 §§3–4 (architecture and storage), §6.3 (task contracts), §8 (feedback/learning), §9 (dependency and readiness), §§10–12 (delivery/commercial), §13 (orchestration interfaces), §14 (human interaction), §16 (acceptance and worked cases), §17 (Phase 0 and MVP). No live integration, token efficiency or runtime security claim is made by this design.
+**Normative cross-references:** functional specification v0.19 §§3–4 (architecture and storage), §§5–7 (intake, context, task and answer contracts), §8 (feedback/learning), §9 (dependency and readiness), §§10–12 (delivery/commercial), §13 (orchestration interfaces), §14 (human interaction), §16 (acceptance and worked cases), §17 (Phase 0 and MVP); subordinate implementation design: LLD v0.6. No live integration, token efficiency or runtime security claim is made by this design.
