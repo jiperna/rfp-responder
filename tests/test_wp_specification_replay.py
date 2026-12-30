@@ -190,6 +190,63 @@ def boundary_findings(case):
     return sorted(issues)
 
 
+def feedback_context(case):
+    """Prepare an illustrative pinned selection; relevance is supplied, not inferred."""
+    if not case["impact_known"] or not case["budget_allows_mandatory"]:
+        return {"status": "expand_or_escalate"}
+    current = case["current_plan"]["wp_revisions"]
+    return {
+        "status": "prepared",
+        "task": copy.deepcopy(case["task"]),
+        "feedback": copy.deepcopy(case["feedback"]),
+        "solution_ref": case["current_solution_ref"],
+        "current_wp_refs": [f"{wp}@{current[wp]}" for wp in case["selected_wp_ids"]],
+        "mandatory_constraints": list(case["mandatory_constraints"]),
+    }
+
+
+def apply_plan_proposal(plan, proposal, approved):
+    """Reference merge: explicit human approval and exact current WP base required."""
+    current = plan["wp_revisions"][proposal["wp_id"]]
+    if current != proposal["base_revision"]:
+        return "rebind_required", copy.deepcopy(plan)
+    if not approved:
+        return "review_required", copy.deepcopy(plan)
+    updated = copy.deepcopy(plan)
+    updated["wp_revisions"][proposal["wp_id"]] = proposal["new_revision"]
+    return "proposed_revision_applied", updated
+
+
+def learning_diagnosis_context(case):
+    """Reference input gate only; output is not an actual learning proposal."""
+    required = ("feedback_ref", "failed_task_ref", "binding_ref", "manifest_ref", "failed_output_ref", "target_base_ref")
+    missing = [field for field in required if not case.get(field)]
+    if missing:
+        return {"status": "blocked", "missing": missing}
+    return {
+        "status": "ready_to_diagnose",
+        "feedback_ref": case["feedback_ref"],
+        "accepted_correction_ref": case.get("accepted_correction_ref"),
+        "available_validation_ref": case.get("available_validation_ref"),
+        "activation_authorised": False,
+    }
+
+
+def reviewer_feedback_context(case):
+    """A supplied request selects the existing reviewer; no implicit dispatch."""
+    if not case["requested"]:
+        return {"status": "not_invoked"}
+    return {
+        "status": "context_prepared",
+        "task": case["task"],
+        "feedback_ref": case["feedback_ref"],
+        "candidate_ref": case["candidate_ref"],
+        "original_evidence_refs": list(case["original_evidence_refs"]),
+        "prior_verdict_ref": case["prior_verdict_ref"],
+        "feedback_is_approval": False,
+    }
+
+
 def review_outcome(draft, current_candidate):
     """Illustrate stale refusal and partial disposition; no human identity checks."""
     if draft["candidate"] != current_candidate:
@@ -235,16 +292,17 @@ class RfpShapes(unittest.TestCase):
         case = CASES["team_capacity"]
         self.assertEqual(len(case["wps"]), 1)
         self.assertEqual(case["components"], [])
+        self.assertNotIn("availability", case["wps"][0]["capacity"])
         days, amount = capacity_amount(case["wps"][0]["capacity"])
         self.assertEqual(str(days), case["expected"]["capacity_paid_days"])
         self.assertEqual(str(amount), case["expected"]["capacity_amount"])
 
     def test_paid_and_productive_days_cannot_be_interchanged_for_fte(self):
-        capacity = CASES["team_capacity"]["wps"][0]["capacity"]
-        paid_days, _ = capacity_amount(capacity)
-        productivity = Decimal("0.8")  # Illustrative assumption, not a rate recommendation.
+        case = FIXTURES["billability_case"]  # Mixed-bid comparison, not pure staff augmentation.
+        paid_days = Decimal(case["fte"]) * Decimal(case["contracted_working_days_per_fte"])
+        productivity = Decimal(case["availability"])
         productive_days = paid_days * productivity
-        denominator = Decimal(capacity["paid_working_days_per_fte"]) * productivity
+        denominator = Decimal(case["contracted_working_days_per_fte"]) * productivity
         self.assertEqual(productive_days / denominator, Decimal("2"))
         self.assertEqual(paid_days / denominator, Decimal("2.5"))
 
@@ -259,6 +317,11 @@ class RfpShapes(unittest.TestCase):
         self.assertEqual(str(shortfall), case["expected"]["productive_shortfall_person_days"])
         self.assertEqual(str(bill), case["expected"]["client_bill"])
         self.assertNotEqual(bill, productive * Decimal(case["client_rate_per_contracted_day"]))
+
+    def test_outcome_effort_converts_to_contracted_time_once(self):
+        case = FIXTURES["outcome_conversion_case"]
+        contracted = Decimal(case["productive_effort_days"]) / Decimal(case["availability"])
+        self.assertEqual(str(contracted), case["expected_contracted_days"])
 
     def test_mixed_team_and_outcome_cannot_be_summed_when_relationship_unknown(self):
         result = audit(CASES["mixed_outcome_and_team"])
@@ -455,6 +518,75 @@ class EffortBoundaryControls(unittest.TestCase):
         self.assertEqual(boundary_findings(rejected), ["client_terms_conflict:ASM-REV"])
         self.assertEqual(boundary_findings(contradiction), ["answer_conflict:ASM-COUNT"])
         self.assertEqual(contradiction["assumptions"][0]["client_position"], "unknown")
+
+
+class FeedbackContextControls(unittest.TestCase):
+    def setUp(self):
+        self.case = copy.deepcopy(FIXTURES["feedback_context_case"])
+
+    def test_existing_task_contract_receives_feedback_and_targeted_context(self):
+        case = self.case
+        initial_contract = copy.deepcopy(case["task"])
+        context = feedback_context(case)
+        self.assertEqual(context["status"], "prepared")
+        self.assertEqual(context["task"], initial_contract)
+        self.assertEqual(context["feedback"]["id"], "FB-12")
+        self.assertEqual(context["feedback"]["question_ref"], "Q-12@1")
+        self.assertEqual(context["feedback"]["original_candidate_ref"], "ANS-12@1")
+        self.assertEqual(context["feedback"]["evidence_refs"], ["SRC-RECON@1"])
+        self.assertEqual(context["current_wp_refs"], ["WP-INT@1"])
+        self.assertEqual(context["mandatory_constraints"], ["SRC-LOCALITY@1"])
+        self.assertNotIn("conversation", context)
+
+    def test_feedback_does_not_apply_change_and_reviewed_patch_preserves_other_wp(self):
+        case = self.case
+        status, unchanged = apply_plan_proposal(case["current_plan"], case["proposal"], approved=False)
+        self.assertEqual(status, "review_required")
+        self.assertEqual(unchanged, case["current_plan"])
+        status, revised = apply_plan_proposal(case["current_plan"], case["proposal"], approved=True)
+        self.assertEqual(status, "proposed_revision_applied")
+        self.assertEqual(revised["wp_revisions"]["WP-INT"], 2)
+        self.assertEqual(revised["wp_revisions"]["WP-AUTH"], 3)
+        self.assertEqual(revised["coverage"], case["current_plan"]["coverage"])
+
+    def test_historical_feedback_does_not_silently_change_newer_base(self):
+        case = self.case
+        case["current_plan"]["wp_revisions"]["WP-INT"] = 2
+        context = feedback_context(case)
+        self.assertEqual(context["feedback"]["target_wp_ref"], "WP-INT@1")
+        self.assertEqual(context["current_wp_refs"], ["WP-INT@2"])
+        status, unchanged = apply_plan_proposal(case["current_plan"], case["proposal"], approved=True)
+        self.assertEqual(status, "rebind_required")
+        self.assertEqual(unchanged, case["current_plan"])
+
+    def test_unknown_impact_or_mandatory_budget_overflow_requires_escalation(self):
+        for field in ("impact_known", "budget_allows_mandatory"):
+            with self.subTest(field=field):
+                case = copy.deepcopy(self.case)
+                case[field] = False
+                self.assertEqual(feedback_context(case), {"status": "expand_or_escalate"})
+
+    def test_diagnosis_can_start_without_an_accepted_correction(self):
+        case = copy.deepcopy(FIXTURES["learning_diagnosis_case"])
+        context = learning_diagnosis_context(case)
+        self.assertEqual(context["status"], "ready_to_diagnose")
+        self.assertIsNone(context["accepted_correction_ref"])
+        self.assertFalse(context["activation_authorised"])
+        case["accepted_correction_ref"] = "CORRECTION@1"
+        self.assertEqual(learning_diagnosis_context(case)["accepted_correction_ref"], "CORRECTION@1")
+        case["manifest_ref"] = None
+        self.assertEqual(learning_diagnosis_context(case), {"status": "blocked", "missing": ["manifest_ref"]})
+
+    def test_review_feedback_does_not_dispatch_or_auto_approve_a_reviewer(self):
+        case = copy.deepcopy(FIXTURES["reviewer_feedback_case"])
+        self.assertEqual(reviewer_feedback_context(case), {"status": "not_invoked"})
+        case["requested"] = True
+        context = reviewer_feedback_context(case)
+        self.assertEqual(context["status"], "context_prepared")
+        self.assertEqual(context["task"], "AI-09")
+        self.assertEqual(context["prior_verdict_ref"], "RV-OLD@1")
+        self.assertEqual(context["original_evidence_refs"], ["SRC-SLA@1"])
+        self.assertFalse(context["feedback_is_approval"])
 
 
 if __name__ == "__main__":

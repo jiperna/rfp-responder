@@ -550,7 +550,7 @@
     "expected_complete": false
   },
   "billability_case": {
-    "rfp": "Supply two full-time developers for 20 working days; the agreed daily rate is billed for the entire contracted period.",
+    "rfp": "Supply two full-time developers for 20 working days and deliver an additional specified outcome; the agreed daily rate is billed for the entire contracted period.",
     "fte": "2",
     "contracted_working_days_per_fte": "20",
     "availability": "0.8",
@@ -561,7 +561,8 @@
       "productive_capacity_person_days": "32.0",
       "productive_shortfall_person_days": "8.0",
       "client_bill": "24000"
-    }
+    },
+    "context": "Mixed-bid comparison only: responder-estimated outcome effort is distinct from contracted team time."
   },
   "team_formation_case": {
     "rfp": "Implement a client service in four weeks. The planned work requires two developers throughout and a security specialist during week three.",
@@ -975,5 +976,89 @@
         "unbounded_dimension:calendar"
       ]
     }
-  ]
+  ],
+  "outcome_conversion_case": {
+    "rfp": "Deliver an integration outcome. The proposed WP has a reviewed estimate of 20 productive developer-days.",
+    "productive_effort_days": "20",
+    "availability": "0.8",
+    "expected_contracted_days": "25",
+    "note": "A synthetic rate-independent outcome estimate; not a staff-augmentation productivity requirement."
+  },
+  "feedback_context_case": {
+    "rfp": "A migration RFP asks how historical records will be reconciled. The current integration WP does not yet include reconciliation.",
+    "task": {
+      "id": "AI-05",
+      "version": 1,
+      "input_schema": "planning-input@1",
+      "output_schema": "planning-output@1",
+      "permission": "propose-only",
+      "review_policy": "human-review"
+    },
+    "feedback": {
+      "id": "FB-12",
+      "observation": "Q-12 reveals reconciliation not covered by the integration WP",
+      "question_ref": "Q-12@1",
+      "target_wp_ref": "WP-INT@1",
+      "original_candidate_ref": "ANS-12@1",
+      "original_manifest_ref": "CM-12@1",
+      "evidence_refs": [
+        "SRC-RECON@1"
+      ]
+    },
+    "current_plan": {
+      "revision": 1,
+      "wp_revisions": {
+        "WP-INT": 1,
+        "WP-AUTH": 3
+      },
+      "coverage": {
+        "REQ-RECON": "WP-INT",
+        "REQ-AUTH": "WP-AUTH"
+      }
+    },
+    "current_solution_ref": "SOL@2",
+    "selected_wp_ids": [
+      "WP-INT"
+    ],
+    "mandatory_constraints": [
+      "SRC-LOCALITY@1"
+    ],
+    "proposal": {
+      "wp_id": "WP-INT",
+      "base_revision": 1,
+      "new_revision": 2,
+      "reason": "Add reconciliation work and estimate basis"
+    },
+    "expected_unaffected_wp_ref": "WP-AUTH@3",
+    "impact_known": true,
+    "budget_allows_mandatory": true,
+    "note": "Synthetic selected refs and human judgment; this does not demonstrate that AI-05 or an impact selector finds all material dependencies."
+  },
+  "learning_diagnosis_case": {
+    "rfp": "An RFP requires migration reconciliation; an answer omitted the supplied reconciliation clause.",
+    "feedback_ref": "FB-MIG@1",
+    "failed_task_ref": "AI-08@1",
+    "binding_ref": "BIND-MIG@1",
+    "manifest_ref": "CM-MIG@1",
+    "failed_output_ref": "ANS-MIG@1",
+    "target_base_ref": "ANS-MIG@1",
+    "available_validation_ref": "CHECK-MIG@1",
+    "accepted_correction_ref": null,
+    "evidence_refs": [
+      "SRC-RECON@1"
+    ],
+    "note": "Synthetic references and reviewer-provided evidence; no task invocation or actual approval."
+  },
+  "reviewer_feedback_case": {
+    "rfp": "A reviewer says a prior answer review missed an unsupported recovery claim.",
+    "task": "AI-09",
+    "feedback_ref": "FB-REVIEW@1",
+    "candidate_ref": "ANS-RECOVERY@1",
+    "original_evidence_refs": [
+      "SRC-SLA@1"
+    ],
+    "prior_verdict_ref": "RV-OLD@1",
+    "requested": false,
+    "note": "A feedback item is a lead, not permission to invoke or auto-approve a reviewer."
+  }
 }
