@@ -1,7 +1,7 @@
 # Agentic RFP Responder — Solution Architecture
-**Architecture design v0.12 | 30 December 2026**
+**Architecture design v0.13 | 30 December 2026**
 
-**Companion to:** RFP-Responder-Specification.md v0.29 and RFP-Responder-LLD.md v0.16
+**Companion to:** RFP-Responder-Specification.md v0.30 and RFP-Responder-LLD.md v0.17
 
 **Status:** Agreed architectural direction; implementation defaults and Dagu/Claude Code bindings subject to Phase 0 runtime validation.
 
@@ -14,9 +14,9 @@ The architecture is driven by four equally important concerns:
 - **Coherent delivery:** generate business, technical and commercial responses from an evolving common solution, including discovery-led and fixed-price bids with unresolved definitions.
 - **Context efficiency:** select bounded evidence in code, synthesise and reuse reviewed section context, conditionally validate when policy or material changes require it, and capture exact provenance in fresh answer sessions.
 - **Incremental revision:** use versioned applicability scopes and recorded typed dependencies to identify potentially stale content without an LLM rereading the entire RFP.
-- **Human governance:** enable convenient feedback, correction and approval; learn from observed failures only through scoped, evaluated and human-approved improvements.
+- **Human governance:** enable convenient feedback, current-bid correction and human approval; learning and reuse are deferred.
 
-The functional specification is normative for business rules, the 15 AI task definitions, operation inventory, readiness selection, acceptance tests and worked RFP examples; the LLD is subordinate implementation design. This document consolidates the architecture and does not replace either document or claim that runtime tests have passed.
+The functional specification is normative for business rules, the 13 MVP AI task definitions and two deferred learning definitions, operation inventory, readiness selection, acceptance tests and worked RFP examples; the LLD is subordinate implementation design. This document consolidates the architecture and does not replace either document or claim that runtime tests have passed.
 
 ## 2. Architectural decision
 
@@ -39,7 +39,7 @@ flowchart TD
     CORE -->|Single explicitly requested invocation| CLI[Authenticated Claude Code CLI]
 ```
 
-Dagu is the exclusive execution master. The application owns the business rules and records. Claude Code makes bounded agentic contributions; it is not the workflow controller. Humans control commitments and permanent learning. The web interface is a presentation and input adapter, not an orchestration service.
+Dagu is the exclusive execution master. The application owns the business rules and records. Claude Code makes bounded agentic contributions; it is not the workflow controller. Humans control commitments and current-bid corrections. The web interface is a presentation and input adapter, not an orchestration service.
 
 ### Ownership matrix
 
@@ -63,7 +63,7 @@ One Python codebase has cohesive modules. These are not distinct processes or mi
 |---|---|---|
 | Interfaces | CLI, Dagu command bridge, server-rendered web views | Parse inputs, identify actor, return bounded results and view models |
 | Application | Queries, stage candidate, record feedback, publish, verify receipts, admission | Permission/schema/base checks and transaction boundaries |
-| Domain | Intake, solution/commitments, scope/readiness, context, task binding, feedback/learning, impact, delivery, commercial | Business logic and deterministic decisions |
+| Domain | Intake, solution/commitments, scope/readiness, context, task binding, feedback/correction, impact, delivery, commercial | Business logic and deterministic decisions |
 | Infrastructure | Document/Git adapter, index, ledger, source conversion, Claude CLI | Files, transactional state, retrieval, process execution |
 
 Proposed implementation defaults: Python, Pydantic/JSON Schema, Markdown/YAML, Git, SQLite relational index, Dagu YAML, Claude Code CLI, FastAPI with server-rendered HTML/HTMX (or equivalent), pytest. Use ordinary processes on one machine; run the worker with explicit filesystem and command permissions. The UI and CLI share domain interfaces, not frontend-specific business state. Automated full-text or similarity retrieval is deferred, as are a public API, message broker, graph/vector database, custom scheduler, SPA and collaborative editor.
@@ -149,7 +149,7 @@ Keep one derived list of active scopes requiring work, whether new, incompletely
 
 ## 5. Execution architecture
 
-Dagu controls the Generate, Revise and Learn workflow families, approval workflows and reusable single-task child. Intake registers and converts the RFP first; AI interprets its sections, questions and bid-local tags before supporting sources are mapped to exact fragments. Unclassified and ambiguous material remains available for review. A compact planning inventory covers every identified requirement with exact source refs and material conditions; completeness over identified IDs does not prove intake found all source requirements or that summaries preserve meaning. Initial feasibility, provisional business/technical solution and response plan are reviewed; detailed processing may later change assumptions, design and work packages. Delivery and commercial responsibilities remain distinct from solution design.
+Dagu controls the MVP Generate and Revise workflow families, approval workflows and shared single-task child. Learn is deferred. Intake registers and converts the RFP first; AI interprets its sections, questions and bid-local tags before supporting sources are mapped to exact fragments. Unclassified and ambiguous material remains available for review. A compact planning inventory covers every identified requirement with exact source refs and material conditions; completeness over identified IDs does not prove intake found all source requirements or that summaries preserve meaning. The initial business/technical solution and WP plan precede the first AI-03 feasibility assessment; detailed processing may later change assumptions, design and work packages. Delivery and commercial responsibilities remain distinct from solution design.
 
 ```mermaid
 flowchart TD
@@ -206,13 +206,13 @@ The full request/result carries opportunity, run/child/attempt, controller epoch
 | Review or approval required | Launch/route review, yield dependent work only |
 | Blocked | Find other eligible work or pause |
 | Failed | Stop/escalate with diagnostics |
-| Terminal | Stop bid dispatch; any Learn run separately authorised |
+| Terminal | Stop bid dispatch; explicit human authorisation is required to reopen |
 
 No opaque application process_entire_rfp(), autonomous sub-agent fanout or hidden retry loop.
 
 ## 6. Context engineering and AI execution
 
-The context engine is a deterministic application module shared by all named tasks. AI-01..AI-15 cover intake interpretation, profiling, commitment feasibility, solution evolution, response planning, section context synthesis and reconsideration, context validation, answer/revise, semantic review, scope consolidation, WP reconciliation, narrative synthesis, learning diagnosis and evaluation, and independent adversarial intake review. These are task contracts, not separately deployed agents or a mandatory call chain.
+The context engine is a deterministic application module shared by the 13 MVP tasks (AI-01–12 and AI-15). They cover intake, solution and WP planning, commitment assessment, context synthesis/checking, answers, review, consolidation and narrative. AI-13 and AI-14 are reserved for post-MVP learning diagnosis and evaluation. Task contracts are not separately deployed services or a mandatory call chain.
 
 Before solution planning, AI-15 independently compares each bounded original primary RFP batch with its AI-01 interpretation and AI-02 profile/section/topic seeds; material findings are resolved under existing feedback and human authority before supporting classification uses the seeds. It similarly reviews each supporting batch against its interpretation and mappings. Dagu owns iteration, correction routing and review gates; AI-15 has its own prompt/context/output contract, not a separate service. AI-09 retains its existing answer, plan and final-output review role. Batching, explicit coverage/gaps and usage measurement protect the token budget; no reviewer can guarantee complete interpretation.
 
@@ -225,7 +225,7 @@ The shared preparation and execution pattern is:
 
 Resolve prompts/skills/model per task, not per entire RFP. Use fresh sessions by default; session resume is explicit and bound to unchanged context. The CLI adapter must honour the existing subscription, official automation/authentication support, quotas, model profile and permitted tools without API-key fallback; control ambient instructions, memory and unrelated workspace access. Test native Dagu harness versus thin one-call wrapper. Record available token counts, latency and attempts, explicitly mark missing counts unknown.
 
-Feedback enters the context of the existing task, with exact target/revision, relevant evidence and prior candidate when needed; it does not change task purpose, output contract, permissions or review policy. The task-specific examples in specification §6.3 cover interpretation, planning, synthesis, answers, reviews and learning: only invoke a task when relevant, rather than broadcasting feedback. AI-04/05/08 perform their normal solution, planning and answer work, respectively, and their proposed changes follow existing authority and publication. AI-13 can diagnose before an accepted correction exists; evaluation and human approval still precede activation. Initial AI-05 planning considers the complete identified inventory; targeted reconsideration selects the affected requirements/WPs and mandatory dependencies, preserves unaffected plan entries, and expands or escalates if impact is unclear. The manifest distinguishes historical feedback from the current input base; no full conversation, recursive review or new feedback agent is required.
+Feedback enters the context of the existing task, with exact target/revision, relevant evidence and prior candidate when needed; it does not change task purpose, output contract, permissions or review policy. The task-specific examples in specification §6.3 cover interpretation, planning, synthesis, answers and reviews: only invoke a task when relevant, rather than broadcasting feedback. AI-04/05/08 perform their normal solution, planning and answer work, respectively, and their proposed changes follow existing authority and publication. AI-13/14 learning and evaluation are deferred. Initial AI-05 planning considers the complete identified inventory; targeted reconsideration selects the affected requirements/WPs and mandatory dependencies, preserves unaffected plan entries, and expands or escalates if impact is unclear. The manifest distinguishes historical feedback from the current input base; no full conversation, recursive review or new feedback agent is required.
 
 ## 7. Human operating model and feedback
 
@@ -258,18 +258,9 @@ Use one decision path per pending gate: native Dagu approval with a link from wo
 
 Post-MVP brainstorming remains an ephemeral, non-authoritative activity: only suggestions explicitly selected by the reviewer enter the normal review draft. It cannot itself create feedback, approve content or change business state.
 
-### 7.2 Correction and learning are separate outcomes
+### 7.2 Feedback and current-bid correction
 
-Example: the reviewer reports that Q-08 rev3 omitted an existing migration reconciliation guideline.
-
-1. Store one FB record with target revision, manifest, relevant guideline and observation.
-2. Diagnose absent knowledge versus failed retrieval versus supplied-but-ignored evidence, reasoning or task contract.
-3. Dagu runs targeted current-bid correction and review; publish using the ordinary answer/WP update contract.
-4. Separately stage a bid-local mapping, exact link, fact or guideline correction where appropriate, preserving exact base and rationale. Record prompt, skill or model defects for external manual follow-up; MVP does not promote or optimise these assets.
-5. Dagu replays baseline/candidate on the original failure and an unrelated or misleading control within the bid; evaluate correctness, selection relevance, effort and available token data.
-6. Human approves the exact evaluated bid-local change or rejects it. Only an approved change affects applicable future contexts and triggers indexed impact review. Rejection leaves the active rules unchanged and does not undo a valid bid correction.
-
-No cross-bid knowledge reuse, managed skill lifecycle or automatic promotion from feedback; no duplicate guideline when the real issue is selection, and no reflection call for every cosmetic edit.
+A finding records the exact target revision, manifest, observation and supporting source. Dagu routes relevant feedback to the existing intake, solution, planning, context or answer task; the human reviews and authorises material corrections. An approved correction to the current source interpretation, fact or exact context mapping updates only affected records and triggers the existing impact/worklist handling. Unrelated work is preserved where its inputs are unaffected. A correction does not require a separate learning invocation, replay or reusable-rule promotion; AI-13/14 and that workflow are post-MVP.
 
 ## 8. Delivery and commercial architecture
 
@@ -289,7 +280,7 @@ Final narrative and export reference the approved immutable baseline only. A com
 
 ## 9. Reliability, observability and security
 
-One active controller per RFP (MVP defaults to one active bid run), exact epoch/fencing and idempotency key, one controlled writer. Distinguish a valid pending business state from infrastructure failure. Bound retries, retrieval and iterations; limit exhaustion is explicit incomplete/failure, not success. No-bid fences late writes and cancels/yields safely; an authorised isolated Learn run cannot reopen the bid. On late clarification, explicitly re-enter Dagu, query actual current work and revise only affected content.
+One active controller per RFP (MVP defaults to one active bid run), exact epoch/fencing and idempotency key, one controlled writer. Distinguish a valid pending business state from infrastructure failure. Bound retries, retrieval and iterations; limit exhaustion is explicit incomplete/failure, not success. No-bid fences late writes and cancels/yields safely; reopening requires an explicit authorised decision. On late clarification, explicitly re-enter Dagu, query actual current work and revise only affected content.
 
 Capture run, step, attempt, task and configuration IDs; context selected/retrieved/used, candidate/committed refs; human decisions, failure and receipt IDs; latency, token/usage where exposed and human correction effort. Benchmark cost/quality against a comparable broad-context/manual baseline; unknown metrics remain unknown, not zero. Progress UI renders verified business projections, operator UI displays execution logs.
 
@@ -305,11 +296,11 @@ The companion specification contains 14 numbered PoC tests and 157 acceptance cr
 | POC-04 | RFP-first mapping, reviewed section baseline reuse, conditional validation, exact reuse and indexed impact |
 | POC-05..06 | Detached nonblocking approval, rejection/revision, durable correlation and re-entry |
 | POC-07..08 | Retry/recovery, controller fence and terminal no-bid |
-| POC-09..10 | Separate governed learning replay and actual Claude Code subscription/session/config/usage behaviour |
+| POC-10 | Actual Claude Code subscription/session/config/usage behaviour; POC-09 learning replay is deferred |
 | POC-11..12 | Human authority, observable execution, late clarification and commercial eligibility |
 | POC-13..14 | Thin complete-package human review and decision interface, protected ledger and rebuild/recovery |
 
-After a successful architectural gate, build a vertical slice: document ingestion and plan, shared domain operations and thin reviewer views; nested generation/revision and human-governed learning; delivery/commercial reconciliation and final approval/export. All three are MVP capabilities, not later optional features. Preserve extension boundaries for new retrieval technology, alternate model adapter, richer collaboration, finer scopes, additional formats and parallel execution.
+After a successful architectural gate, build a vertical slice: document ingestion and plan, shared domain operations and thin reviewer views; nested generation/revision and human-governed current-bid feedback; delivery/commercial reconciliation and final approval/export. All three are MVP capabilities, not later optional features. Preserve extension boundaries for new retrieval technology, alternate model adapter, richer collaboration, finer scopes, additional formats and parallel execution.
 
 The earlier Meridian walkthrough and fixed-price undefined transformation case are design evidence only. Re-run them with real execution traces before deployment. An unsupported mandatory interaction, orchestration, auth or recovery contract requires an explicit design decision before implementation, not shifting orchestration into Python.
 
@@ -326,4 +317,4 @@ The earlier Meridian walkthrough and fixed-price undefined transformation case a
 
 Do not build enterprise multi-tenancy, automated full-text or similarity retrieval, cross-bid reusable knowledge or skill lifecycle management, graph/vector infrastructure, a distributed scheduler, rich collaborative editing, autonomous approval, fine-tuning or full execution of the future client project. The design prioritises a small complete system that can generate, challenge, revise and improve a bid under human control.
 
-**Normative cross-references:** functional specification v0.29 §§3–4 (architecture and storage), §§5–7 (intake, context, task and answer contracts), §8 (feedback/learning), §9 (dependency and readiness), §§10–12 (delivery/commercial), §13 (orchestration interfaces), §14 (human interaction), §16 (acceptance and worked cases), §17 (Phase 0 and MVP); subordinate implementation design: LLD v0.16. No live integration, token efficiency or runtime security claim is made by this design.
+**Normative cross-references:** functional specification v0.30 §§3–4 (architecture and storage), §§5–7 (intake, context, task and answer contracts), §8 (feedback and deferred learning), §9 (dependency and readiness), §§10–12 (delivery/commercial), §13 (orchestration interfaces), §14 (human interaction), §16 (acceptance and worked cases), §17 (Phase 0 and MVP); subordinate implementation design: LLD v0.17. No live integration, token efficiency or runtime security claim is made by this design.
