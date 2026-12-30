@@ -337,14 +337,23 @@ class RfpShapes(unittest.TestCase):
         platform.pop("rationale")
         self.assertIn("unexplained_proposed_work:WP-PLATFORM", audit(case)["issues"])
 
-    def test_new_requirement_reopens_scope_and_revision_replaces_old_estimate(self):
-        case = copy.deepcopy(CASES["evolving_scope"])
+    def test_initial_omission_revises_wp_and_replaces_old_estimate(self):
+        case = copy.deepcopy(CASES["known_requirement_initial_omission"])
         before = audit(case)
         self.assertEqual(before["issues"], case["expected"]["issues"])
         self.assertIsNone(before["unique_effort_days"])
         case["wps"] = [case["approved_revision"]]
         self.assertEqual(audit(case), case["after_expected"])
         self.assertNotEqual(audit(case)["unique_effort_days"], "68")
+
+    def test_false_coverage_link_needs_independent_semantic_review(self):
+        case = copy.deepcopy(CASES["known_requirement_initial_omission"])
+        control = case["semantic_review_control"]
+        case["wps"][0]["requirements"].append(control["incorrect_claimed_requirement"])
+        self.assertEqual(case["wps"][0]["deliverable"], control["incorrect_wp_deliverable"])
+        self.assertEqual(audit(case)["issues"], [])  # Links alone cannot judge the work.
+        self.assertEqual(control["reviewer_decision"], "coverage_missing")
+        self.assertTrue(control["reviewer_finding"])
 
     def test_remove_wp_exposes_missing_solution_and_requirement(self):
         case = copy.deepcopy(CASES["defined_implementation"])
@@ -565,6 +574,39 @@ class FeedbackContextControls(unittest.TestCase):
                 case = copy.deepcopy(self.case)
                 case[field] = False
                 self.assertEqual(feedback_context(case), {"status": "expand_or_escalate"})
+
+    def test_original_question_feedback_reopens_initial_interpretation_and_wp(self):
+        case = copy.deepcopy(FIXTURES["question_discovery_feedback_case"])
+        rfp, initial, feedback = case["rfp"], case["initial_interpretation"], case["feedback"]
+        self.assertTrue(initial["question_registered"])
+        self.assertFalse(initial["third_interface_recorded"])
+        self.assertEqual(feedback["origin_task"], "AI-08")
+        self.assertEqual(feedback["question_ref"], rfp["question_ref"])
+        self.assertEqual(feedback["evidence_refs"], [rfp["question_source_ref"]])
+        self.assertEqual(feedback["status"], "pending_review")
+        finding = case["reviewed_source_finding"]  # Supplied reviewer judgment, not semantic detection.
+        self.assertEqual(finding["source_ref"], rfp["source_ref"])
+        self.assertFalse(finding["new_client_clarification"])
+        self.assertEqual(finding["decision"], "confirmed_omitted_requirement")
+        contexts = case["reentry_contexts"]
+        self.assertEqual([c["task"] for c in contexts], ["AI-01", "AI-04", "AI-05"])
+        for context in contexts:
+            self.assertEqual(context["feedback_ref"], feedback["id"])
+            self.assertEqual(context["evidence_refs"], feedback["evidence_refs"])
+        self.assertEqual(contexts[1]["reviewed_requirement_ref"], finding["requirement_ref"])
+        self.assertEqual(contexts[2]["reviewed_requirement_ref"], finding["requirement_ref"])
+        planning = case["planning_context"]
+        planning["feedback"] = feedback
+        prepared = feedback_context(planning)
+        self.assertEqual(prepared["task"], planning["task"])
+        self.assertEqual(prepared["current_wp_refs"], [initial["wp_ref"]])
+        self.assertEqual(prepared["feedback"]["evidence_refs"], [rfp["question_source_ref"]])
+        status, pending = apply_plan_proposal(planning["current_plan"], case["proposal"], approved=False)
+        self.assertEqual(status, "review_required")
+        self.assertEqual(pending, planning["current_plan"])
+        status, approved = apply_plan_proposal(planning["current_plan"], case["proposal"], approved=True)
+        self.assertEqual(status, "proposed_revision_applied")
+        self.assertEqual(approved["wp_revisions"], {"WP-INT": 2, "WP-AUTH": 3})
 
     def test_diagnosis_can_start_without_an_accepted_correction(self):
         case = copy.deepcopy(FIXTURES["learning_diagnosis_case"])

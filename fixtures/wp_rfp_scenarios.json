@@ -340,8 +340,8 @@
       }
     },
     {
-      "id": "evolving_scope",
-      "rfp": "Deliver an integration. A later question explicitly identifies a third interface after the initial two-interface baseline.",
+      "id": "known_requirement_initial_omission",
+      "rfp": "Deliver integrations with three interfaces. A separate RFP question asks how the third interface will be delivered.",
       "requirements": [
         "REQ-INT",
         "REQ-THIRD"
@@ -422,6 +422,13 @@
       "after_expected": {
         "issues": [],
         "unique_effort_days": "38"
+      },
+      "scenario_note": "All three interfaces are in the initial RFP. The two-interface initial WP omits known work; it is a planning defect, not a client change. Estimates are synthetic link and replacement controls, not validated estimates.",
+      "semantic_review_control": {
+        "incorrect_wp_deliverable": "Two interfaces",
+        "incorrect_claimed_requirement": "REQ-THIRD",
+        "reviewer_finding": "The WP declares coverage of the third interface but its deliverable covers only two.",
+        "reviewer_decision": "coverage_missing"
       }
     },
     {
@@ -456,7 +463,7 @@
     }
   ],
   "change_case": {
-    "rfp": "Deliver an integration across two interfaces and answer integration, delivery and unrelated security questions. A later clarification adds a third interface.",
+    "rfp": "Deliver integrations across three interfaces and answer integration, delivery and unrelated security questions. Review identifies that the initial WP covers only two interfaces.",
     "base_wp": {
       "id": "WP-INT",
       "revision": 1,
@@ -488,7 +495,8 @@
       "SUMMARY"
     ],
     "expected_old_total": "30",
-    "expected_new_total": "38"
+    "expected_new_total": "38",
+    "note": "All interfaces are known from the initial RFP; the proposal corrects an initial planning omission. Graph and estimates are synthetic controls."
   },
   "deadline_case": {
     "rfp": "Deliver a defined implementation within ten weeks, subject to client access and staffing availability.",
@@ -1060,5 +1068,149 @@
     "prior_verdict_ref": "RV-OLD@1",
     "requested": false,
     "note": "A feedback item is a lead, not permission to invoke or auto-approve a reviewer."
+  },
+  "deferred_late_clarification_case": {
+    "rfp": "Deliver an integration across two interfaces and answer integration, delivery and unrelated security questions. A later clarification adds a third interface.",
+    "base_wp": {
+      "id": "WP-INT",
+      "revision": 1,
+      "days": "30"
+    },
+    "proposal": {
+      "id": "WP-INT",
+      "revision": 2,
+      "days": "38",
+      "status": "pending_review"
+    },
+    "dependencies": {
+      "WP-INT": [
+        "Q-INT",
+        "Q-DEL",
+        "SCENARIO"
+      ],
+      "SCENARIO": [
+        "SUMMARY"
+      ]
+    },
+    "unrelated": [
+      "Q-SEC"
+    ],
+    "expected_affected": [
+      "Q-DEL",
+      "Q-INT",
+      "SCENARIO",
+      "SUMMARY"
+    ],
+    "expected_old_total": "30",
+    "expected_new_total": "38",
+    "status": "post_mvp_analysis_deferred",
+    "note": "Retained as a separate later-source scenario; not the basis of the MVP initial-omission discussion."
+  },
+  "question_discovery_feedback_case": {
+    "rfp": {
+      "source_ref": "RFP-ORIGINAL@1",
+      "initial_passage_ref": "RFP-ORIGINAL:scope",
+      "initial_passage": "Integrate the payment and orders systems.",
+      "question_ref": "Q-NOTIFY@1",
+      "question_source_ref": "RFP-ORIGINAL:question-notify",
+      "question": "How will the solution integrate the notifications system alongside payment and orders?"
+    },
+    "initial_interpretation": {
+      "inventory_ref": "INV@1",
+      "recorded_interfaces": [
+        "payment",
+        "orders"
+      ],
+      "solution_ref": "SOL@1",
+      "wp_ref": "WP-INT@1",
+      "other_wp_ref": "WP-AUTH@3",
+      "question_registered": true,
+      "third_interface_recorded": false
+    },
+    "feedback": {
+      "id": "FB-THIRD@1",
+      "origin_task": "AI-08",
+      "question_ref": "Q-NOTIFY@1",
+      "original_manifest_ref": "CM-NOTIFY@1",
+      "target_wp_ref": "WP-INT@1",
+      "evidence_refs": [
+        "RFP-ORIGINAL:question-notify"
+      ],
+      "observation": "The original question suggests a third interface omitted from the initial interpretation; check the source and its effect on solution and estimate.",
+      "status": "pending_review"
+    },
+    "reviewed_source_finding": {
+      "source_ref": "RFP-ORIGINAL@1",
+      "question_source_ref": "RFP-ORIGINAL:question-notify",
+      "decision": "confirmed_omitted_requirement",
+      "requirement_ref": "REQ-NOTIFY@1",
+      "inventory_ref": "INV@2",
+      "new_client_clarification": false
+    },
+    "reentry_contexts": [
+      {
+        "task": "AI-01",
+        "purpose": "reconsider original source interpretation",
+        "base_ref": "INV@1",
+        "feedback_ref": "FB-THIRD@1",
+        "evidence_refs": [
+          "RFP-ORIGINAL:question-notify"
+        ]
+      },
+      {
+        "task": "AI-04",
+        "purpose": "reconsider affected solution",
+        "base_ref": "SOL@1",
+        "feedback_ref": "FB-THIRD@1",
+        "evidence_refs": [
+          "RFP-ORIGINAL:question-notify"
+        ],
+        "reviewed_requirement_ref": "REQ-NOTIFY@1"
+      },
+      {
+        "task": "AI-05",
+        "purpose": "reconsider affected plan and WP",
+        "base_ref": "WP-INT@1",
+        "feedback_ref": "FB-THIRD@1",
+        "evidence_refs": [
+          "RFP-ORIGINAL:question-notify"
+        ],
+        "reviewed_requirement_ref": "REQ-NOTIFY@1",
+        "solution_ref": "SOL@2"
+      }
+    ],
+    "planning_context": {
+      "task": {
+        "id": "AI-05",
+        "version": 1,
+        "input_schema": "planning-input@1",
+        "output_schema": "planning-output@1",
+        "permission": "propose-only",
+        "review_policy": "human-review"
+      },
+      "current_plan": {
+        "revision": 1,
+        "wp_revisions": {
+          "WP-INT": 1,
+          "WP-AUTH": 3
+        }
+      },
+      "current_solution_ref": "SOL@2",
+      "selected_wp_ids": [
+        "WP-INT"
+      ],
+      "mandatory_constraints": [
+        "RFP-ORIGINAL:question-notify"
+      ],
+      "impact_known": true,
+      "budget_allows_mandatory": true
+    },
+    "proposal": {
+      "wp_id": "WP-INT",
+      "base_revision": 1,
+      "new_revision": 2,
+      "reason": "Include the confirmed notifications interface; reconsider estimate, bounds and dependencies."
+    },
+    "note": "Illustrative source, selected refs, independent review decisions and task handoffs; no model execution, automatic semantic discovery, real approval or validated estimate."
   }
 }
