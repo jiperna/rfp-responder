@@ -151,6 +151,8 @@ Keep one derived list of active scopes requiring work, whether new, incompletely
 
 Dagu controls the MVP Generate and Revise workflow families, approval workflows and shared single-task child. Learn is deferred. Intake registers and converts the RFP first; AI interprets its sections, questions and bid-local tags before supporting sources are mapped to exact fragments. Unclassified and ambiguous material remains available for review. A compact planning inventory covers every identified requirement with exact source refs and material conditions; completeness over identified IDs does not prove intake found all source requirements or that summaries preserve meaning. The initial business/technical solution and WP plan precede the first AI-03 feasibility assessment; detailed processing may later change assumptions, design and work packages. Delivery and commercial responsibilities remain distinct from solution design.
 
+The reviewed initial solution and first-pass WP set precede Tier 1 AI-08 processing. Once all required Tier 1 units are current and reviewed and the relevant inputs are ready, delivery and cost scenarios can be produced even while Tier 2 units in the same section await them. Tier 2 units then use the existing answer/review loop; feedback may re-enter affected Tier 1 work and planning. Questions solely about company credentials or existing capabilities are identified in the existing plan and handed off for manual completion outside the responder, not dispatched to AI-08 or counted as answered. No second worklist or service is introduced.
+
 ```mermaid
 flowchart TD
     I[Intake, interpret, profile and adversarial intake review] -->|"reviewed intake available"| D[Propose initial solution and WPs]
