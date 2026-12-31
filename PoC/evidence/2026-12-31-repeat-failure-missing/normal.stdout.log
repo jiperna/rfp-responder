@@ -1,0 +1,81 @@
+Succeeded - 2026-12-31T10:19:36.094+01:00
+
+dag: poc-controller (13.0s)
+├─log: /private/tmp/rfp-dagu-evidence/repeat-failure-5abc7b67d7a748f59a43daa0257eb261/home/logs/poc-controller/dag-run_20261231_091936Z_normal/dag-run_20261231.101936.092.normal.log
+│
+└─iteration (12.9s) [succeeded] ×5
+  ├─stdout: /private/tmp/rfp-dagu-evidence/repeat-failure-5abc7b67d7a748f59a43daa0257eb261/home/logs/poc-controller/dag-run_20261231_091936Z_normal/run_20261231_091936Z_ce4304e0f8e0/iteration.20261231.101936.132.normal.out
+  │   {
+  │   "name": "poc-iteration",
+  │   "dagRunId": "6K4ChoRfzuawUvYVUwtdGYQJmr1kHq7uJJoEJjzAjXgf",
+  │   "params":
+  │   "state_dir=/private/tmp/rfp-dagu-evidence/repeat-failure-5abc7b67d7a748f
+  │   59a43daa0257eb261/normal
+  │   poc_dir=/Users/jiperna/Projects/rfp-responder/PoC",
+  │   "outputs": {},
+  │   "outputValues": {
+  │   "done": "false"
+  │   },
+  │   "status": "succeeded"
+  │   }
+  │   {
+  │   "name": "poc-iteration",
+  │   "dagRunId": "HP878EzjUY26GUWL3pGccxRHcE69EovW98MiNyVv9RRX",
+  │   "params":
+  │   "state_dir=/private/tmp/rfp-dagu-evidence/repeat-failure-5abc7b67d7a748f
+  │   59a43daa0257eb261/normal
+  │   poc_dir=/Users/jiperna/Projects/rfp-responder/PoC",
+  │   "outputs": {},
+  │   "outputValues": {
+  │   "done": "false"
+  │   },
+  │   "status": "succeeded"
+  │   }
+  │   {
+  │   "name": "poc-iteration",
+  │   "dagRunId": "BJfgQHCQaTMSz8v4etKmmrsAqwBA2C1YHBjnFuWAph78",
+  │   "params":
+  │   "state_dir=/private/tmp/rfp-dagu-evidence/repeat-failure-5abc7b67d7a748f
+  │   59a43daa0257eb261/normal
+  │   poc_dir=/Users/jiperna/Projects/rfp-responder/PoC",
+  │   "outputs": {},
+  │   "outputValues": {
+  │   "done": "false"
+  │   },
+  │   "status": "succeeded"
+  │   }
+  │   {
+  │   "name": "poc-iteration",
+  │   "dagRunId": "2wmjBDE5H3LFSYVeZuSU7MKRSUhFGVjzn1VUMAYzAcDZ",
+  │   "params":
+  │   "state_dir=/private/tmp/rfp-dagu-evidence/repeat-failure-5abc7b67d7a748f
+  │   59a43daa0257eb261/normal
+  │   poc_dir=/Users/jiperna/Projects/rfp-responder/PoC",
+  │   "outputs": {},
+  │   "outputValues": {
+  │   "done": "false"
+  │   },
+  │   "status": "succeeded"
+  │   }
+  │   {
+  │   "name": "poc-iteration",
+  │   "dagRunId": "8aoExfCYZjR38CQ9KhxqCZ7WvMum7SMzwpWPX3ZG9zmf",
+  │   "params":
+  │   "state_dir=/private/tmp/rfp-dagu-evidence/repeat-failure-5abc7b67d7a748f
+  │   59a43daa0257eb261/normal
+  │   poc_dir=/Users/jiperna/Projects/rfp-responder/PoC",
+  │   "outputs": {},
+  │   "outputValues": {
+  │   "done": "true"
+  │   },
+  │   "status": "succeeded"
+  │   }
+  │
+  └─subdag: 8aoExfCYZjR38CQ9KhxqCZ7WvMum7SMzwpWPX3ZG9zmf [poc_dir="/Users/jiperna/Projects/rfp-responder/PoC" state_dir="/private/tmp/rfp-dagu-evidence/repeat-failure-5abc7b67d7a748f59a43daa0257eb261/normal"] (poc-iteration: succeeded)
+    ├─query (88ms) [succeeded]
+    │ └─python3 "$POC_DIR/operations.py" query-controller
+    │ 
+    └─scope [skipped]
+
+Result: Succeeded
+

@@ -1,0 +1,25 @@
+params:
+  - name: workspace
+    required: true
+steps:
+  - id: sandboxed_codex
+    working_dir: ${params.workspace}
+    sandbox:
+      image: node:26@sha256:8a34798af6f10c870a6275d389d816a2db2a940dd3287fe97b2b7e26554561b6
+      network: [chatgpt.com, auth.openai.com]
+    action: harness.run
+    with:
+      provider: codex
+      model: gpt-6.1-terra
+      args: ["--ephemeral", "--ignore-user-config", "--sandbox", "read-only"]
+      prompt: 'Synthetic fixture only. Do not use tools, read files, or run commands. Extract the explicit requirement and list important unknowns without inventing facts. Use task_id "TASK-REQUIREMENT". Text: The supplier must migrate two named interfaces. The source does not specify their complexity.'
+    output_schema:
+      type: object
+      properties:
+        task_id: {type: string}
+        requirement: {type: string}
+        unknowns:
+          type: array
+          items: {type: string}
+      required: [task_id, requirement, unknowns]
+      additionalProperties: false

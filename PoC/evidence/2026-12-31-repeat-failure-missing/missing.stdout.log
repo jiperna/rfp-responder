@@ -1,0 +1,31 @@
+Failed - 2026-12-31T10:19:35.781+01:00
+
+dag: poc-repeat-missing (166ms)
+├─log: /private/tmp/rfp-dagu-evidence/repeat-failure-5abc7b67d7a748f59a43daa0257eb261/home/logs/poc-repeat-missing/dag-run_20261231_091935Z_missing/dag-run_20261231.101935.780.missing.log
+│
+├─repeated_child (130ms) [failed]
+│ ├─stdout: /private/tmp/rfp-dagu-evidence/repeat-failure-5abc7b67d7a748f59a43daa0257eb261/home/logs/poc-repeat-missing/dag-run_20261231_091935Z_missing/run_20261231_091935Z_9c4c2386ba1c/repeated_child.20261231.101935.817.missing.out
+│ │   {
+│ │   "name": "missing-child",
+│ │   "dagRunId": "96XpmjggEUptYuBbdPXnpJTrW6A2KCYZDkPqYPcAZ1Za",
+│ │   "params":
+│ │   "state_dir=/private/tmp/rfp-dagu-evidence/repeat-failure-5abc7b67d7a74
+│ │   8f59a43daa0257eb261/missing",
+│ │   "outputs": {},
+│ │   "status": "failed"
+│ │   }
+│ │
+│ ├─subdag: 96XpmjggEUptYuBbdPXnpJTrW6A2KCYZDkPqYPcAZ1Za [state_dir="/private/tmp/rfp-dagu-evidence/repeat-failure-5abc7b67d7a748f59a43daa0257eb261/missing"] (missing-child: failed)
+│ │ └─missing (23ms) [failed]
+│ │   ├─printf 'attempt\n' >> "$STATE_DIR/calls"
+│ │   │
+│ │   └─error: failed to parse DAGU_OUTPUT_FILE: declared step output
+│ │       "done" was not emitted
+│ │
+│ └─error: failed to parse DAGU_OUTPUT_FILE: declared step output "done"
+│     was not emitted
+│ 
+└─after_repeat [aborted]
+
+Result: Failed
+
