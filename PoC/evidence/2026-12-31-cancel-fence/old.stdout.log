@@ -1,0 +1,9 @@
+Aborted - 2026-12-31T09:41:23.778+01:00
+
+dag: poc-cancel (285ms)
+├─log: /private/tmp/rfp-dagu-evidence/fence-71dd7e1c7337463887319f2b1b1bf988/home/logs/poc-cancel/dag-run_20261231_084123Z_old-run/dag-run_20261231.094123.777.old-run.log
+│
+└─wait [aborted]
+
+Result: Aborted
+

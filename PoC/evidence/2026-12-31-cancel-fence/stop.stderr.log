@@ -1,0 +1,7 @@
+time=2026-12-31T09:41:24.042+01:00 level=WARN msg="No auth.mode configured — defaulting to 'builtin'. Set auth.mode to 'none' to disable authentication, or complete /setup to create an admin account."
+time=2026-12-31T09:41:24.042+01:00 level=INFO msg="Dag-run stop/cancel requested" dag=poc-cancel
+time=2026-12-31T09:41:24.042+01:00 level=INFO msg="Stopping DAG" dag=poc-cancel
+time=2026-12-31T09:41:24.059+01:00 level=INFO msg="Cancel request created for attempt" dag=poc-cancel run-id=old-run attempt-id=099d05568897 file=/private/tmp/rfp-dagu-evidence/fence-71dd7e1c7337463887319f2b1b1bf988/home/data/dag-runs/poc-cancel/dag-runs/2026/12/31/dag-run_20261231_084123Z_old-run/a_20261231_084123_740Z_099d05568897/CANCEL_REQUESTED
+time=2026-12-31T09:41:24.059+01:00 level=INFO msg="Abort flag created for DAG run" dag=poc-cancel run-id=old-run
+time=2026-12-31T09:41:24.059+01:00 level=INFO msg="Successfully stopped DAG via socket" dag=poc-cancel run-id=old-run
+time=2026-12-31T09:41:24.059+01:00 level=INFO msg="Dag-run stop/cancel completed" dag=poc-cancel

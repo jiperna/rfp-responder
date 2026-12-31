@@ -1,0 +1,8 @@
+params:
+  - name: delay
+    required: true
+steps:
+  - id: wait
+    run: sleep "$DELAY"
+    env:
+      DELAY: ${params.delay}
