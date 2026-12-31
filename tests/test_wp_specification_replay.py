@@ -17,6 +17,7 @@ FIXTURE = ROOT / "fixtures" / "wp_rfp_scenarios.json"
 REPLAY = ROOT / "specifications" / "RFP-Acceptance-Replay.py"
 FIXTURES = json.loads(FIXTURE.read_text())
 CASES = {case["id"]: case for case in FIXTURES["cases"]}
+FLOW_CASES = json.loads((ROOT / "fixtures" / "flow_rfp_scenarios.json").read_text())["cases"]
 
 
 def audit(case):
@@ -57,6 +58,13 @@ def audit(case):
                 issues.add(f"missing_factual_evidence:{answer['question']}:{req}")
             elif req not in non_delivery and req not in linked_requirements:
                 issues.add(f"answer_missing_work:{answer['question']}:{req}")
+    for item in case.get("manual_handoff", []):
+        if item["question"] not in case["questions"]:
+            issues.add(f"unknown_manual_question:{item['question']}")
+        if not item.get("source_ref") or not item.get("client_output_position"):
+            issues.add(f"incomplete_manual_handoff:{item['question']}")
+        if any(answer["question"] == item["question"] for answer in case["answers"]):
+            issues.add(f"manual_question_answered:{item['question']}")
     if case.get("capacity_relationship") == "unresolved":
         issues.add("unresolved_capacity_relationship")
     total = None if issues else sum((Decimal(wp["estimate_days"]) for wp in wps.values()
@@ -256,6 +264,90 @@ def review_outcome(draft, current_candidate):
     return "partial"
 
 
+def reference_readiness(case):
+    """Derive actions from supplied synthetic annotations, not semantic discovery or Dagu state."""
+    tier1 = [u for u in case["units"] if u["tier"] == "tier1"]
+    tier2 = [u for u in case["units"] if u["tier"] == "tier2"]
+    first_pass = (set(case["identified_requirements"]) <= set(case["processed_requirements"])
+                  and case["plan_approved"] and case["assessment_allows"])
+    start = bool(tier1) and first_pass
+    done = (all(u["state"] == "reviewed" for u in tier1)
+            and not case["blocking_finding"] and case["basis_current"])
+    actions = []
+    if tier1 and not first_pass:
+        actions.append("complete_initial_plan")
+    elif tier1 and not done:
+        if case["blocking_finding"] or not case["basis_current"]:
+            actions.append("resolve_planning_basis")
+        else:
+            actions.extend("answer:" + u["id"] for u in tier1 if u["state"] == "pending")
+    if first_pass and done and case["scenario_needed"]:
+        if case["schedule"] == "missing":
+            if case["schedule_inputs"] == "ready":
+                actions.append("plan_delivery")
+            elif case["schedule_inputs"] == "conditional":
+                actions.append("plan_conditional_delivery")
+        elif case["schedule"] == "current" and case["rate"] == "ready" and case["price"] == "missing":
+            actions.append("calculate_price")
+        for u in tier2:
+            if u["state"] == "pending" and all(case[dep] == "current" for dep in u["requires"]):
+                actions.append("answer:" + u["id"])
+    if not tier1 and not tier2 and not case["scenario_needed"]:
+        actions.extend("manual_handoff:" + u["id"] for u in case["units"] if u["tier"] == "manual")
+    return {"tier1_start": start, "tier1_done": done, "next_actions": sorted(actions)}
+
+
+def reference_answer_review(candidate_ref, finding, previous_finding=None):
+    """Route supplied review judgments, never assess severity or semantic equivalence."""
+    if finding["candidate_ref"] != candidate_ref:
+        return "stale_review"
+    if finding["severity"] == "uncertain" or finding.get("recurrence") == "uncertain":
+        return "human_escalation"
+    if finding["severity"] in {"none", "minor"}:
+        return "human_review"
+    if finding["scope"] != "answer_only":
+        return "human_rethink_decision"
+    if previous_finding and finding["issue_id"] == previous_finding["issue_id"]:
+        return "human_escalation"
+    return "revise_answer_then_review"
+
+
+def reference_intake_review(candidate_ref, finding):
+    """Route pre-labelled source-review findings; no discovery or actual model call."""
+    if finding["candidate_ref"] != candidate_ref:
+        return "stale_review"
+    if finding["severity"] == "uncertain":
+        return "human_escalation"
+    if finding["severity"] in {"serious", "critical"}:
+        return "revise_intake_then_review_full_batch"
+    return "human_review"
+
+
+def reference_answer_gate(candidate_ref, structural_ok, review, human_decision):
+    """Check explicit gate evidence, not the quality of an AI or human review."""
+    if not structural_ok:
+        return "structural_repair"
+    if review is None:
+        return "ai09_review_required"
+    route = reference_answer_review(candidate_ref, review)
+    if route != "human_review":
+        return route
+    return "accepted" if human_decision == "approved" else "human_review_required"
+
+
+def reference_rethink(decision, candidate_decision):
+    """Keep human rethink authority distinct from approval of AI-05's proposal."""
+    if decision != "authorised":
+        return {"dispatch": None, "effective_change": False}
+    return {"dispatch": "AI-05", "effective_change": candidate_decision == "approved"}
+
+
+def answer_authority_violations(answer):
+    """Check explicit forbidden fields, not whether prose secretly changes a WP."""
+    return sorted(field for field in ("wp_candidates", "new_effort_days", "revised_wp_scope")
+                  if field in answer)
+
+
 def historical_check_route():
     """Load only the pure routing function; do not execute the replay or mutate fixtures."""
     module = ast.parse(REPLAY.read_text(), filename=str(REPLAY))
@@ -324,9 +416,16 @@ class RfpShapes(unittest.TestCase):
         self.assertEqual(str(contracted), case["expected_contracted_days"])
 
     def test_mixed_team_and_outcome_cannot_be_summed_when_relationship_unknown(self):
-        result = audit(CASES["mixed_outcome_and_team"])
+        case = copy.deepcopy(CASES["mixed_outcome_and_team"])
+        result = audit(case)
         self.assertIn("unresolved_capacity_relationship", result["issues"])
         self.assertIsNone(result["unique_effort_days"])
+        # An approved separate-work assumption resolves the bid basis, not the client's intent.
+        case["capacity_relationship"] = "separate_work_assumed"
+        case["relationship_assumption"] = {"status": "approved", "client_position": "unknown"}
+        self.assertNotIn("unresolved_capacity_relationship", audit(case)["issues"])
+        self.assertEqual(audit(case)["unique_effort_days"], "100")  # outcome effort, not team billable days
+        self.assertEqual(case["relationship_assumption"]["client_position"], "unknown")
 
     def test_proposed_enabling_work_requires_rationale_and_review(self):
         case = copy.deepcopy(CASES["responder_enabling_work"])
@@ -363,11 +462,16 @@ class RfpShapes(unittest.TestCase):
         self.assertIn("uncovered_requirement:REQ-INT", result["issues"])
         self.assertIsNone(result["unique_effort_days"])
 
-    def test_existing_capability_answer_can_use_evidence_without_a_wp(self):
+    def test_credential_only_question_is_handed_off_without_answer_or_wp(self):
         case = copy.deepcopy(CASES["factual_no_work"])
         self.assertEqual(audit(case)["issues"], [])
-        case["answers"][0]["evidence_refs"] = []
-        self.assertIn("missing_factual_evidence:Q-CERT:REQ-CERT", audit(case)["issues"])
+        self.assertEqual(case["answers"], [])
+        self.assertEqual(case["wps"], [])
+        self.assertEqual(case["manual_handoff"][0]["source_ref"], "RFP-CERT:p1")
+        case["manual_handoff"][0]["client_output_position"] = None
+        self.assertIn("incomplete_manual_handoff:Q-CERT", audit(case)["issues"])
+        case["answers"].append({"question": "Q-CERT", "wp_refs": [], "evidence_refs": ["CERT-01"]})
+        self.assertIn("manual_question_answered:Q-CERT", audit(case)["issues"])
 
     def test_requested_label_does_not_make_unlinked_work_a_client_request(self):
         case = copy.deepcopy(CASES["responder_enabling_work"])
@@ -629,6 +733,162 @@ class FeedbackContextControls(unittest.TestCase):
         self.assertEqual(context["prior_verdict_ref"], "RV-OLD@1")
         self.assertEqual(context["original_evidence_refs"], ["SRC-SLA@1"])
         self.assertFalse(context["feedback_is_approval"])
+
+
+class TwoTierScenarioControls(unittest.TestCase):
+    def setUp(self):
+        self.cases = {case["id"]: copy.deepcopy(case) for case in FLOW_CASES}
+
+    def test_independent_expectations_cover_all_existing_rfp_shapes(self):
+        self.assertEqual(set(self.cases), set(CASES))
+        for case in self.cases.values():
+            with self.subTest(case=case["id"]):
+                self.assertEqual(reference_readiness(case), case["expected"])
+
+    def test_unprocessed_inventory_or_missing_approval_blocks_tier1(self):
+        case = self.cases["defined_implementation"]
+        case["units"][0]["state"] = "pending"
+        for field in ("plan_approved", "assessment_allows"):
+            variant = copy.deepcopy(case)
+            variant[field] = False
+            self.assertEqual(reference_readiness(variant)["next_actions"], ["complete_initial_plan"])
+        case["processed_requirements"].remove("REQ-DEL")
+        self.assertFalse(reference_readiness(case)["tier1_start"])
+        self.assertNotIn("answer:Q-INT", reference_readiness(case)["next_actions"])
+
+    def test_same_section_can_plan_before_tier2_answer_is_ready(self):
+        case = self.cases["defined_implementation"]
+        self.assertEqual(reference_readiness(case)["next_actions"], ["plan_delivery"])
+        case["schedule"] = "current"
+        self.assertEqual(reference_readiness(case)["next_actions"], ["answer:Q-DEL", "calculate_price"])
+        case["rate"] = "missing"
+        self.assertEqual(reference_readiness(case)["next_actions"], ["answer:Q-DEL"])
+
+    def test_tier1_unreviewed_or_new_finding_blocks_normal_planning(self):
+        case = self.cases["defined_implementation"]
+        case["units"][0]["state"] = "pending"
+        self.assertEqual(reference_readiness(case)["next_actions"], ["answer:Q-INT"])
+        case["units"][0]["state"] = "reviewed"
+        case["blocking_finding"] = True
+        self.assertEqual(reference_readiness(case)["next_actions"], ["resolve_planning_basis"])
+
+    def test_discovery_unknown_does_not_create_firm_schedule(self):
+        case = self.cases["discovery_led"]
+        self.assertEqual(reference_readiness(case)["next_actions"], ["plan_conditional_delivery"])
+        case["schedule_inputs"] = "missing"
+        self.assertEqual(reference_readiness(case)["next_actions"], [])
+
+    def test_price_question_waits_for_current_price_and_rate(self):
+        case = self.cases["team_capacity"]
+        case["rate"] = "missing"
+        self.assertEqual(reference_readiness(case)["next_actions"], [])
+        case["rate"] = "ready"
+        self.assertEqual(reference_readiness(case)["next_actions"], ["calculate_price"])
+        case["price"] = "current"
+        self.assertEqual(reference_readiness(case)["next_actions"], ["answer:Q-PRICE"])
+        self.assertEqual(capacity_amount(CASES["team_capacity"]["wps"][0]["capacity"])[0], Decimal("240"))
+
+    def test_manual_question_neither_dispatches_ai08_nor_invents_a_wp(self):
+        case = self.cases["factual_no_work"]
+        self.assertEqual(reference_readiness(case)["next_actions"], ["manual_handoff:Q-CERT"])
+        self.assertFalse(reference_readiness(case)["tier1_start"])
+        self.assertEqual(CASES["factual_no_work"]["wps"], [])
+        self.assertTrue(case["units"][0]["source_ref"] and case["units"][0]["output_position"])
+
+    def test_estimate_fixtures_expose_roles_and_dimensions_without_fabricated_facts(self):
+        for case in CASES.values():
+            for wp in case["wps"]:
+                if wp.get("estimate_days") is None:
+                    continue
+                with self.subTest(case=case["id"], wp=wp["id"]):
+                    basis = wp["estimate_basis"]
+                    self.assertEqual(sum(Decimal(row["days"]) for row in basis["role_effort_days"]), Decimal(wp["estimate_days"]))
+                    for dimension in basis["dimensions"]:
+                        self.assertIn(dimension["assumption_ref"], wp["assumptions"])
+                        self.assertTrue(dimension["proposed_bound"])
+                        self.assertEqual(dimension["authority"], "synthetic_proposed")
+        unknown = next(w for w in CASES["discovery_led"]["wps"] if w["id"] == "WP-IMPL")
+        self.assertIsNone(unknown["estimate_basis"]["role_effort_days"])
+        self.assertIsNone(unknown["estimate_basis"]["dimensions"][0]["proposed_bound"])
+
+
+class IntakeAndAnswerReviewControls(unittest.TestCase):
+    def test_every_answer_needs_exact_ai09_review_then_human_approval(self):
+        clean = {"candidate_ref": "ANSWER@1", "severity": "none", "scope": "answer_only", "issue_id": None}
+        self.assertEqual(reference_answer_gate("ANSWER@1", False, None, None), "structural_repair")
+        self.assertEqual(reference_answer_gate("ANSWER@1", True, None, "approved"), "ai09_review_required")
+        self.assertEqual(reference_answer_gate("ANSWER@2", True, clean, "approved"), "stale_review")
+        self.assertEqual(reference_answer_gate("ANSWER@1", True, clean, None), "human_review_required")
+        self.assertEqual(reference_answer_gate("ANSWER@1", True, clean, "approved"), "accepted")
+
+    def test_intake_correction_receives_prior_output_and_full_batch_recheck(self):
+        prior = {"source_ref": "RFP-INT:p1", "candidate_ref": "EXTRACT@1", "output": "Two interfaces"}
+        finding = {"candidate_ref": "EXTRACT@1", "severity": "serious", "source_ref": "RFP-INT:p1", "issue_id": "missing-third"}
+        self.assertEqual(reference_intake_review("EXTRACT@1", finding), "revise_intake_then_review_full_batch")
+        revision_context = {"prior_output": prior, "feedback": finding, "source_ref": prior["source_ref"], "current_context": "PROFILE@1"}
+        self.assertEqual(revision_context["prior_output"]["candidate_ref"], finding["candidate_ref"])
+        self.assertEqual(revision_context["feedback"]["source_ref"], revision_context["source_ref"])
+        self.assertEqual(reference_intake_review("EXTRACT@2", finding), "stale_review")
+        next_review = {"candidate_ref": "EXTRACT@2", "severity": "minor", "source_ref": "RFP-INT:p1", "issue_id": "wording"}
+        self.assertEqual(reference_intake_review("EXTRACT@2", next_review), "human_review")
+        self.assertEqual(reference_intake_review("EXTRACT@2", {**next_review, "severity": "uncertain"}), "human_escalation")
+
+    def test_serious_answer_omission_revises_then_repeated_issue_escalates(self):
+        first = {"candidate_ref": "ANSWER@1", "severity": "serious", "scope": "answer_only", "issue_id": "missing-validation"}
+        self.assertEqual(reference_answer_review("ANSWER@1", first), "revise_answer_then_review")
+        second = {**first, "candidate_ref": "ANSWER@2"}
+        self.assertEqual(reference_answer_review("ANSWER@2", second, first), "human_escalation")
+        self.assertEqual(reference_answer_review("ANSWER@2", first), "stale_review")
+        corrected = {**second, "severity": "minor", "issue_id": "wording"}
+        self.assertEqual(reference_answer_review("ANSWER@2", corrected, first), "human_review")
+        self.assertEqual(reference_answer_review("ANSWER@2", {**second, "recurrence": "uncertain"}, first), "human_escalation")
+
+    def test_wp_discovery_requires_rethink_and_separate_approval(self):
+        case = FIXTURES["question_discovery_feedback_case"]
+        finding = {"candidate_ref": "ANSWER@1", "severity": "serious", "scope": "wp_rethink", "issue_id": "third-interface"}
+        self.assertEqual(reference_answer_review("ANSWER@1", finding), "human_rethink_decision")
+        answer = {"content": "The third interface may be missing from the current plan.", "findings": [finding], "wp_refs": ["WP-INT@1"]}
+        self.assertEqual(answer_authority_violations(answer), [])
+        answer["wp_candidates"] = [{"id": "WP-INT", "revision": 2}]
+        answer["new_effort_days"] = "8"
+        self.assertEqual(answer_authority_violations(answer), ["new_effort_days", "wp_candidates"])
+        base, proposal = case["planning_context"]["current_plan"], case["proposal"]
+        self.assertEqual(reference_rethink("pending", "approved"), {"dispatch": None, "effective_change": False})
+        self.assertEqual(reference_rethink("rejected", "approved"), {"dispatch": None, "effective_change": False})
+        self.assertEqual(reference_rethink("authorised", "pending"), {"dispatch": "AI-05", "effective_change": False})
+        status, pending = apply_plan_proposal(base, proposal, approved=False)
+        self.assertEqual(status, "review_required")
+        self.assertEqual(pending, base)
+        # Rethink authorisation permits AI-05 to propose, but is not approval of that proposal.
+        self.assertEqual(reference_rethink("authorised", "approved"), {"dispatch": "AI-05", "effective_change": True})
+        self.assertEqual(apply_plan_proposal(base, proposal, approved=True)[1]["wp_revisions"]["WP-INT"], 2)
+
+    def test_changed_wp_reopens_affected_answers_and_scenario_only(self):
+        case = FIXTURES["change_case"]
+        revised, impacted = apply_proposal(case["base_wp"], case["proposal"], "approved", case["dependencies"])
+        self.assertEqual(impacted, case["expected_affected"])
+        self.assertTrue(set(case["unrelated"]).isdisjoint(impacted))
+        self.assertEqual(revised["days"], "38")
+
+    def test_original_rfp_discovery_replans_before_timeline_answer(self):
+        case = copy.deepcopy(next(c for c in FLOW_CASES if c["id"] == "known_requirement_initial_omission"))
+        case["units"].append({"id": "Q-DEL", "tier": "tier2", "state": "pending", "requires": ["schedule"], "source_ref": "RFP:p3", "output_position": "3"})
+        self.assertEqual(reference_readiness(case)["next_actions"], ["answer:Q-THIRD"])
+        issue = {"candidate_ref": "ANS-THIRD@1", "severity": "serious", "scope": "wp_rethink", "issue_id": "third-interface"}
+        self.assertEqual(reference_answer_review("ANS-THIRD@1", issue), "human_rethink_decision")
+        case["blocking_finding"] = True
+        self.assertEqual(reference_readiness(case)["next_actions"], ["resolve_planning_basis"])
+        self.assertFalse(reference_rethink("authorised", "pending")["effective_change"])
+        self.assertTrue(reference_rethink("authorised", "approved")["effective_change"])
+        case["blocking_finding"] = False
+        case["units"][0]["state"] = "pending"  # Prior answer consumed the revised WP.
+        self.assertEqual(reference_readiness(case)["next_actions"], ["answer:Q-INT", "answer:Q-THIRD"])
+        for unit in case["units"]:
+            if unit["tier"] == "tier1":
+                unit["state"] = "reviewed"
+        self.assertEqual(reference_readiness(case)["next_actions"], ["plan_delivery"])
+        case["schedule"] = "current"
+        self.assertIn("answer:Q-DEL", reference_readiness(case)["next_actions"])
 
 
 if __name__ == "__main__":
