@@ -51,7 +51,7 @@ Dagu is the exclusive execution master. The application owns the business rules 
 | Operational identities, fencing, durable receipts and recovery | Protected ledger | Rebuildable search database |
 | Model selection, prompt/skill/context resolution | Application from approved task config | Arbitrary agent choices |
 | One model invocation | Dagu-commanded CLI adapter | Context engine or hidden app pipeline |
-| Semantic interpretation, synthesis, review, diagnosis | Named AI tasks, or authorised human equivalents | Deterministic format parser/calculator |
+| Semantic interpretation, synthesis, review, diagnosis | Named AI tasks, or authorised human equivalents where permitted; AI-09 is mandatory for AI-08 answers | Deterministic format parser/calculator |
 | Binding approvals, client authority, bid/no-bid | Authorised humans | Agent, success status of Dagu |
 | Schedule, effort/FTE conversion and pricing | Deterministic domain modules | Narrative agent guesses |
 
