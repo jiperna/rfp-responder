@@ -1,0 +1,6 @@
+time=2026-12-31T09:37:06.503+01:00 level=INFO msg="Executing root dag-run" dag=poc-review run-id=reject-case params="request_id=AP-1"
+time=2026-12-31T09:37:06.549+01:00 level=INFO msg="DAG run started" dag=poc-review run-id=reject-case worker-id=local attempt-id=f976df110e2f params="[request_id=AP-1]"
+time=2026-12-31T09:37:06.549+01:00 level=INFO msg="Step started" dag=poc-review run-id=reject-case worker-id=local attempt-id=f976df110e2f step=review
+time=2026-12-31T09:37:06.570+01:00 level=INFO msg="DAG entering wait status - waiting for human input" dag=poc-review run-id=reject-case worker-id=local attempt-id=f976df110e2f
+time=2026-12-31T09:37:06.570+01:00 level=INFO msg="DAG waiting for human input" dag=poc-review run-id=reject-case worker-id=local attempt-id=f976df110e2f
+time=2026-12-31T09:37:06.570+01:00 level=INFO msg="DAG run finished" dag=poc-review run-id=reject-case worker-id=local attempt-id=f976df110e2f status=waiting started-at=2026-12-31T09:37:06.517+01:00 finished-at=2026-12-31T09:37:06.570+01:00
