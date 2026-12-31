@@ -1,0 +1,5 @@
+[
+  {"id":"F-RFP","kind":"primary","anchor":"rfp.md#scope","tags":["migration"],"tokens":4},
+  {"id":"F-ANNEX","kind":"supporting","anchor":"annex.md#interfaces","tags":["integration"],"tokens":5},
+  {"id":"F-UNKNOWN","kind":"supporting","anchor":"annex.md#unknown","tags":[],"tokens":3}
+]

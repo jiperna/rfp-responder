@@ -26,7 +26,8 @@ The controller repeats a Dagu child that re-queries current readiness. A scope c
 | POC-07 | Partial: `python3 PoC/run_retry.py --dagu /path/to/dagu` observes Dagu retry after a synthetic process exit following index update, with one simulated model call and one receipt. Other failure, stale-input, timeout and correction paths remain. |
 | POC-08 | Partial: local unit tests exercise duplicate admission, replacement fence and terminal no-bid. Real Dagu cancellation/re-entry and upstream staleness remain untested. |
 | POC-14 | Partial: single-writer candidate ledger tests recovery from four injected interruption points, index rebuild, corrupted/mixed data rejection and a quiescent copy. It does not test concurrent writers, actual power loss, approval preservation or uncertain restore. |
-| POC-04, 10–13 | NOT RUN / not implemented. |
+| POC-04 | Partial: `python3 PoC/run_context.py --dagu /path/to/dagu` runs synthetic ordered ingestion, synthesis, adversarial check, simulated review and baseline reuse. Unit tests cover missing links, budget, unclassified retention and changed evidence. Actual human gate, per-fragment iteration, durable cache, impact re-entry and foundation-consumer flow remain. |
+| POC-10–13 | NOT RUN / not implemented. |
 | POC-09 | Deferred by the specification. |
 
 The wire probe has its own validated synthetic envelopes; the loop fixture does not yet use them. The candidate ledger is single-writer test code, not a protected or production durability guarantee. Human business decisions and recovery under concurrent writers are not implemented. It is intentionally single-operator and must not be used for real RFP data. A passing probe is not a pass for POC-02 as a whole. In particular, failures within repeated children and fail-closed routing still need dedicated fault tests.
