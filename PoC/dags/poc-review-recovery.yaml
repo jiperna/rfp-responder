@@ -1,0 +1,26 @@
+params:
+  - name: poc_dir
+    required: true
+  - name: state_dir
+    required: true
+steps:
+  - id: save_request
+    run: python3 "$POC_DIR/review_recovery.py" ensure
+    env:
+      POC_DIR: ${params.poc_dir}
+      POC_STATE_DIR: ${params.state_dir}
+  - id: enqueue_review
+    depends: save_request
+    action: dag.enqueue
+    with:
+      dag: poc-review
+      params:
+        request_id: AP1
+    output: ENQUEUED
+  - id: correlate
+    depends: enqueue_review
+    run: python3 "$POC_DIR/review_recovery.py" bind
+    env:
+      POC_DIR: ${params.poc_dir}
+      POC_STATE_DIR: ${params.state_dir}
+      RUN_META: ${ENQUEUED}

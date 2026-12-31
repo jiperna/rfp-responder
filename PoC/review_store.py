@@ -50,6 +50,14 @@ class Reviews:
             except sqlite3.IntegrityError as exc:
                 raise ReviewError('request id already exists') from exc
 
+    def ensure_request(self, request_id, candidate_id, revision, base, digest):
+        existing = self.db.execute('SELECT candidate_id,revision,base,digest,dagu_run,state FROM request WHERE id=?', (request_id,)).fetchone()
+        if existing is None:
+            self.request(request_id, candidate_id, revision, base, digest)
+            return
+        if existing != (candidate_id, revision, base, digest, None, 'pending'):
+            raise ReviewError('request recovery conflict')
+
     def bind_run(self, request_id, run_id):
         with self.db:
             row = self.db.execute('SELECT dagu_run,state FROM request WHERE id=?', (request_id,)).fetchone()

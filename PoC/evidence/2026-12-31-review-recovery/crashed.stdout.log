@@ -1,0 +1,16 @@
+Failed - 2026-12-31T10:04:43.012+01:00
+
+dag: poc-review-recovery (133ms)
+├─log: /private/tmp/rfp-dagu-evidence/review-recovery-2c49dd2778394b2db776f28722bdfa57/home/logs/poc-review-recovery/dag-run_20261231_090443Z_crashed/dag-run_20261231.100443.010.crashed.log
+│
+├─save_request (64ms) [failed]
+│ ├─python3 "$POC_DIR/review_recovery.py" ensure
+│ │
+│ └─error: exit status 75
+│ 
+├─enqueue_review [aborted]
+│ 
+└─correlate [aborted]
+
+Result: Failed
+

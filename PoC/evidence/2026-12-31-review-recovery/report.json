@@ -1,0 +1,75 @@
+{
+  "probe": "review-request-recovery",
+  "dagu_version": "2.32.1",
+  "commands": [
+    [
+      "/private/tmp/dagu-poc-bin/dagu",
+      "scheduler",
+      "--dags",
+      "/private/tmp/rfp-dagu-evidence/review-recovery-2c49dd2778394b2db776f28722bdfa57/home/dags"
+    ],
+    [
+      "/private/tmp/dagu-poc-bin/dagu",
+      "start",
+      "--recursive-output",
+      "--run-id",
+      "crashed",
+      "/private/tmp/rfp-dagu-evidence/review-recovery-2c49dd2778394b2db776f28722bdfa57/home/dags/poc-review-recovery.yaml",
+      "--",
+      "poc_dir=/Users/jiperna/Projects/rfp-responder/PoC",
+      "state_dir=/private/tmp/rfp-dagu-evidence/review-recovery-2c49dd2778394b2db776f28722bdfa57/state"
+    ],
+    [
+      "/private/tmp/dagu-poc-bin/dagu",
+      "start",
+      "--recursive-output",
+      "--run-id",
+      "reentered",
+      "/private/tmp/rfp-dagu-evidence/review-recovery-2c49dd2778394b2db776f28722bdfa57/home/dags/poc-review-recovery.yaml",
+      "--",
+      "poc_dir=/Users/jiperna/Projects/rfp-responder/PoC",
+      "state_dir=/private/tmp/rfp-dagu-evidence/review-recovery-2c49dd2778394b2db776f28722bdfa57/state"
+    ]
+  ],
+  "after_crash": [
+    [
+      "AP1",
+      null,
+      "pending"
+    ]
+  ],
+  "after_reentry": [
+    [
+      "AP1",
+      "9UT5s6FNRNn98P8HzUXYtHsPvkqrZRKaeHLy97tRRbD",
+      "pending"
+    ]
+  ],
+  "child_status": {
+    "name": "poc-review",
+    "dagRunId": "9UT5s6FNRNn98P8HzUXYtHsPvkqrZRKaeHLy97tRRbD",
+    "status": "waiting",
+    "steps": [
+      {
+        "name": "review",
+        "status": "waiting",
+        "stdout": "/private/tmp/rfp-dagu-evidence/review-recovery-2c49dd2778394b2db776f28722bdfa57/home/logs/poc-review/dag-run_20261231_090443Z_9UT5s6FNRNn98P8HzUXYtHsPvkqrZRKaeHLy97tRRbD/run_20261231_090446Z_ba24874a9d92/review.20261231.100446.104.9UT5s6FN.out",
+        "stderr": "/private/tmp/rfp-dagu-evidence/review-recovery-2c49dd2778394b2db776f28722bdfa57/home/logs/poc-review/dag-run_20261231_090443Z_9UT5s6FNRNn98P8HzUXYtHsPvkqrZRKaeHLy97tRRbD/run_20261231_090446Z_ba24874a9d92/review.20261231.100446.104.9UT5s6FN.err"
+      },
+      {
+        "name": "after_approval",
+        "status": "not_started",
+        "stdout": "",
+        "stderr": ""
+      }
+    ]
+  },
+  "checks": {
+    "first_failed_after_save": true,
+    "reentry_succeeded": true,
+    "one_request_bound": true,
+    "bound_review_waiting": true
+  },
+  "verdict": "PASS",
+  "scope": "partial POC-06: crash before enqueue only; duplicate launch after enqueue and real human decision not tested"
+}

@@ -15,8 +15,11 @@ class ReviewTests(unittest.TestCase):
             store = reviews.Reviews(Path(temp) / 'review.sqlite')
             digest = store.stage('C1', 1, 'SNAP1', {'answer': 'one'})
             store.request('AP1', 'C1', 1, 'SNAP1', digest)
+            store.ensure_request('AP1', 'C1', 1, 'SNAP1', digest)
             store.bind_run('AP1', 'RUN1')
             store.bind_run('AP1', 'RUN1')
+            with self.assertRaises(reviews.ReviewError):
+                store.ensure_request('AP1', 'C1', 1, 'SNAP1', digest)
             with self.assertRaises(reviews.ReviewError):
                 store.bind_run('AP1', 'RUN2')
             kwargs = dict(actor='reviewer', actor_kind='human', outcome='approved', dagu_run='RUN1', dagu_status='succeeded', current_base='SNAP1')
