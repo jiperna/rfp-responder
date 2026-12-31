@@ -1,0 +1,21 @@
+time=2026-12-31T09:32:26.920+01:00 level=INFO msg="Executing root dag-run" dag=poc-wire run-id=wire-invalid params="poc_dir=/Users/jiperna/Projects/rfp-responder/PoC request=/private/tmp/rfp-dagu-evidence/wire-e2ce01b1de3440159389829f1e72b591/invalid-request.json result=/private/tmp/rfp-dagu-evidence/wire-e2ce01b1de3440159389829f1e72b591/invalid-result.json"
+time=2026-12-31T09:32:26.957+01:00 level=INFO msg="DAG run started" dag=poc-wire run-id=wire-invalid worker-id=local attempt-id=d917ad38fbac params="[poc_dir=/Users/jiperna/Projects/rfp-responder/PoC request=/private/tmp/rfp-dagu-evidence/wire-e2ce01b1de3440159389829f1e72b591/invalid-request.json result=/private/tmp/rfp-dagu-evidence/wire-e2ce01b1de3440159389829f1e72b591/invalid-result.json]"
+time=2026-12-31T09:32:26.957+01:00 level=INFO msg="Step started" dag=poc-wire run-id=wire-invalid worker-id=local attempt-id=d917ad38fbac step=invoke
+time=2026-12-31T09:32:27.028+01:00 level=INFO msg="DAG run finished" dag=poc-wire run-id=wire-invalid worker-id=local attempt-id=d917ad38fbac status=failed started-at=2026-12-31T09:32:26.932+01:00 finished-at=2026-12-31T09:32:27.028+01:00
+time=2026-12-31T09:32:27.045+01:00 level=ERROR msg="Failed to execute dag-run" dag=poc-wire run-id=wire-invalid err="exit status 1\nrecent stderr (tail):\nTraceback (most recent call last):\n  File \"/Users/jiperna/Projects/rfp-responder/PoC/wire.py\", line 74, in <module>\n    main()\n    ~~~~^^\n  File \"/Users/jiperna/Projects/rfp-responder/PoC/wire.py\", line 51, in main\n    validate_request(req)\n    ~~~~~~~~~~~~~~~~^^^^^\n  File \"/Users/jiperna/Projects/rfp-responder/PoC/wire.py\", line 27, in validate_request\n    require(type(req[key]) is int and req[key] > 0, f'invalid {key}')\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/jiperna/Projects/rfp-responder/PoC/wire.py\", line 17, in require\n    raise ValueError(message)\nValueError: invalid controller_epoch\n"
+Error: failed to execute the dag-run poc-wire (dag-run ID: wire-invalid): exit status 1
+recent stderr (tail):
+Traceback (most recent call last):
+  File "/Users/jiperna/Projects/rfp-responder/PoC/wire.py", line 74, in <module>
+    main()
+    ~~~~^^
+  File "/Users/jiperna/Projects/rfp-responder/PoC/wire.py", line 51, in main
+    validate_request(req)
+    ~~~~~~~~~~~~~~~~^^^^^
+  File "/Users/jiperna/Projects/rfp-responder/PoC/wire.py", line 27, in validate_request
+    require(type(req[key]) is int and req[key] > 0, f'invalid {key}')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jiperna/Projects/rfp-responder/PoC/wire.py", line 17, in require
+    raise ValueError(message)
+ValueError: invalid controller_epoch
+

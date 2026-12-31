@@ -1,0 +1,50 @@
+params:
+  - name: poc_dir
+    required: true
+  - name: request
+    required: true
+  - name: result
+    required: true
+steps:
+  - id: child
+    action: dag.run
+    with:
+      dag: wire-child
+      params:
+        poc_dir: ${params.poc_dir}
+        request: ${params.request}
+        result: ${params.result}
+---
+name: wire-child
+params:
+  - name: poc_dir
+    required: true
+  - name: request
+    required: true
+  - name: result
+    required: true
+steps:
+  - id: prepare
+    run: python3 "$POC_DIR/prepare_wire.py"
+    env:
+      POC_DIR: ${params.poc_dir}
+      REQUEST: ${params.request}
+      ROOT_RUN: ${context.run.root_id}
+      ATTEMPT_ID: ${context.attempt.id}
+  - id: invoke
+    depends: prepare
+    run: python3 "$POC_DIR/wire.py" invoke "$REQUEST" "$RESULT"
+    env:
+      POC_DIR: ${params.poc_dir}
+      REQUEST: ${params.request}
+      RESULT: ${params.result}
+  - id: guard
+    depends: invoke
+    run: python3 "$POC_DIR/wire.py" guard "$REQUEST" "$RESULT"
+    env:
+      POC_DIR: ${params.poc_dir}
+      REQUEST: ${params.request}
+      RESULT: ${params.result}
+    outputs:
+      - name: route
+      - name: artifact_ref

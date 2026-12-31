@@ -19,7 +19,7 @@ The controller repeats a Dagu child that re-queries current readiness. A scope c
 | Specification | Status |
 | --- | --- |
 | POC-02 | Partial: the single reopening/nested-loop probe above. Resume, parameter persistence, not-yet-worked scope already in the FIFO, and other required cases remain untested. |
-| POC-01 | Partial: `python3 PoC/run_wire.py --dagu /path/to/dagu` tests one typed handoff and malformed request through Dagu; `python3 -m unittest discover -s PoC/tests` tests additional malformed results. IDs are synthetic, not actual runtime bindings. |
+| POC-01 | Partial: `python3 PoC/run_wire.py --dagu /path/to/dagu` tests one typed handoff and malformed request through Dagu; `python3 -m unittest discover -s PoC/tests` tests additional malformed results. A child run also binds and checks actual root, child and attempt IDs. Full per-operation schemas and all failure paths remain untested. |
 | POC-03 | Partial: `dags/exhaustion.yaml` was run with Dagu 2.32.1 and failed at the limit, preventing its dependent step. `python3 PoC/run_routes.py --dagu /path/to/dagu` also tests one branch per readiness enum and unknown-route refusal. Branches are markers; convergence and cycle checks remain untested. |
 | POC-05 | Partial: `python3 PoC/run_queue.py --dagu /path/to/dagu` observes a real queued native approval waiting while its parent completes independent work. Candidate binding, decisions, identity, persistence and recovery are untested. |
 | POC-06 | Partial: `python3 PoC/run_review.py --dagu /path/to/dagu` observes approve, reject and push-back in actual Dagu. It starts an isolated **unauthenticated loopback-only** test server and uses synthetic decisions; no business record, attribution, candidate binding or crash reconciliation is tested. |

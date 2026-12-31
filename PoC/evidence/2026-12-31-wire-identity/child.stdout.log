@@ -1,0 +1,31 @@
+Succeeded - 2026-12-31T09:32:27.140+01:00
+
+dag: poc-wire-child (287ms)
+├─log: /private/tmp/rfp-dagu-evidence/wire-e2ce01b1de3440159389829f1e72b591/dagu-home/logs/poc-wire-child/dag-run_20261231_083227Z_wire-child-root/dag-run_20261231.093227.139.wire-chi.log
+│
+└─child (254ms) [succeeded]
+  ├─stdout: /private/tmp/rfp-dagu-evidence/wire-e2ce01b1de3440159389829f1e72b591/dagu-home/logs/poc-wire-child/dag-run_20261231_083227Z_wire-child-root/run_20261231_083227Z_504a6a70560b/child.20261231.093227.173.wire-chi.out
+  │   {
+  │   "name": "wire-child",
+  │   "dagRunId": "ER1KnAjMkqTEXCP1zAxU3CmLqF3DakUpTgcBBKSuu8vm",
+  │   "params": "poc_dir=/Users/jiperna/Projects/rfp-responder/PoC
+  │   request=/private/tmp/rfp-dagu-evidence/wire-e2ce01b1de3440159389829f1e72
+  │   b591/child-request.json
+  │   result=/private/tmp/rfp-dagu-evidence/wire-e2ce01b1de3440159389829f1e72b
+  │   591/child-result.json",
+  │   "outputs": {},
+  │   "status": "succeeded"
+  │   }
+  │
+  └─subdag: ER1KnAjMkqTEXCP1zAxU3CmLqF3DakUpTgcBBKSuu8vm [poc_dir="/Users/jiperna/Projects/rfp-responder/PoC" request="/private/tmp/rfp-dagu-evidence/wire-e2ce01b1de3440159389829f1e72b591/child-request.json" result="/private/tmp/rfp-dagu-evidence/wire-e2ce01b1de3440159389829f1e72b591/child-result.json"] (wire-child: succeeded)
+    ├─prepare (73ms) [succeeded]
+    │ └─python3 "$POC_DIR/prepare_wire.py"
+    │ 
+    ├─invoke (57ms) [succeeded]
+    │ └─python3 "$POC_DIR/wire.py" invoke "$REQUEST" "$RESULT"
+    │ 
+    └─guard (49ms) [succeeded]
+      └─python3 "$POC_DIR/wire.py" guard "$REQUEST" "$RESULT"
+
+Result: Succeeded
+

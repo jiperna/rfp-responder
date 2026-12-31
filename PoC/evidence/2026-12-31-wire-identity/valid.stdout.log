@@ -1,0 +1,16 @@
+Succeeded - 2026-12-31T09:32:26.668+01:00
+
+dag: poc-wire (182ms)
+├─log: /private/tmp/rfp-dagu-evidence/wire-e2ce01b1de3440159389829f1e72b591/dagu-home/logs/poc-wire/dag-run_20261231_083226Z_wire-valid/dag-run_20261231.093226.667.wire-val.log
+│
+├─invoke (69ms) [succeeded]
+│ └─python3 "$POC_DIR/wire.py" invoke "$REQUEST" "$RESULT"
+│ 
+├─guard (56ms) [succeeded]
+│ └─python3 "$POC_DIR/wire.py" guard "$REQUEST" "$RESULT"
+│ 
+└─consume (15ms) [succeeded]
+  └─test "$ROUTE" = process_scope && test "$ARTIFACT" = ART-1
+
+Result: Succeeded
+

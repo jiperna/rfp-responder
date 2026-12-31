@@ -3,6 +3,7 @@
 import argparse
 import json
 import os
+import re
 import subprocess
 import uuid
 from pathlib import Path
@@ -35,9 +36,22 @@ def main():
         (root / (case + '.stderr.log')).write_text(proc.stderr)
         checks[case] = {'command': cmd, 'exit_code': proc.returncode,
                         'passed': (proc.returncode == 0 and result.exists()) if case == 'valid' else (proc.returncode != 0 and not result.exists())}
+    request = root / 'child-request.json'
+    result = root / 'child-result.json'
+    cmd = [args.dagu, 'start', '--recursive-output', '--run-id', 'wire-child-root',
+           str(HERE / 'dags/poc-wire-child.yaml'), '--', f'poc_dir={HERE}', f'request={request}', f'result={result}']
+    proc = subprocess.run(cmd, env=env, text=True, capture_output=True)
+    (root / 'child.stdout.log').write_text(proc.stdout)
+    (root / 'child.stderr.log').write_text(proc.stderr)
+    actual = json.loads(request.read_text()) if request.exists() else {}
+    child_log = re.search(r'sub-dag=wire-child sub-run-id=(\S+).*?dag=wire-child run-id=(\S+).*?attempt-id=(\S+)', proc.stderr)
+    checks['actual_identity'] = {'command': cmd, 'exit_code': proc.returncode,
+        'passed': bool(proc.returncode == 0 and result.exists() and child_log and actual.get('dagu_run_id') == 'wire-child-root'
+                       and actual.get('child_run_id') == child_log.group(1) == child_log.group(2)
+                       and actual.get('attempt_id') == child_log.group(3))}
     report = {'probe': 'wire-handoff', 'dagu_version': version, 'checks': checks,
               'verdict': 'PASS' if all(c['passed'] for c in checks.values()) else 'FAIL',
-              'scope': 'partial POC-01: fixture IDs are synthetic; no actual attempt/child identity binding yet'}
+              'scope': 'partial POC-01: actual root/child/attempt IDs bound; full operation schemas and failure paths remain'}
     (root / 'report.json').write_text(json.dumps(report, indent=2) + '\n')
     print(json.dumps(report, indent=2))
     print('Evidence:', root)

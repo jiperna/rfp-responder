@@ -1,0 +1,15 @@
+{
+  "approval_refs": [],
+  "control": {
+    "next_action": "process_scope"
+  },
+  "execution_id": "EXEC-42",
+  "findings": [],
+  "input_snapshot": "SNAP-10",
+  "operation_id": "OP-3.1",
+  "outputs": {
+    "artifact_ref": "ART-1"
+  },
+  "schema_version": 1,
+  "status": "success"
+}
