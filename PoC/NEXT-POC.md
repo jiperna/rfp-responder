@@ -2,11 +2,13 @@
 
 Status applies to the PoC, not the product. Use synthetic data and retain commands, versions, run IDs and actual versus expected outcomes. Do not treat synthetic decisions as human authorization.
 
-## 1. Duplicate review launch and reconciliation — IN PROGRESS
+## 1. Duplicate review launch and reconciliation — SUPERSEDED
+
+This exploratory approach is closed as superseded, not passed. The agreed direction is to prevent a second active instance of an ID; see items 3–5. The original candidate and its outstanding checks remain below for context, not as the current implementation plan.
 
 **Already observed:** two parent runs can create two native `dag.enqueue` review runs for the same request. Same-parent retry preserved one run; the standalone `dagu enqueue --run-id` CLI rejected duplicate IDs and retained the original waiting run. See [assessment](DAGU-ASSESSMENT.md#detached-review-and-duplicate-launches).
 
-**Candidate to test:** use a stable Dagu run ID tied to an exact persisted approval request and candidate/base. On an existing-ID response, inspect the existing run and its exact binding before correlating it. This is a PoC candidate, not an agreed product integration or a business approval.
+**Original candidate:** use a stable Dagu run ID tied to an exact persisted approval request and candidate/base. On an existing-ID response, inspect the existing run and its exact binding before correlating it. This was a PoC candidate, not an agreed product integration or a business approval. Its uncompleted checks were:
 
 - [ ] Verify two concurrent launches with the same exact request leave one Dagu run and one correlated request.
 - [ ] Inject process exit before enqueue and after Dagu accepts enqueue but before correlation; recover from a different parent run without a duplicate.
@@ -27,3 +29,23 @@ Status applies to the PoC, not the product. Use synthetic data and retain comman
 - [ ] Verify the agent cannot reach Dagu approval controls or mutate authoritative documents/ledger, while an attributable human can inspect and decide the exact candidate.
 - [ ] Exercise stale and duplicate human decisions and verify that denial is enforced outside prompts.
 - [ ] Record the actual Dagu version, license/role behavior, sandbox settings, credential exposure, limitations and any unresolved architecture choice.
+
+## 3. Multi-level identifiers — PENDING
+
+- [ ] Explore how identifiers relate an item (section, question or work package), its stages and successive attempts; define the level at which the single-active-instance rule applies.
+- [ ] Discuss and agree the identifier model before changing specifications or implementing it.
+
+## 4. Single-instance enforcement — PENDING
+
+**Agreed rule:** do not start more than one instance of an ID until the prior instance has finished successfully or unsuccessfully, or has been killed. Waiting for review keeps the ID occupied and must not allow further work to launch for that ID. A timeout or kill request alone does not establish that the prior instance has stopped or has been prevented from making authoritative changes.
+
+- [ ] Determine whether Dagu can enforce the rule across all launch and retry paths or whether an authoritative admission mechanism is needed; agree the design before implementation.
+- [ ] Test simultaneous start attempts, normal completion, failure, waiting for review, cancellation and timeout.
+- [ ] Test interruption and uncertain prior state, including in-flight external operations, before allowing a replacement. Coordinate this with item 5.
+- [ ] Revisit stale or superseded reviews and duplicate decisions under the agreed rule; the superseded fixture still launched a stale review.
+
+## 5. Failed-instance handling — PENDING
+
+- [ ] Define how to detect and recover partial effects and when a retry or replacement is permitted.
+- [ ] Define how an uncertain or unresponsive instance is confirmed stopped or prevented from making further authoritative changes before releasing its ID.
+- [ ] Agree the design and test representative interruption, retry and external-operation cases alongside item 4.
