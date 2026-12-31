@@ -1,0 +1,36 @@
+{
+  "probe": "manual-reentry",
+  "dagu_version": "2.32.1",
+  "commands": [
+    [
+      "/private/tmp/dagu-poc-bin/dagu",
+      "start",
+      "--recursive-output",
+      "--run-id",
+      "initial",
+      "/Users/jiperna/Projects/rfp-responder/PoC/dags/controller.yaml",
+      "--",
+      "state_dir=/private/tmp/rfp-dagu-evidence/reentry-6a395c084b30436080a23bb2308ccbfe/state",
+      "poc_dir=/Users/jiperna/Projects/rfp-responder/PoC"
+    ],
+    [
+      "/private/tmp/dagu-poc-bin/dagu",
+      "start",
+      "--recursive-output",
+      "--run-id",
+      "reentry",
+      "/Users/jiperna/Projects/rfp-responder/PoC/dags/controller.yaml",
+      "--",
+      "state_dir=/private/tmp/rfp-dagu-evidence/reentry-6a395c084b30436080a23bb2308ccbfe/state",
+      "poc_dir=/Users/jiperna/Projects/rfp-responder/PoC"
+    ]
+  ],
+  "checks": {
+    "both_runs_succeeded": true,
+    "only_changed_scope_reentered": true,
+    "changed_member_revisited": true,
+    "one_ack": true
+  },
+  "verdict": "PASS",
+  "scope": "partial POC-06/12: synthetic operator and amendment, no authority, estimates or scenario activation"
+}
