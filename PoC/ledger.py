@@ -32,8 +32,15 @@ class Ledger:
         self.root.mkdir(parents=True, exist_ok=True)
         self.snapshots = self.root / 'snapshots'
         self.snapshots.mkdir(exist_ok=True)
-        self.db = sqlite3.connect(self.root / 'ledger.sqlite')
+        db_path = self.root / 'ledger.sqlite'
+        existing = db_path.exists()
+        self.db = sqlite3.connect(db_path)
         self.db.execute('PRAGMA synchronous=FULL')
+        if existing:
+            tables = {row[0] for row in self.db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+            if not {'meta', 'intents', 'receipts'}.issubset(tables):
+                self.db.close()
+                raise ProtocolError('uncertain ledger recovery: missing protected table')
         self.db.executescript('''
             CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS intents (key TEXT PRIMARY KEY, request_digest TEXT NOT NULL,
@@ -43,11 +50,17 @@ class Ledger:
                 snapshot TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS projection (snapshot TEXT PRIMARY KEY, content TEXT NOT NULL);
         ''')
-        with self.db:
-            self.db.execute("INSERT OR IGNORE INTO meta VALUES ('epoch','0')")
-            self.db.execute("INSERT OR IGNORE INTO meta VALUES ('controller','')")
-            self.db.execute("INSERT OR IGNORE INTO meta VALUES ('pointer','GENESIS')")
-            self.db.execute("INSERT OR IGNORE INTO meta VALUES ('terminal','false')")
+        if existing:
+            meta = dict(self.db.execute('SELECT key,value FROM meta'))
+            if not {'epoch', 'controller', 'pointer', 'terminal'}.issubset(meta) or not meta['epoch'].isdigit() or meta['terminal'] not in {'true', 'false'} or not meta['pointer']:
+                self.db.close()
+                raise ProtocolError('uncertain ledger recovery: missing or invalid metadata')
+        else:
+            with self.db:
+                self.db.execute("INSERT INTO meta VALUES ('epoch','0')")
+                self.db.execute("INSERT INTO meta VALUES ('controller','')")
+                self.db.execute("INSERT INTO meta VALUES ('pointer','GENESIS')")
+                self.db.execute("INSERT INTO meta VALUES ('terminal','false')")
 
     def close(self):
         self.db.close()

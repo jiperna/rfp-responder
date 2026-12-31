@@ -45,6 +45,33 @@ class LedgerTests(unittest.TestCase):
                 store.rebuild_index()
             store.close()
 
+    def test_uncertain_protected_ledger_refused_but_index_rebuilds(self):
+        for damage in ('metadata', 'receipts'):
+            with self.subTest(damage=damage), tempfile.TemporaryDirectory() as root:
+                store = ledger.Ledger(root)
+                store.admit('A')
+                with store.db:
+                    if damage == 'metadata':
+                        store.db.execute("DELETE FROM meta WHERE key='epoch'")
+                    else:
+                        store.db.execute('DROP TABLE receipts')
+                store.close()
+                with self.assertRaises(ledger.ProtocolError):
+                    ledger.Ledger(root)
+        with tempfile.TemporaryDirectory() as root:
+            store = ledger.Ledger(root)
+            epoch = store.admit('A')
+            snapshot = store.publish('A', epoch, 'one', 'GENESIS', {'answer': 'one'})
+            with store.db:
+                store.db.execute('DROP TABLE projection')
+            store.close()
+            store = ledger.Ledger(root)
+            with self.assertRaises(ledger.ProtocolError):
+                store.read_current(snapshot)
+            store.rebuild_index()
+            self.assertEqual(store.read_current(snapshot), {'answer': 'one'})
+            store.close()
+
     def test_quiescent_copy_retains_snapshot_fence_and_receipt(self):
         with tempfile.TemporaryDirectory() as temp:
             original = Path(temp) / 'original'
