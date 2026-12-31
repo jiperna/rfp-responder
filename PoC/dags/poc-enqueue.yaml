@@ -1,0 +1,24 @@
+params:
+  - name: metadata
+    required: true
+  - name: marker
+    required: true
+steps:
+  - id: enqueue_review
+    action: dag.enqueue
+    with:
+      dag: poc-review
+      params:
+        request_id: AP-1
+    output: ENQUEUED
+  - id: record_enqueue
+    depends: enqueue_review
+    run: printf '%s\n' "$RUN_META" > "$METADATA.tmp" && mv "$METADATA.tmp" "$METADATA"
+    env:
+      RUN_META: ${ENQUEUED}
+      METADATA: ${params.metadata}
+  - id: independent
+    depends: record_enqueue
+    run: sleep 4 && printf 'independent scope processed\n' > "$MARKER"
+    env:
+      MARKER: ${params.marker}

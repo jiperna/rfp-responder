@@ -1,0 +1,14 @@
+params:
+  - name: request_id
+    required: true
+steps:
+  - id: review
+    run: printf 'Synthetic review request %s\n' "$REQUEST_ID"
+    env:
+      REQUEST_ID: ${params.request_id}
+    approval:
+      prompt: Review the synthetic candidate
+      input: [FEEDBACK]
+  - id: after_approval
+    depends: review
+    run: echo 'Approval step resumed; this is not a business decision.'

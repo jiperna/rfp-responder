@@ -21,7 +21,8 @@ The controller repeats a Dagu child that re-queries current readiness. A scope c
 | POC-02 | Partial: the single reopening/nested-loop probe above. Resume, parameter persistence, not-yet-worked scope already in the FIFO, and other required cases remain untested. |
 | POC-01 | Partial: `python3 PoC/run_wire.py --dagu /path/to/dagu` tests one typed handoff and malformed request through Dagu; `python3 -m unittest discover -s PoC/tests` tests additional malformed results. IDs are synthetic, not actual runtime bindings. |
 | POC-03 | Partial: `dags/exhaustion.yaml` was run with Dagu 2.32.1 and failed at the limit, preventing its dependent step. Other routes, convergence and cycle checks are not yet implemented. |
-| POC-04–08, 10–14 | NOT RUN / not implemented. |
+| POC-05 | Partial: `python3 PoC/run_queue.py --dagu /path/to/dagu` observes a real queued native approval waiting while its parent completes independent work. Candidate binding, decisions, identity, persistence and recovery are untested. |
+| POC-04, 06–08, 10–14 | NOT RUN / not implemented. |
 | POC-09 | Deferred by the specification. |
 
 This simple fixture has no validated request/result envelopes, durable ledger, controller fencing, human decisions or recovery guarantees. It is intentionally single-operator and must not be used for real RFP data. A passing probe is not a pass for POC-02 as a whole. In particular, failures within repeated children and fail-closed routing still need dedicated fault tests.

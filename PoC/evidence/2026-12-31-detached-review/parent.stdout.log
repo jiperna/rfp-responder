@@ -1,0 +1,26 @@
+Succeeded - 2026-12-31T09:26:09.127+01:00
+
+dag: poc-enqueue (4.3s)
+├─log: /private/tmp/rfp-dagu-evidence/queue-41080efed2c94d44b6f2133376459c16/home/logs/poc-enqueue/dag-run_20261231_082609Z_parent/dag-run_20261231.092609.120.parent.log
+│
+├─enqueue_review (133ms) [succeeded]
+│ ├─stdout: /private/tmp/rfp-dagu-evidence/queue-41080efed2c94d44b6f2133376459c16/home/logs/poc-enqueue/dag-run_20261231_082609Z_parent/run_20261231_082609Z_1d142d36fd11/enqueue_review.20261231.092609.192.parent.out
+│ │   {
+│ │   "name": "poc-review",
+│ │   "dagRunId": "F4HnYQaaxStSmY5zjvTw2HezWVdqddQiXCQ3XMQ4Uqxy",
+│ │   "params": "request_id=\"AP-1\"",
+│ │   "queue": "poc-review",
+│ │   "status": "queued"
+│ │   }
+│ │
+│ └─subdag: F4HnYQaaxStSmY5zjvTw2HezWVdqddQiXCQ3XMQ4Uqxy [request_id="AP-1"]
+│ 
+├─record_enqueue (41ms) [succeeded]
+│ └─printf '%s\n' "$RUN_META" > "$METADATA.tmp" && mv "$METADATA.tmp"
+│     "$METADATA"
+│ 
+└─independent (4.0s) [succeeded]
+  └─sleep 4 && printf 'independent scope processed\n' > "$MARKER"
+
+Result: Succeeded
+
