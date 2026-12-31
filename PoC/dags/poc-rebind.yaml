@@ -1,0 +1,43 @@
+params:
+  - name: poc_dir
+    required: true
+  - name: state_dir
+    required: true
+steps:
+  - id: initialize
+    run: python3 "$POC_DIR/rebind_cli.py" initialize
+    env:
+      POC_DIR: ${params.poc_dir}
+      POC_STATE_DIR: ${params.state_dir}
+  - id: stale_attempt
+    depends: initialize
+    run: python3 "$POC_DIR/rebind_cli.py" attempt-stale
+    env:
+      POC_DIR: ${params.poc_dir}
+      POC_STATE_DIR: ${params.state_dir}
+    outputs:
+      - name: status
+  - id: guard_stale
+    depends: stale_attempt
+    run: test "$STATUS" = stale_input
+    env:
+      STATUS: ${steps.stale_attempt.outputs.status}
+  - id: rebind
+    depends: guard_stale
+    run: python3 "$POC_DIR/rebind_cli.py" rebind
+    env:
+      POC_DIR: ${params.poc_dir}
+      POC_STATE_DIR: ${params.state_dir}
+  - id: rebound_attempt
+    depends: rebind
+    run: python3 "$POC_DIR/rebind_cli.py" attempt-rebound
+    env:
+      POC_DIR: ${params.poc_dir}
+      POC_STATE_DIR: ${params.state_dir}
+    outputs:
+      - name: status
+  - id: guard_rebound
+    depends: rebound_attempt
+    run: test "$STATUS" = success
+    env:
+      STATUS: ${steps.rebound_attempt.outputs.status}

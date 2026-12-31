@@ -1,0 +1,9 @@
+time=2026-12-31T10:02:21.955+01:00 level=INFO msg="Executing root dag-run" dag=poc-rebind run-id=rebind params="poc_dir=/Users/jiperna/Projects/rfp-responder/PoC state_dir=/private/tmp/rfp-dagu-evidence/rebind-cae9c3bdfcaf47ed95b35a12ed98c48c/state"
+time=2026-12-31T10:02:22.038+01:00 level=INFO msg="DAG run started" dag=poc-rebind run-id=rebind worker-id=local attempt-id=f4ca6f80d3e4 params="[poc_dir=/Users/jiperna/Projects/rfp-responder/PoC state_dir=/private/tmp/rfp-dagu-evidence/rebind-cae9c3bdfcaf47ed95b35a12ed98c48c/state]"
+time=2026-12-31T10:02:22.039+01:00 level=INFO msg="Step started" dag=poc-rebind run-id=rebind worker-id=local attempt-id=f4ca6f80d3e4 step=initialize
+time=2026-12-31T10:02:22.116+01:00 level=INFO msg="Step started" dag=poc-rebind run-id=rebind worker-id=local attempt-id=f4ca6f80d3e4 step=stale_attempt
+time=2026-12-31T10:02:22.181+01:00 level=INFO msg="Step started" dag=poc-rebind run-id=rebind worker-id=local attempt-id=f4ca6f80d3e4 step=guard_stale
+time=2026-12-31T10:02:22.207+01:00 level=INFO msg="Step started" dag=poc-rebind run-id=rebind worker-id=local attempt-id=f4ca6f80d3e4 step=rebind
+time=2026-12-31T10:02:22.266+01:00 level=INFO msg="Step started" dag=poc-rebind run-id=rebind worker-id=local attempt-id=f4ca6f80d3e4 step=rebound_attempt
+time=2026-12-31T10:02:22.337+01:00 level=INFO msg="Step started" dag=poc-rebind run-id=rebind worker-id=local attempt-id=f4ca6f80d3e4 step=guard_rebound
+time=2026-12-31T10:02:22.358+01:00 level=INFO msg="DAG run finished" dag=poc-rebind run-id=rebind worker-id=local attempt-id=f4ca6f80d3e4 status=succeeded started-at=2026-12-31T10:02:21.999+01:00 finished-at=2026-12-31T10:02:22.358+01:00
