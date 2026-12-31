@@ -12,13 +12,13 @@ python3 PoC/run.py --dagu /path/to/dagu
 
 The runner creates a separate `.runs/<id>` directory, including an isolated Dagu home, fixture, captured logs and machine-readable assertions. It executes the actual Dagu binary; it does not call Claude or an external service. Each run takes around 10–20 seconds. `.runs` is ignored by Git. To store evidence elsewhere use `--runs-dir /path/to/evidence`.
 
-The controller repeats a Dagu child that re-queries current readiness. A scope child repeats another child that processes one member. Scope B introduces a change that reopens the already processed A, and the assertions require FIFO selection, fresh child run IDs and one acknowledgement per generation. Empty terminates this probe only; it is not an assertion that the bid is complete.
+The controller repeats a Dagu child that re-queries current readiness. A scope child repeats another child that processes one member. Scope B introduces a change that reopens the already processed A and changes the not-yet-worked C already in the FIFO. Assertions require FIFO selection, C processed at its new generation, fresh child run IDs and one acknowledgement per generation. Empty terminates this probe only; it is not an assertion that the bid is complete.
 
 ## Coverage and limitations
 
 | Specification | Status |
 | --- | --- |
-| POC-02 | Partial: the single reopening/nested-loop probe above. Resume, parameter persistence, not-yet-worked scope already in the FIFO, and other required cases remain untested. |
+| POC-02 | Partial: the single reopening/nested-loop probe above. Resume, parameter persistence, and other required cases remain untested. |
 | POC-01 | Partial: `python3 PoC/run_wire.py --dagu /path/to/dagu` tests one typed handoff and malformed request through Dagu; `python3 -m unittest discover -s PoC/tests` tests additional malformed results. A child run also binds and checks actual root, child and attempt IDs. Full per-operation schemas and all failure paths remain untested. |
 | POC-03 | Partial: `dags/exhaustion.yaml` was run with Dagu 2.32.1 and failed at the limit, preventing its dependent step. `python3 PoC/run_routes.py --dagu /path/to/dagu` also tests one branch per readiness enum and unknown-route refusal. Branches are markers; convergence and cycle checks remain untested. |
 | POC-05 | Partial: `python3 PoC/run_queue.py --dagu /path/to/dagu` observes a real queued native approval waiting while its parent completes independent work. Candidate binding, decisions, identity, persistence and recovery are untested. |

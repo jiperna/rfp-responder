@@ -1,8 +1,43 @@
 {
   "change_applied": false,
   "scopes": [
-    {"id": "A", "generation": 1, "reviewed": 0, "members": [{"id": "A1", "reviewed": 0}, {"id": "A2", "reviewed": 0}]},
-    {"id": "B", "generation": 1, "reviewed": 0, "members": [{"id": "B1", "reviewed": 0}]}
+    {
+      "id": "A",
+      "generation": 1,
+      "reviewed": 0,
+      "members": [
+        {
+          "id": "A1",
+          "reviewed": 0
+        },
+        {
+          "id": "A2",
+          "reviewed": 0
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "generation": 1,
+      "reviewed": 0,
+      "members": [
+        {
+          "id": "B1",
+          "reviewed": 0
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "generation": 1,
+      "reviewed": 0,
+      "members": [
+        {
+          "id": "C1",
+          "reviewed": 0
+        }
+      ]
+    }
   ],
   "trace": []
 }

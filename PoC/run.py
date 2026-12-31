@@ -38,9 +38,9 @@ def main():
     acks = [(e['scope'], e['generation']) for e in trace if e['operation'] == 'ack']
     checks = {
         'dagu_succeeded': result.returncode == 0,
-        'fresh_fifo_reopen_then_empty': query == [('process_scope', 'A'), ('process_scope', 'B'), ('process_scope', 'A'), ('empty', 'none')],
-        'members_revisited_on_new_generation': members == [('A', 'A1', 1), ('A', 'A2', 1), ('B', 'B1', 1), ('A', 'A1', 2), ('A', 'A2', 2)],
-        'single_ack_per_scope_generation': acks == [('A', 1), ('B', 1), ('A', 2)],
+        'fresh_fifo_reopen_then_empty': query == [('process_scope', 'A'), ('process_scope', 'B'), ('process_scope', 'A'), ('process_scope', 'C'), ('empty', 'none')],
+        'members_revisited_on_new_generation': members == [('A', 'A1', 1), ('A', 'A2', 1), ('B', 'B1', 1), ('A', 'A1', 2), ('A', 'A2', 2), ('C', 'C1', 2)],
+        'single_ack_per_scope_generation': acks == [('A', 1), ('B', 1), ('A', 2), ('C', 2)],
         'distinct_child_run_ids': len({e['run'] for e in trace}) == len(trace) and all(e['run'] != 'unknown' for e in trace),
     }
     report = {'probe': 'nested-loop-reopen', 'dagu_version': version, 'command': cmd,

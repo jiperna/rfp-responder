@@ -60,6 +60,9 @@ def main():
             # A later scope reopens an earlier scope, including a member already in the FIFO.
             if scope['id'] == 'B' and member['id'] == 'B1' and not state['change_applied']:
                 state['scopes'][0]['generation'] += 1
+                pending_scope = next((s for s in state['scopes'] if s['id'] == 'C'), None)
+                if pending_scope is not None:
+                    pending_scope['generation'] += 1
                 state['change_applied'] = True
             done = False
         else:
