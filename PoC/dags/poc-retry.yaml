@@ -3,6 +3,8 @@ params:
     required: true
   - name: state_dir
     required: true
+  - name: fault
+    required: true
 steps:
   - id: simulate_model
     run: printf 'simulated invocation\n' >> "$STATE_DIR/model-calls"
@@ -14,6 +16,7 @@ steps:
     env:
       POC_DIR: ${params.poc_dir}
       POC_STATE_DIR: ${params.state_dir}
+      POC_FAULT: ${params.fault}
     retry_policy:
       limit: 1
       interval_sec: 1

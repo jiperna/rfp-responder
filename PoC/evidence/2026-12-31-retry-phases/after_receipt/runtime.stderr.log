@@ -1,0 +1,6 @@
+time=2026-12-31T10:00:46.314+01:00 level=INFO msg="Executing root dag-run" dag=poc-retry run-id=retry-probe params="poc_dir=/Users/jiperna/Projects/rfp-responder/PoC state_dir=/private/tmp/rfp-dagu-evidence/retry-7718e6faf41444338c3a802492f16bff/state fault=after_receipt"
+time=2026-12-31T10:00:46.405+01:00 level=INFO msg="DAG run started" dag=poc-retry run-id=retry-probe worker-id=local attempt-id=aee3640dad12 params="[poc_dir=/Users/jiperna/Projects/rfp-responder/PoC state_dir=/private/tmp/rfp-dagu-evidence/retry-7718e6faf41444338c3a802492f16bff/state fault=after_receipt]"
+time=2026-12-31T10:00:46.405+01:00 level=INFO msg="Step started" dag=poc-retry run-id=retry-probe worker-id=local attempt-id=aee3640dad12 step=simulate_model
+time=2026-12-31T10:00:46.437+01:00 level=INFO msg="Step started" dag=poc-retry run-id=retry-probe worker-id=local attempt-id=aee3640dad12 step=publish
+time=2026-12-31T10:00:46.490+01:00 level=INFO msg="Step execution failed; retrying" dag=poc-retry run-id=retry-probe worker-id=local attempt-id=aee3640dad12 step=publish err="exit status 75" retry=0 exit-code=75
+time=2026-12-31T10:00:47.575+01:00 level=INFO msg="DAG run finished" dag=poc-retry run-id=retry-probe worker-id=local attempt-id=aee3640dad12 status=succeeded started-at=2026-12-31T10:00:46.366+01:00 finished-at=2026-12-31T10:00:47.575+01:00

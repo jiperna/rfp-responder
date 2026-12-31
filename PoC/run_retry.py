@@ -13,6 +13,7 @@ HERE = Path(__file__).resolve().parent
 def main():
     p = argparse.ArgumentParser()
     p.add_argument('--dagu', default='dagu')
+    p.add_argument('--fault', choices=['intent', 'pointer', 'index', 'after_receipt'], default='index')
     p.add_argument('--runs-dir', type=Path, default=HERE / '.runs')
     args = p.parse_args()
     version = subprocess.run([args.dagu, 'version'], check=True, capture_output=True, text=True).stdout.strip()
@@ -24,7 +25,7 @@ def main():
     assert store.admit('controller') == 1
     store.close()
     env = dict(os.environ, DAGU_HOME=str(root / 'home'), DAGU_SKIP_EXAMPLES='true')
-    cmd = [args.dagu, 'start', '--recursive-output', '--run-id', 'retry-probe', str(HERE / 'dags/poc-retry.yaml'), '--', f'poc_dir={HERE}', f'state_dir={state}']
+    cmd = [args.dagu, 'start', '--recursive-output', '--run-id', 'retry-probe', str(HERE / 'dags/poc-retry.yaml'), '--', f'poc_dir={HERE}', f'state_dir={state}', f'fault={args.fault}']
     result = subprocess.run(cmd, env=env, text=True, capture_output=True)
     (root / 'runtime.stdout.log').write_text(result.stdout)
     (root / 'runtime.stderr.log').write_text(result.stderr)
@@ -35,12 +36,12 @@ def main():
         visible = store.read_current(pointer) == {'answer': 'synthetic'}
     except Exception:
         visible = False
-    checks = {'dagu_succeeded': result.returncode == 0, 'fault_triggered': (state / 'fault-injected').exists(),
+    checks = {'dagu_succeeded': result.returncode == 0, 'fault_triggered': (state / 'fault-injected').exists() and (state / 'fault-injected').read_text().strip() == args.fault,
               'model_called_once': (state / 'model-calls').read_text().splitlines() == ['simulated invocation'],
               'one_receipt': len(receipts) == 1 and receipts[0][2] == pointer,
               'index_and_snapshot_visible': visible,
               'dagu_reports_retry': 'Step execution failed; retrying' in result.stderr and 'exit-code=75' in result.stderr}
-    report = {'probe': 'retry-after-index', 'dagu_version': version, 'command': cmd, 'checks': checks,
+    report = {'probe': 'retry-after-' + args.fault, 'fault': args.fault, 'dagu_version': version, 'command': cmd, 'checks': checks,
               'pointer': pointer, 'receipts': receipts,
               'verdict': 'PASS' if all(checks.values()) else 'FAIL',
               'scope': 'partial POC-07/14; single-writer fixture, simulated model, not production durability or access isolation'}

@@ -1,0 +1,18 @@
+Succeeded - 2026-12-31T10:00:46.366+01:00
+
+dag: poc-retry (1.2s)
+├─log: /private/tmp/rfp-dagu-evidence/retry-7718e6faf41444338c3a802492f16bff/home/logs/poc-retry/dag-run_20261231_090046Z_retry-probe/dag-run_20261231.100046.365.retry-pr.log
+│
+├─simulate_model (32ms) [succeeded]
+│ └─printf 'simulated invocation\n' >> "$STATE_DIR/model-calls"
+│ 
+└─publish (1.1s) [succeeded]
+  ├─python3 "$POC_DIR/publish_cli.py"
+  │
+  └─stdout: /private/tmp/rfp-dagu-evidence/retry-7718e6faf41444338c3a802492f16bff/home/logs/poc-retry/dag-run_20261231_090046Z_retry-probe/run_20261231_090046Z_aee3640dad12/publish.20261231.100046.437.retry-pr.out
+      {"snapshot":
+      "7ddadbba0111224670fccd94c858ecbb9aede41424c18f25317fe68bc8af4a63",
+      "status": "receipt_committed"}
+
+Result: Succeeded
+
