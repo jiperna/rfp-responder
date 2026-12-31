@@ -1,0 +1,7 @@
+steps:
+  - id: restricted_agent
+    action: agent.run
+    with:
+      provider: codex
+      model: gpt-6.1-terra
+      prompt: 'Synthetic probe: return the word ready.'

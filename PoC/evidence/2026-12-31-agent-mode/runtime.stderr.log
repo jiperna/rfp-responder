@@ -1,0 +1,1 @@
+Error: failed to load DAG from /Users/jiperna/Projects/rfp-responder/PoC/dags/poc-agent-run-login.yaml: failed to build DAG: field 'steps.restricted_agent.with.connection': connection_required: an agent.run step runs its CLI on a model connection; set connection, or llm.connection of the DAG

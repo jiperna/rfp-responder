@@ -1,0 +1,16 @@
+{
+  "probe": "agent-run-subscription",
+  "dagu_version": "2.32.1",
+  "command": [
+    "/private/tmp/dagu-poc-bin/dagu",
+    "start",
+    "--run-id",
+    "agent-login",
+    "/Users/jiperna/Projects/rfp-responder/PoC/dags/poc-agent-run-login.yaml"
+  ],
+  "expected_failure_observed": true,
+  "exit_code": 1,
+  "verdict": "PASS",
+  "finding": "Dagu agent.run rejected a Codex step without a model connection; it did not test a subscription call.",
+  "scope": "negative capability probe, not a POC-11 security pass"
+}
