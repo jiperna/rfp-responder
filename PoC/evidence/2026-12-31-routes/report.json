@@ -1,0 +1,168 @@
+{
+  "probe": "readiness-routing",
+  "dagu_version": "2.32.1",
+  "outcomes": {
+    "process_scope": {
+      "command": [
+        "/private/tmp/dagu-poc-bin/dagu",
+        "start",
+        "--run-id",
+        "process_scope",
+        "/Users/jiperna/Projects/rfp-responder/PoC/dags/poc-routes.yaml",
+        "--",
+        "poc_dir=/Users/jiperna/Projects/rfp-responder/PoC",
+        "route=process_scope",
+        "marker=/private/tmp/rfp-dagu-evidence/routes-c94a37e0427940dc9ffcbe3ac8a8fc17/process_scope.marker"
+      ],
+      "exit": 0,
+      "markers": [
+        "process_scope"
+      ],
+      "passed": true
+    },
+    "calculate_scenario": {
+      "command": [
+        "/private/tmp/dagu-poc-bin/dagu",
+        "start",
+        "--run-id",
+        "calculate_scenario",
+        "/Users/jiperna/Projects/rfp-responder/PoC/dags/poc-routes.yaml",
+        "--",
+        "poc_dir=/Users/jiperna/Projects/rfp-responder/PoC",
+        "route=calculate_scenario",
+        "marker=/private/tmp/rfp-dagu-evidence/routes-c94a37e0427940dc9ffcbe3ac8a8fc17/calculate_scenario.marker"
+      ],
+      "exit": 0,
+      "markers": [
+        "calculate_scenario"
+      ],
+      "passed": true
+    },
+    "activate_scope": {
+      "command": [
+        "/private/tmp/dagu-poc-bin/dagu",
+        "start",
+        "--run-id",
+        "activate_scope",
+        "/Users/jiperna/Projects/rfp-responder/PoC/dags/poc-routes.yaml",
+        "--",
+        "poc_dir=/Users/jiperna/Projects/rfp-responder/PoC",
+        "route=activate_scope",
+        "marker=/private/tmp/rfp-dagu-evidence/routes-c94a37e0427940dc9ffcbe3ac8a8fc17/activate_scope.marker"
+      ],
+      "exit": 0,
+      "markers": [
+        "activate_scope"
+      ],
+      "passed": true
+    },
+    "assess_commitment": {
+      "command": [
+        "/private/tmp/dagu-poc-bin/dagu",
+        "start",
+        "--run-id",
+        "assess_commitment",
+        "/Users/jiperna/Projects/rfp-responder/PoC/dags/poc-routes.yaml",
+        "--",
+        "poc_dir=/Users/jiperna/Projects/rfp-responder/PoC",
+        "route=assess_commitment",
+        "marker=/private/tmp/rfp-dagu-evidence/routes-c94a37e0427940dc9ffcbe3ac8a8fc17/assess_commitment.marker"
+      ],
+      "exit": 0,
+      "markers": [
+        "assess_commitment"
+      ],
+      "passed": true
+    },
+    "owner_decision": {
+      "command": [
+        "/private/tmp/dagu-poc-bin/dagu",
+        "start",
+        "--run-id",
+        "owner_decision",
+        "/Users/jiperna/Projects/rfp-responder/PoC/dags/poc-routes.yaml",
+        "--",
+        "poc_dir=/Users/jiperna/Projects/rfp-responder/PoC",
+        "route=owner_decision",
+        "marker=/private/tmp/rfp-dagu-evidence/routes-c94a37e0427940dc9ffcbe3ac8a8fc17/owner_decision.marker"
+      ],
+      "exit": 0,
+      "markers": [
+        "owner_decision"
+      ],
+      "passed": true
+    },
+    "blocked": {
+      "command": [
+        "/private/tmp/dagu-poc-bin/dagu",
+        "start",
+        "--run-id",
+        "blocked",
+        "/Users/jiperna/Projects/rfp-responder/PoC/dags/poc-routes.yaml",
+        "--",
+        "poc_dir=/Users/jiperna/Projects/rfp-responder/PoC",
+        "route=blocked",
+        "marker=/private/tmp/rfp-dagu-evidence/routes-c94a37e0427940dc9ffcbe3ac8a8fc17/blocked.marker"
+      ],
+      "exit": 0,
+      "markers": [
+        "blocked"
+      ],
+      "passed": true
+    },
+    "empty": {
+      "command": [
+        "/private/tmp/dagu-poc-bin/dagu",
+        "start",
+        "--run-id",
+        "empty",
+        "/Users/jiperna/Projects/rfp-responder/PoC/dags/poc-routes.yaml",
+        "--",
+        "poc_dir=/Users/jiperna/Projects/rfp-responder/PoC",
+        "route=empty",
+        "marker=/private/tmp/rfp-dagu-evidence/routes-c94a37e0427940dc9ffcbe3ac8a8fc17/empty.marker"
+      ],
+      "exit": 0,
+      "markers": [
+        "empty"
+      ],
+      "passed": true
+    },
+    "terminal": {
+      "command": [
+        "/private/tmp/dagu-poc-bin/dagu",
+        "start",
+        "--run-id",
+        "terminal",
+        "/Users/jiperna/Projects/rfp-responder/PoC/dags/poc-routes.yaml",
+        "--",
+        "poc_dir=/Users/jiperna/Projects/rfp-responder/PoC",
+        "route=terminal",
+        "marker=/private/tmp/rfp-dagu-evidence/routes-c94a37e0427940dc9ffcbe3ac8a8fc17/terminal.marker"
+      ],
+      "exit": 0,
+      "markers": [
+        "terminal"
+      ],
+      "passed": true
+    },
+    "unknown": {
+      "command": [
+        "/private/tmp/dagu-poc-bin/dagu",
+        "start",
+        "--run-id",
+        "unknown",
+        "/Users/jiperna/Projects/rfp-responder/PoC/dags/poc-routes.yaml",
+        "--",
+        "poc_dir=/Users/jiperna/Projects/rfp-responder/PoC",
+        "route=unknown",
+        "marker=/private/tmp/rfp-dagu-evidence/routes-c94a37e0427940dc9ffcbe3ac8a8fc17/unknown.marker"
+      ],
+      "exit": 1,
+      "markers": [],
+      "passed": true
+    }
+  },
+  "verdict": "PASS",
+  "scope": "partial POC-03: branch dispatch only; handlers are markers, not business operations"
+}

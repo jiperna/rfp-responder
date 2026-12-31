@@ -1,0 +1,33 @@
+Failed - 2026-12-31T09:31:03.884+01:00
+
+dag: poc-routes (96ms)
+├─log: /private/tmp/rfp-dagu-evidence/routes-c94a37e0427940dc9ffcbe3ac8a8fc17/home/logs/poc-routes/dag-run_20261231_083103Z_unknown/dag-run_20261231.093103.883.unknown.log
+│
+├─validate_route (57ms) [failed]
+│ ├─python3 "$POC_DIR/route.py"
+│ │
+│ ├─stderr: /private/tmp/rfp-dagu-evidence/routes-c94a37e0427940dc9ffcbe3ac8a8fc17/home/logs/poc-routes/dag-run_20261231_083103Z_unknown/run_20261231_083103Z_63cbd0a2ee06/validate_route.20261231.093103.923.unknown.err
+│ │   unknown route
+│ │
+│ └─error: exit status 2
+│ 
+├─route [aborted]
+│ 
+├─handle_process_scope [aborted]
+│ 
+├─handle_calculate_scenario [aborted]
+│ 
+├─handle_activate_scope [aborted]
+│ 
+├─handle_assess_commitment [aborted]
+│ 
+├─handle_owner_decision [aborted]
+│ 
+├─handle_blocked [aborted]
+│ 
+├─handle_empty [aborted]
+│ 
+└─handle_terminal [aborted]
+
+Result: Failed
+

@@ -1,0 +1,69 @@
+params:
+  - name: poc_dir
+    required: true
+  - name: route
+    required: true
+  - name: marker
+    required: true
+steps:
+  - id: validate_route
+    run: python3 "$POC_DIR/route.py"
+    env:
+      POC_DIR: ${params.poc_dir}
+      POC_ROUTE: ${params.route}
+    outputs:
+      - name: route
+  - id: route
+    depends: validate_route
+    action: router.route
+    with:
+      value: ${steps.validate_route.outputs.route}
+      routes:
+        process_scope: [handle_process_scope]
+        calculate_scenario: [handle_calculate_scenario]
+        activate_scope: [handle_activate_scope]
+        assess_commitment: [handle_assess_commitment]
+        owner_decision: [handle_owner_decision]
+        blocked: [handle_blocked]
+        empty: [handle_empty]
+        terminal: [handle_terminal]
+  - id: handle_process_scope
+    run: printf '%s\n' "$BRANCH" >> "$MARKER"
+    env:
+      BRANCH: process_scope
+      MARKER: ${params.marker}
+  - id: handle_calculate_scenario
+    run: printf '%s\n' "$BRANCH" >> "$MARKER"
+    env:
+      BRANCH: calculate_scenario
+      MARKER: ${params.marker}
+  - id: handle_activate_scope
+    run: printf '%s\n' "$BRANCH" >> "$MARKER"
+    env:
+      BRANCH: activate_scope
+      MARKER: ${params.marker}
+  - id: handle_assess_commitment
+    run: printf '%s\n' "$BRANCH" >> "$MARKER"
+    env:
+      BRANCH: assess_commitment
+      MARKER: ${params.marker}
+  - id: handle_owner_decision
+    run: printf '%s\n' "$BRANCH" >> "$MARKER"
+    env:
+      BRANCH: owner_decision
+      MARKER: ${params.marker}
+  - id: handle_blocked
+    run: printf '%s\n' "$BRANCH" >> "$MARKER"
+    env:
+      BRANCH: blocked
+      MARKER: ${params.marker}
+  - id: handle_empty
+    run: printf '%s\n' "$BRANCH" >> "$MARKER"
+    env:
+      BRANCH: empty
+      MARKER: ${params.marker}
+  - id: handle_terminal
+    run: printf '%s\n' "$BRANCH" >> "$MARKER"
+    env:
+      BRANCH: terminal
+      MARKER: ${params.marker}
