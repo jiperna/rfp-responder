@@ -1,0 +1,71 @@
+Succeeded - 2026-12-31T10:10:58.613+01:00
+
+dag: poc-context-change (1.2s)
+├─log: /private/tmp/rfp-dagu-evidence/context-change-b3474d4459364262a2235d685cb57c59/home/logs/poc-context-change/dag-run_20261231_091058Z_context-change/dag-run_20261231.101058.611.context-.log
+│
+├─initial_context (603ms) [succeeded]
+│ ├─stdout: /private/tmp/rfp-dagu-evidence/context-change-b3474d4459364262a2235d685cb57c59/home/logs/poc-context-change/dag-run_20261231_091058Z_context-change/run_20261231_091058Z_78e9bea4c486/initial_context.20261231.101058.653.context-.out
+│ │   {
+│ │   "name": "poc-context",
+│ │   "dagRunId": "B1yYF7bVQhzzmrFK6SMGzppFcBxznfR9GPzJEHcdKxSL",
+│ │   "params": "poc_dir=/Users/jiperna/Projects/rfp-responder/PoC
+│ │   state_dir=/private/tmp/rfp-dagu-evidence/context-change-b3474d44593642
+│ │   62a2235d685cb57c59/state",
+│ │   "outputs": {},
+│ │   "status": "succeeded"
+│ │   }
+│ │
+│ └─subdag: B1yYF7bVQhzzmrFK6SMGzppFcBxznfR9GPzJEHcdKxSL [poc_dir="/Users/jiperna/Projects/rfp-responder/PoC" state_dir="/private/tmp/rfp-dagu-evidence/context-change-b3474d4459364262a2235d685cb57c59/state"] (poc-context: succeeded)
+│   ├─primary (83ms) [succeeded]
+│   │ └─python3 "$POC_DIR/context_cli.py" primary
+│   │ 
+│   ├─supporting (61ms) [succeeded]
+│   │ └─python3 "$POC_DIR/context_cli.py" supporting
+│   │ 
+│   ├─synthesize (60ms) [succeeded]
+│   │ └─python3 "$POC_DIR/context_cli.py" synthesize
+│   │ 
+│   ├─adversarial_check (57ms) [succeeded]
+│   │ └─python3 "$POC_DIR/context_cli.py" adversarial-check
+│   │ 
+│   ├─synthetic_review (63ms) [succeeded]
+│   │ └─python3 "$POC_DIR/context_cli.py" synthetic-review
+│   │ 
+│   ├─publish (60ms) [succeeded]
+│   │ └─python3 "$POC_DIR/context_cli.py" publish
+│   │ 
+│   ├─Q1 (62ms) [succeeded]
+│   │ └─python3 "$POC_DIR/context_cli.py" Q1
+│   │ 
+│   └─Q2 (52ms) [succeeded]
+│     └─python3 "$POC_DIR/context_cli.py" Q2
+│ 
+├─stage_correction (62ms) [succeeded]
+│ └─python3 "$POC_DIR/context_cli.py" stage-correction
+│ 
+├─synthetic_approve_correction (62ms) [succeeded]
+│ └─python3 "$POC_DIR/context_cli.py" synthetic-approve-correction
+│ 
+├─apply_correction (63ms) [succeeded]
+│ └─python3 "$POC_DIR/context_cli.py" apply-correction
+│ 
+├─check_cache (60ms) [succeeded]
+│ └─python3 "$POC_DIR/context_cli.py" check-cache
+│ 
+├─refresh_synthesis (63ms) [succeeded]
+│ └─python3 "$POC_DIR/context_cli.py" refresh-synthesis
+│ 
+├─refresh_check (59ms) [succeeded]
+│ └─python3 "$POC_DIR/context_cli.py" refresh-check
+│ 
+├─synthetic_review_refresh (64ms) [succeeded]
+│ └─python3 "$POC_DIR/context_cli.py" synthetic-review-refresh
+│ 
+├─publish_refresh (65ms) [succeeded]
+│ └─python3 "$POC_DIR/context_cli.py" publish-refresh
+│ 
+└─revisit_Q2 (53ms) [succeeded]
+  └─python3 "$POC_DIR/context_cli.py" revisit-Q2
+
+Result: Succeeded
+

@@ -33,6 +33,45 @@ elif operation == 'synthetic-review':
     state['decision'] = 'synthetic_approve'
 elif operation == 'publish':
     state['baseline'] = model.publish(state['candidate'], state['check'], state['decision'])
+elif operation == 'stage-correction':
+    if state['baseline']['state'] != 'reviewed':
+        raise ValueError('reviewed baseline required')
+    state['pending_correction'] = {'fragment': 'F-UNKNOWN', 'anchor': 'annex.md#unknown',
+                                   'base': model.fingerprint(state['baseline']), 'status': 'staged'}
+elif operation == 'synthetic-approve-correction':
+    correction = state['pending_correction']
+    if correction['base'] != model.fingerprint(state['baseline']) or correction['status'] != 'staged':
+        raise ValueError('stale correction')
+    correction['status'] = 'synthetic_approved'
+elif operation == 'apply-correction':
+    correction = state['pending_correction']
+    if correction['status'] != 'synthetic_approved' or correction['base'] != model.fingerprint(state['baseline']):
+        raise ValueError('correction not approved on current base')
+    selection = model.select(state['fragments'], 'SECTION', [correction['fragment']], ['migration', 'integration'], 12)
+    by_id = {fragment['id']: fragment for fragment in state['fragments']}
+    state['corrected_manifest'] = selection
+    state['corrected_evidence'] = [by_id[ref['id']] for ref in selection['fragments']]
+    correction['status'] = 'applied'
+elif operation == 'check-cache':
+    state['cache_observation'] = {'prior_hit': model.check_cache_hit(state['check'], state['candidate'], state['baseline_evidence']),
+                                  'changed_hit': model.check_cache_hit(state['check'], state['candidate'], state['corrected_evidence'])}
+    if state['cache_observation'] != {'prior_hit': True, 'changed_hit': False}:
+        raise ValueError('unexpected cache outcome')
+elif operation == 'refresh-synthesis':
+    state['refresh_candidate'] = dict(model.baseline_candidate(state['corrected_evidence']), revision=2)
+elif operation == 'refresh-check':
+    state['refresh_check'] = model.checked(state['refresh_candidate'], state['corrected_evidence'])
+elif operation == 'synthetic-review-refresh':
+    state['refresh_decision'] = 'synthetic_approve'
+elif operation == 'publish-refresh':
+    state['baseline'] = model.publish(state['refresh_candidate'], state['refresh_check'], state['refresh_decision'])
+    state['baseline_evidence'] = state['corrected_evidence']
+elif operation == 'revisit-Q2':
+    if model.member_route(state['baseline'], state['baseline_evidence']) != 'baseline_reuse':
+        raise ValueError('refreshed baseline required')
+    manifest = model.select(state['fragments'], 'Q2', ['F-UNKNOWN'], [], 12)
+    manifest['baseline_ref'] = {'id': state['baseline']['id'], 'revision': state['baseline']['revision']}
+    state['manifests'].append(manifest)
 elif operation in {'Q1', 'Q2'}:
     if model.member_route(state.get('baseline'), state['baseline_evidence']) != 'baseline_reuse':
         raise ValueError('baseline required')

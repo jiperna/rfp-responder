@@ -1,0 +1,312 @@
+{
+  "baseline": {
+    "check": {
+      "candidate": "c60e438a0bacd90e74a353f2ccfb1dcf9df3b97c046cf39d62042b5539d4b6b9",
+      "evidence": "3dbd4d97c96a12011be7f834d4a85b6bef4cb36bb68d2d98981088b6095392d9",
+      "verdict": "pass"
+    },
+    "id": "BC-MIG",
+    "revision": 2,
+    "source_fingerprint": "3dbd4d97c96a12011be7f834d4a85b6bef4cb36bb68d2d98981088b6095392d9",
+    "state": "reviewed"
+  },
+  "baseline_evidence": [
+    {
+      "anchor": "annex.md#unknown",
+      "id": "F-UNKNOWN",
+      "kind": "supporting",
+      "tags": [],
+      "tokens": 3
+    },
+    {
+      "anchor": "rfp.md#scope",
+      "id": "F-RFP",
+      "kind": "primary",
+      "tags": [
+        "migration"
+      ],
+      "tokens": 4
+    },
+    {
+      "anchor": "annex.md#interfaces",
+      "id": "F-ANNEX",
+      "kind": "supporting",
+      "tags": [
+        "integration"
+      ],
+      "tokens": 5
+    }
+  ],
+  "baseline_manifest": {
+    "fragments": [
+      {
+        "anchor": "rfp.md#scope",
+        "id": "F-RFP"
+      },
+      {
+        "anchor": "annex.md#interfaces",
+        "id": "F-ANNEX"
+      }
+    ],
+    "member": "SECTION",
+    "required": [],
+    "retained_unclassified": [
+      "F-UNKNOWN"
+    ],
+    "unclassified": []
+  },
+  "cache_observation": {
+    "changed_hit": false,
+    "prior_hit": true
+  },
+  "candidate": {
+    "id": "BC-MIG",
+    "revision": 1,
+    "source_fingerprint": "8496a3f205d624cee270de744b8f8587b634add35dce004d2a37cefcfd38829e",
+    "state": "candidate"
+  },
+  "check": {
+    "candidate": "a3b0ef08cc149adf538d37716505a21dfd37cdf53fee809d2e75fe2d8c45a063",
+    "evidence": "8496a3f205d624cee270de744b8f8587b634add35dce004d2a37cefcfd38829e",
+    "verdict": "pass"
+  },
+  "corrected_evidence": [
+    {
+      "anchor": "annex.md#unknown",
+      "id": "F-UNKNOWN",
+      "kind": "supporting",
+      "tags": [],
+      "tokens": 3
+    },
+    {
+      "anchor": "rfp.md#scope",
+      "id": "F-RFP",
+      "kind": "primary",
+      "tags": [
+        "migration"
+      ],
+      "tokens": 4
+    },
+    {
+      "anchor": "annex.md#interfaces",
+      "id": "F-ANNEX",
+      "kind": "supporting",
+      "tags": [
+        "integration"
+      ],
+      "tokens": 5
+    }
+  ],
+  "corrected_manifest": {
+    "fragments": [
+      {
+        "anchor": "annex.md#unknown",
+        "id": "F-UNKNOWN"
+      },
+      {
+        "anchor": "rfp.md#scope",
+        "id": "F-RFP"
+      },
+      {
+        "anchor": "annex.md#interfaces",
+        "id": "F-ANNEX"
+      }
+    ],
+    "member": "SECTION",
+    "required": [
+      "F-UNKNOWN"
+    ],
+    "retained_unclassified": [
+      "F-UNKNOWN"
+    ],
+    "unclassified": [
+      "F-UNKNOWN"
+    ]
+  },
+  "decision": "synthetic_approve",
+  "fragments": [
+    {
+      "anchor": "rfp.md#scope",
+      "id": "F-RFP",
+      "kind": "primary",
+      "tags": [
+        "migration"
+      ],
+      "tokens": 4
+    },
+    {
+      "anchor": "annex.md#interfaces",
+      "id": "F-ANNEX",
+      "kind": "supporting",
+      "tags": [
+        "integration"
+      ],
+      "tokens": 5
+    },
+    {
+      "anchor": "annex.md#unknown",
+      "id": "F-UNKNOWN",
+      "kind": "supporting",
+      "tags": [],
+      "tokens": 3
+    }
+  ],
+  "manifests": [
+    {
+      "baseline_ref": {
+        "id": "BC-MIG",
+        "revision": 1
+      },
+      "fragments": [
+        {
+          "anchor": "annex.md#interfaces",
+          "id": "F-ANNEX"
+        },
+        {
+          "anchor": "rfp.md#scope",
+          "id": "F-RFP"
+        }
+      ],
+      "member": "Q1",
+      "required": [
+        "F-ANNEX"
+      ],
+      "retained_unclassified": [
+        "F-UNKNOWN"
+      ],
+      "unclassified": []
+    },
+    {
+      "baseline_ref": {
+        "id": "BC-MIG",
+        "revision": 1
+      },
+      "fragments": [
+        {
+          "anchor": "rfp.md#scope",
+          "id": "F-RFP"
+        }
+      ],
+      "member": "Q2",
+      "required": [],
+      "retained_unclassified": [
+        "F-UNKNOWN"
+      ],
+      "unclassified": []
+    },
+    {
+      "baseline_ref": {
+        "id": "BC-MIG",
+        "revision": 2
+      },
+      "fragments": [
+        {
+          "anchor": "annex.md#unknown",
+          "id": "F-UNKNOWN"
+        },
+        {
+          "anchor": "rfp.md#scope",
+          "id": "F-RFP"
+        }
+      ],
+      "member": "Q2",
+      "required": [
+        "F-UNKNOWN"
+      ],
+      "retained_unclassified": [
+        "F-UNKNOWN"
+      ],
+      "unclassified": [
+        "F-UNKNOWN"
+      ]
+    }
+  ],
+  "pending_correction": {
+    "anchor": "annex.md#unknown",
+    "base": "0bea7a2086a0f1f3197a6dc23bceae487ead7c70640a7914d6a4461e48f12e11",
+    "fragment": "F-UNKNOWN",
+    "status": "applied"
+  },
+  "refresh_candidate": {
+    "id": "BC-MIG",
+    "revision": 2,
+    "source_fingerprint": "3dbd4d97c96a12011be7f834d4a85b6bef4cb36bb68d2d98981088b6095392d9",
+    "state": "candidate"
+  },
+  "refresh_check": {
+    "candidate": "c60e438a0bacd90e74a353f2ccfb1dcf9df3b97c046cf39d62042b5539d4b6b9",
+    "evidence": "3dbd4d97c96a12011be7f834d4a85b6bef4cb36bb68d2d98981088b6095392d9",
+    "verdict": "pass"
+  },
+  "refresh_decision": "synthetic_approve",
+  "trace": [
+    {
+      "dagu_run_id": "B1yYF7bVQhzzmrFK6SMGzppFcBxznfR9GPzJEHcdKxSL",
+      "operation": "primary"
+    },
+    {
+      "dagu_run_id": "B1yYF7bVQhzzmrFK6SMGzppFcBxznfR9GPzJEHcdKxSL",
+      "operation": "supporting"
+    },
+    {
+      "dagu_run_id": "B1yYF7bVQhzzmrFK6SMGzppFcBxznfR9GPzJEHcdKxSL",
+      "operation": "synthesize"
+    },
+    {
+      "dagu_run_id": "B1yYF7bVQhzzmrFK6SMGzppFcBxznfR9GPzJEHcdKxSL",
+      "operation": "adversarial-check"
+    },
+    {
+      "dagu_run_id": "B1yYF7bVQhzzmrFK6SMGzppFcBxznfR9GPzJEHcdKxSL",
+      "operation": "synthetic-review"
+    },
+    {
+      "dagu_run_id": "B1yYF7bVQhzzmrFK6SMGzppFcBxznfR9GPzJEHcdKxSL",
+      "operation": "publish"
+    },
+    {
+      "dagu_run_id": "B1yYF7bVQhzzmrFK6SMGzppFcBxznfR9GPzJEHcdKxSL",
+      "operation": "Q1"
+    },
+    {
+      "dagu_run_id": "B1yYF7bVQhzzmrFK6SMGzppFcBxznfR9GPzJEHcdKxSL",
+      "operation": "Q2"
+    },
+    {
+      "dagu_run_id": "context-change",
+      "operation": "stage-correction"
+    },
+    {
+      "dagu_run_id": "context-change",
+      "operation": "synthetic-approve-correction"
+    },
+    {
+      "dagu_run_id": "context-change",
+      "operation": "apply-correction"
+    },
+    {
+      "dagu_run_id": "context-change",
+      "operation": "check-cache"
+    },
+    {
+      "dagu_run_id": "context-change",
+      "operation": "refresh-synthesis"
+    },
+    {
+      "dagu_run_id": "context-change",
+      "operation": "refresh-check"
+    },
+    {
+      "dagu_run_id": "context-change",
+      "operation": "synthetic-review-refresh"
+    },
+    {
+      "dagu_run_id": "context-change",
+      "operation": "publish-refresh"
+    },
+    {
+      "dagu_run_id": "context-change",
+      "operation": "revisit-Q2"
+    }
+  ]
+}
