@@ -1,0 +1,9 @@
+time=2026-12-31T10:06:02.358+01:00 level=INFO msg="Executing root dag-run" dag=poc-review-recovery run-id=crashed params="poc_dir=/Users/jiperna/Projects/rfp-responder/PoC state_dir=/private/tmp/rfp-dagu-evidence/review-recovery-4631d68fbeac4234abd34f8e8588119d/state fault=after_enqueue"
+time=2026-12-31T10:06:02.513+01:00 level=INFO msg="DAG run started" dag=poc-review-recovery run-id=crashed worker-id=local attempt-id=e38d86af2ef0 params="[poc_dir=/Users/jiperna/Projects/rfp-responder/PoC state_dir=/private/tmp/rfp-dagu-evidence/review-recovery-4631d68fbeac4234abd34f8e8588119d/state fault=after_enqueue]"
+time=2026-12-31T10:06:02.513+01:00 level=INFO msg="Step started" dag=poc-review-recovery run-id=crashed worker-id=local attempt-id=e38d86af2ef0 step=save_request
+time=2026-12-31T10:06:02.578+01:00 level=INFO msg="Step started" dag=poc-review-recovery run-id=crashed worker-id=local attempt-id=e38d86af2ef0 step=enqueue_review
+time=2026-12-31T10:06:02.692+01:00 level=INFO msg="Enqueued sub DAG run" dag=poc-review-recovery run-id=crashed worker-id=local attempt-id=e38d86af2ef0 step=enqueue_review sub-dag=poc-review sub-run-id=Dt6pF48DMopTdDwjzdbAAX5PFKqNH3rdvjeuf6sdSJZW queue=poc-review params="[request_id=AP1]"
+time=2026-12-31T10:06:02.707+01:00 level=INFO msg="Step started" dag=poc-review-recovery run-id=crashed worker-id=local attempt-id=e38d86af2ef0 step=correlate
+time=2026-12-31T10:06:02.763+01:00 level=INFO msg="DAG run finished" dag=poc-review-recovery run-id=crashed worker-id=local attempt-id=e38d86af2ef0 status=failed started-at=2026-12-31T10:06:02.446+01:00 finished-at=2026-12-31T10:06:02.763+01:00
+time=2026-12-31T10:06:02.791+01:00 level=ERROR msg="Failed to execute dag-run" dag=poc-review-recovery run-id=crashed err="exit status 75"
+Error: failed to execute the dag-run poc-review-recovery (dag-run ID: crashed): exit status 75

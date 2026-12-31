@@ -9,6 +9,9 @@ from review_store import Reviews, candidate_digest
 root = Path(os.environ['POC_STATE_DIR'])
 store = Reviews(root / 'reviews.sqlite')
 try:
+    fault = os.environ.get('POC_FAULT', 'before_enqueue')
+    if fault not in {'before_enqueue', 'after_enqueue'}:
+        raise ValueError('unknown fault')
     if sys.argv[1] == 'ensure':
         content = {'answer': 'synthetic'}
         digest = candidate_digest(content)
@@ -19,7 +22,7 @@ try:
             raise ValueError('candidate recovery conflict')
         store.ensure_request('AP1', 'C1', 1, 'SNAP1', digest)
         marker = root / 'crash-before-enqueue'
-        if not marker.exists():
+        if fault == 'before_enqueue' and not marker.exists():
             marker.write_text('request saved before injected exit\n')
             store.close()
             os._exit(75)
@@ -27,6 +30,11 @@ try:
         metadata = json.loads(os.environ['RUN_META'])
         if metadata.get('name') != 'poc-review' or not metadata.get('dagRunId'):
             raise ValueError('invalid Dagu enqueue metadata')
+        marker = root / 'crash-after-enqueue'
+        if fault == 'after_enqueue' and not marker.exists():
+            marker.write_text('review enqueued before injected exit\n')
+            store.close()
+            os._exit(75)
         store.bind_run('AP1', metadata['dagRunId'])
     else:
         raise ValueError('unknown operation')

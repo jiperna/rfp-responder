@@ -16,6 +16,7 @@ HERE = Path(__file__).resolve().parent
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--dagu', default='dagu')
+    p.add_argument('--fault', choices=['before_enqueue', 'after_enqueue'], default='before_enqueue')
     p.add_argument('--runs-dir', type=Path, default=HERE / '.runs')
     args = p.parse_args()
     version = subprocess.run([args.dagu, 'version'], check=True, capture_output=True, text=True).stdout.strip()
@@ -31,7 +32,7 @@ def main():
     scheduler_cmd = [args.dagu, 'scheduler', '--dags', str(dags)]
     commands = []
     def run(run_id):
-        cmd = [args.dagu, 'start', '--recursive-output', '--run-id', run_id, str(dags / 'poc-review-recovery.yaml'), '--', f'poc_dir={HERE}', f'state_dir={state}']
+        cmd = [args.dagu, 'start', '--recursive-output', '--run-id', run_id, str(dags / 'poc-review-recovery.yaml'), '--', f'poc_dir={HERE}', f'state_dir={state}', f'fault={args.fault}']
         commands.append(cmd)
         proc = subprocess.run(cmd, env=env, text=True, capture_output=True, timeout=30)
         (root / (run_id + '.stdout.log')).write_text(proc.stdout)
@@ -44,7 +45,14 @@ def main():
             store = Reviews(state / 'reviews.sqlite')
             after_crash = store.db.execute('SELECT id,dagu_run,state FROM request').fetchall()
             store.close()
-            second = run('reentered')
+            if args.fault == 'before_enqueue':
+                second = run('reentered')
+            else:
+                retry_cmd = [args.dagu, 'retry', '--run-id', 'crashed', str(dags / 'poc-review-recovery.yaml')]
+                commands.append(retry_cmd)
+                second = subprocess.run(retry_cmd, env=env, text=True, capture_output=True, timeout=30)
+                (root / 'reentered.stdout.log').write_text(second.stdout)
+                (root / 'reentered.stderr.log').write_text(second.stderr)
             store = Reviews(state / 'reviews.sqlite')
             rows = store.db.execute('SELECT id,dagu_run,state FROM request').fetchall()
             store.close()
@@ -58,14 +66,17 @@ def main():
                         if child_status['status'] == 'waiting':
                             break
                     time.sleep(.2)
-            checks = {'first_failed_after_save': first.returncode != 0 and (state / 'crash-before-enqueue').exists() and after_crash == [('AP1', None, 'pending')],
+            history_query = subprocess.run([args.dagu, 'history', '-f', 'json', 'poc-review'], env=env, text=True, capture_output=True)
+            history = json.loads(history_query.stdout) if history_query.returncode == 0 else []
+            checks = {'first_failed_after_save': first.returncode != 0 and (state / ('crash-' + args.fault.replace('_', '-'))).exists() and after_crash == [('AP1', None, 'pending')],
                       'reentry_succeeded': second.returncode == 0,
                       'one_request_bound': len(rows) == 1 and rows[0][0] == 'AP1' and bool(rows[0][1]) and rows[0][2] == 'pending',
-                      'bound_review_waiting': bool(child_status) and child_status['status'] == 'waiting'}
+                      'bound_review_waiting': bool(child_status) and child_status['status'] == 'waiting',
+                      'one_native_review_run': len(history) == 1 and len(rows) == 1 and history[0]['dagRunId'] == rows[0][1]}
             report = {'probe': 'review-request-recovery', 'dagu_version': version, 'commands': [scheduler_cmd] + commands,
-                      'after_crash': after_crash, 'after_reentry': rows, 'child_status': child_status, 'checks': checks,
+                      'fault': args.fault, 'after_crash': after_crash, 'after_reentry': rows, 'history': history, 'child_status': child_status, 'checks': checks,
                       'verdict': 'PASS' if all(checks.values()) else 'FAIL',
-                      'scope': 'partial POC-06: crash before enqueue only; duplicate launch after enqueue and real human decision not tested'}
+                      'scope': 'partial POC-06: same-run retry after enqueue or new re-entry before enqueue; real human decision and cross-run duplicate reconciliation remain untested'}
             (root / 'report.json').write_text(json.dumps(report, indent=2) + '\n')
             print(json.dumps(report, indent=2))
             print('Evidence:', root)

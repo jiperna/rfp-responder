@@ -1,0 +1,6 @@
+time=2026-12-31T10:06:12.151+01:00 level=INFO msg="Executing root dag-run" dag=poc-review-recovery run-id=crashed params="poc_dir=/Users/jiperna/Projects/rfp-responder/PoC state_dir=/private/tmp/rfp-dagu-evidence/review-recovery-fe42a67981014defbeedb9c75abc9f9f/state fault=before_enqueue"
+time=2026-12-31T10:06:12.314+01:00 level=INFO msg="DAG run started" dag=poc-review-recovery run-id=crashed worker-id=local attempt-id=3ca8a336ae3e params="[poc_dir=/Users/jiperna/Projects/rfp-responder/PoC state_dir=/private/tmp/rfp-dagu-evidence/review-recovery-fe42a67981014defbeedb9c75abc9f9f/state fault=before_enqueue]"
+time=2026-12-31T10:06:12.314+01:00 level=INFO msg="Step started" dag=poc-review-recovery run-id=crashed worker-id=local attempt-id=3ca8a336ae3e step=save_request
+time=2026-12-31T10:06:12.379+01:00 level=INFO msg="DAG run finished" dag=poc-review-recovery run-id=crashed worker-id=local attempt-id=3ca8a336ae3e status=failed started-at=2026-12-31T10:06:12.242+01:00 finished-at=2026-12-31T10:06:12.379+01:00
+time=2026-12-31T10:06:12.399+01:00 level=ERROR msg="Failed to execute dag-run" dag=poc-review-recovery run-id=crashed err="exit status 75"
+Error: failed to execute the dag-run poc-review-recovery (dag-run ID: crashed): exit status 75

@@ -3,12 +3,15 @@ params:
     required: true
   - name: state_dir
     required: true
+  - name: fault
+    required: true
 steps:
   - id: save_request
     run: python3 "$POC_DIR/review_recovery.py" ensure
     env:
       POC_DIR: ${params.poc_dir}
       POC_STATE_DIR: ${params.state_dir}
+      POC_FAULT: ${params.fault}
   - id: enqueue_review
     depends: save_request
     action: dag.enqueue
@@ -23,4 +26,5 @@ steps:
     env:
       POC_DIR: ${params.poc_dir}
       POC_STATE_DIR: ${params.state_dir}
+      POC_FAULT: ${params.fault}
       RUN_META: ${ENQUEUED}
