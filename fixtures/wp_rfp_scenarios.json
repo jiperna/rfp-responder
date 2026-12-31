@@ -40,7 +40,28 @@
           "assumptions": [
             "ASM-TWO"
           ],
-          "estimate_days": "30"
+          "estimate_days": "30",
+          "estimate_basis": {
+            "role_effort_days": [
+              {
+                "role": "integration engineer",
+                "days": "20"
+              },
+              {
+                "role": "test engineer",
+                "days": "10"
+              }
+            ],
+            "dimensions": [
+              {
+                "id": "interfaces",
+                "proposed_bound": "2 interfaces",
+                "assumption_ref": "ASM-TWO",
+                "authority": "synthetic_proposed"
+              }
+            ],
+            "rationale": "Synthetic judgment for specification stress testing; not a benchmark."
+          }
         }
       ],
       "answers": [
@@ -105,7 +126,28 @@
           "assumptions": [
             "ASM-WORKSHOPS"
           ],
-          "estimate_days": "20"
+          "estimate_days": "20",
+          "estimate_basis": {
+            "role_effort_days": [
+              {
+                "role": "business analyst",
+                "days": "12"
+              },
+              {
+                "role": "solution architect",
+                "days": "8"
+              }
+            ],
+            "dimensions": [
+              {
+                "id": "workshops",
+                "proposed_bound": "4 workshops",
+                "assumption_ref": "ASM-WORKSHOPS",
+                "authority": "synthetic_proposed"
+              }
+            ],
+            "rationale": "Synthetic judgment for specification stress testing; not a benchmark."
+          }
         },
         {
           "id": "WP-IMPL",
@@ -118,7 +160,19 @@
           "origin": "requested",
           "deliverable": "Implementation after definition",
           "assumptions": [],
-          "estimate_days": null
+          "estimate_days": null,
+          "estimate_basis": {
+            "role_effort_days": null,
+            "dimensions": [
+              {
+                "id": "implementation_complexity",
+                "proposed_bound": null,
+                "assumption_ref": null,
+                "authority": "unresolved"
+              }
+            ],
+            "rationale": "Implementation effort cannot be sized from the RFP as provided."
+          }
         }
       ],
       "answers": [
@@ -170,7 +224,8 @@
           "capacity": {
             "fte": "2",
             "paid_working_days_per_fte": "120",
-            "day_rate": "600"
+            "day_rate": "600",
+            "role": "developer"
           }
         }
       ],
@@ -225,7 +280,28 @@
           "assumptions": [
             "ASM-SCOPE"
           ],
-          "estimate_days": "100"
+          "estimate_days": "100",
+          "estimate_basis": {
+            "role_effort_days": [
+              {
+                "role": "data engineer",
+                "days": "70"
+              },
+              {
+                "role": "test engineer",
+                "days": "30"
+              }
+            ],
+            "dimensions": [
+              {
+                "id": "report_scope",
+                "proposed_bound": "10 reports",
+                "assumption_ref": "ASM-SCOPE",
+                "authority": "synthetic_proposed"
+              }
+            ],
+            "rationale": "Synthetic judgment for specification stress testing; not a benchmark."
+          }
         },
         {
           "id": "WP-TEAM",
@@ -242,7 +318,8 @@
           "capacity": {
             "fte": "2",
             "paid_working_days_per_fte": "120",
-            "day_rate": "600"
+            "day_rate": "600",
+            "role": "developer"
           }
         }
       ],
@@ -305,7 +382,28 @@
           "assumptions": [
             "ASM-SCOPE"
           ],
-          "estimate_days": "20"
+          "estimate_days": "20",
+          "estimate_basis": {
+            "role_effort_days": [
+              {
+                "role": "integration engineer",
+                "days": "15"
+              },
+              {
+                "role": "test engineer",
+                "days": "5"
+              }
+            ],
+            "dimensions": [
+              {
+                "id": "interface_scope",
+                "proposed_bound": "2 interfaces",
+                "assumption_ref": "ASM-SCOPE",
+                "authority": "synthetic_proposed"
+              }
+            ],
+            "rationale": "Synthetic judgment for specification stress testing; not a benchmark."
+          }
         },
         {
           "id": "WP-PLATFORM",
@@ -320,7 +418,28 @@
             "ASM-PLATFORM"
           ],
           "estimate_days": "10",
-          "review": "pending"
+          "review": "pending",
+          "estimate_basis": {
+            "role_effort_days": [
+              {
+                "role": "platform engineer",
+                "days": "8"
+              },
+              {
+                "role": "test engineer",
+                "days": "2"
+              }
+            ],
+            "dimensions": [
+              {
+                "id": "platform_scope",
+                "proposed_bound": "1 platform",
+                "assumption_ref": "ASM-PLATFORM",
+                "authority": "synthetic_proposed"
+              }
+            ],
+            "rationale": "Synthetic judgment for specification stress testing; not a benchmark."
+          }
         }
       ],
       "answers": [
@@ -378,7 +497,28 @@
             "ASM-TWO"
           ],
           "estimate_days": "30",
-          "revision": 1
+          "revision": 1,
+          "estimate_basis": {
+            "role_effort_days": [
+              {
+                "role": "integration engineer",
+                "days": "20"
+              },
+              {
+                "role": "test engineer",
+                "days": "10"
+              }
+            ],
+            "dimensions": [
+              {
+                "id": "interfaces",
+                "proposed_bound": "2 interfaces",
+                "assumption_ref": "ASM-TWO",
+                "authority": "synthetic_proposed"
+              }
+            ],
+            "rationale": "Synthetic judgment for specification stress testing; not a benchmark."
+          }
         }
       ],
       "answers": [
@@ -417,7 +557,28 @@
           "ASM-THREE"
         ],
         "estimate_days": "38",
-        "revision": 2
+        "revision": 2,
+        "estimate_basis": {
+          "role_effort_days": [
+            {
+              "role": "integration engineer",
+              "days": "26"
+            },
+            {
+              "role": "test engineer",
+              "days": "12"
+            }
+          ],
+          "dimensions": [
+            {
+              "id": "interfaces",
+              "proposed_bound": "3 interfaces",
+              "assumption_ref": "ASM-THREE",
+              "authority": "synthetic_approved"
+            }
+          ],
+          "rationale": "Synthetic revised estimate for replacement and change-control checks."
+        }
       },
       "after_expected": {
         "issues": [],
@@ -447,19 +608,20 @@
       },
       "components": [],
       "wps": [],
-      "answers": [
-        {
-          "question": "Q-CERT",
-          "wp_refs": [],
-          "evidence_refs": [
-            "CERT-01"
-          ]
-        }
-      ],
+      "answers": [],
       "expected": {
         "issues": [],
         "unique_effort_days": "0"
-      }
+      },
+      "manual_handoff": [
+        {
+          "question": "Q-CERT",
+          "requirement_ref": "REQ-CERT",
+          "source_ref": "RFP-CERT:p1",
+          "client_output_position": "certifications"
+        }
+      ],
+      "scenario_note": "Credential-only request: responder records a manual handoff and does not invent delivery work or answer the certification question."
     }
   ],
   "change_case": {

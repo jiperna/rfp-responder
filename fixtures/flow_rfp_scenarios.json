@@ -1,0 +1,311 @@
+{
+  "description": "Synthetic reference snapshots derived from the seven existing RFP shapes, with separately stated expected outcomes; annotations are not independently human-adjudicated or runtime evidence.",
+  "cases": [
+    {
+      "id": "defined_implementation",
+      "rfp_shape": "Two payment interfaces; explain delivery and supply a timeline.",
+      "identified_requirements": [
+        "REQ-INT",
+        "REQ-DEL"
+      ],
+      "processed_requirements": [
+        "REQ-INT",
+        "REQ-DEL"
+      ],
+      "plan_approved": true,
+      "assessment_allows": true,
+      "basis_current": true,
+      "blocking_finding": false,
+      "scenario_needed": true,
+      "schedule_inputs": "ready",
+      "schedule": "missing",
+      "rate": "ready",
+      "price": "missing",
+      "units": [
+        {
+          "id": "Q-INT",
+          "tier": "tier1",
+          "state": "reviewed",
+          "source_ref": "RFP:p1",
+          "output_position": "1"
+        },
+        {
+          "id": "Q-DEL",
+          "tier": "tier2",
+          "state": "pending",
+          "requires": [
+            "schedule"
+          ],
+          "source_ref": "RFP:p2",
+          "output_position": "2"
+        }
+      ],
+      "expected": {
+        "tier1_start": true,
+        "tier1_done": true,
+        "next_actions": [
+          "plan_delivery"
+        ]
+      }
+    },
+    {
+      "id": "discovery_led",
+      "rfp_shape": "Define the business process and implement it; implementation complexity is unknown.",
+      "identified_requirements": [
+        "REQ-DISC",
+        "REQ-IMPL"
+      ],
+      "processed_requirements": [
+        "REQ-DISC",
+        "REQ-IMPL"
+      ],
+      "plan_approved": true,
+      "assessment_allows": true,
+      "basis_current": true,
+      "blocking_finding": false,
+      "scenario_needed": true,
+      "schedule_inputs": "conditional",
+      "schedule": "missing",
+      "rate": "ready",
+      "price": "missing",
+      "units": [
+        {
+          "id": "Q-DISC",
+          "tier": "tier1",
+          "state": "reviewed",
+          "source_ref": "RFP:p1",
+          "output_position": "1"
+        },
+        {
+          "id": "Q-IMPL",
+          "tier": "tier1",
+          "state": "reviewed",
+          "source_ref": "RFP:p1",
+          "output_position": "2"
+        },
+        {
+          "id": "Q-DATES",
+          "tier": "tier2",
+          "state": "pending",
+          "requires": [
+            "schedule"
+          ],
+          "source_ref": "RFP:p2",
+          "output_position": "3"
+        }
+      ],
+      "expected": {
+        "tier1_start": true,
+        "tier1_done": true,
+        "next_actions": [
+          "plan_conditional_delivery"
+        ]
+      }
+    },
+    {
+      "id": "team_capacity",
+      "rfp_shape": "Provide two developers for six months; no delivery outcome specified.",
+      "identified_requirements": [
+        "REQ-TEAM"
+      ],
+      "processed_requirements": [
+        "REQ-TEAM"
+      ],
+      "plan_approved": true,
+      "assessment_allows": true,
+      "basis_current": true,
+      "blocking_finding": false,
+      "scenario_needed": true,
+      "schedule_inputs": "ready",
+      "schedule": "current",
+      "rate": "ready",
+      "price": "missing",
+      "units": [
+        {
+          "id": "Q-TEAM",
+          "tier": "tier1",
+          "state": "reviewed",
+          "source_ref": "RFP:p1",
+          "output_position": "1"
+        },
+        {
+          "id": "Q-PRICE",
+          "tier": "tier2",
+          "state": "pending",
+          "requires": [
+            "price"
+          ],
+          "source_ref": "RFP:p1",
+          "output_position": "2"
+        }
+      ],
+      "expected": {
+        "tier1_start": true,
+        "tier1_done": true,
+        "next_actions": [
+          "calculate_price"
+        ]
+      }
+    },
+    {
+      "id": "mixed_outcome_and_team",
+      "rfp_shape": "Deliver a reporting capability and supply two developers; allocation is unresolved.",
+      "identified_requirements": [
+        "REQ-REPORT",
+        "REQ-TEAM"
+      ],
+      "processed_requirements": [
+        "REQ-REPORT",
+        "REQ-TEAM"
+      ],
+      "plan_approved": true,
+      "assessment_allows": true,
+      "basis_current": false,
+      "blocking_finding": true,
+      "scenario_needed": true,
+      "schedule_inputs": "missing",
+      "schedule": "missing",
+      "rate": "ready",
+      "price": "missing",
+      "units": [
+        {
+          "id": "Q-REPORT",
+          "tier": "tier1",
+          "state": "reviewed",
+          "source_ref": "RFP:p1",
+          "output_position": "1"
+        },
+        {
+          "id": "Q-TEAM",
+          "tier": "tier1",
+          "state": "reviewed",
+          "source_ref": "RFP:p2",
+          "output_position": "2"
+        }
+      ],
+      "expected": {
+        "tier1_start": true,
+        "tier1_done": false,
+        "next_actions": [
+          "resolve_planning_basis"
+        ]
+      }
+    },
+    {
+      "id": "responder_enabling_work",
+      "rfp_shape": "Deliver an integration; the responder proposes a platform the client did not request.",
+      "identified_requirements": [
+        "REQ-INT"
+      ],
+      "processed_requirements": [
+        "REQ-INT"
+      ],
+      "plan_approved": false,
+      "assessment_allows": false,
+      "basis_current": false,
+      "blocking_finding": false,
+      "scenario_needed": true,
+      "schedule_inputs": "missing",
+      "schedule": "missing",
+      "rate": "ready",
+      "price": "missing",
+      "units": [
+        {
+          "id": "Q-INT",
+          "tier": "tier1",
+          "state": "pending",
+          "source_ref": "RFP:p1",
+          "output_position": "1"
+        }
+      ],
+      "expected": {
+        "tier1_start": false,
+        "tier1_done": false,
+        "next_actions": [
+          "complete_initial_plan"
+        ]
+      }
+    },
+    {
+      "id": "known_requirement_initial_omission",
+      "rfp_shape": "Three interfaces requested; the initial WP covers two; a later question reveals the mismatch.",
+      "identified_requirements": [
+        "REQ-INT",
+        "REQ-THIRD"
+      ],
+      "processed_requirements": [
+        "REQ-INT",
+        "REQ-THIRD"
+      ],
+      "plan_approved": true,
+      "assessment_allows": true,
+      "basis_current": true,
+      "blocking_finding": false,
+      "scenario_needed": true,
+      "schedule_inputs": "ready",
+      "schedule": "missing",
+      "rate": "ready",
+      "price": "missing",
+      "units": [
+        {
+          "id": "Q-INT",
+          "tier": "tier1",
+          "state": "reviewed",
+          "source_ref": "RFP:p1",
+          "output_position": "1"
+        },
+        {
+          "id": "Q-THIRD",
+          "tier": "tier1",
+          "state": "pending",
+          "source_ref": "RFP:p2",
+          "output_position": "2"
+        }
+      ],
+      "expected": {
+        "tier1_start": true,
+        "tier1_done": false,
+        "next_actions": [
+          "answer:Q-THIRD"
+        ]
+      },
+      "reviewer_annotation": "Processed requirement IDs alone do not prove that the two-interface WP covers the third; AI-08 may report a finding, then human rethink authority is required."
+    },
+    {
+      "id": "factual_no_work",
+      "rfp_shape": "Provide evidence of an existing security certification; no delivery work requested.",
+      "identified_requirements": [
+        "REQ-CERT"
+      ],
+      "processed_requirements": [
+        "REQ-CERT"
+      ],
+      "plan_approved": true,
+      "assessment_allows": true,
+      "basis_current": true,
+      "blocking_finding": false,
+      "scenario_needed": false,
+      "schedule_inputs": "not_applicable",
+      "schedule": "not_applicable",
+      "rate": "not_applicable",
+      "price": "not_applicable",
+      "units": [
+        {
+          "id": "Q-CERT",
+          "tier": "manual",
+          "state": "pending",
+          "source_ref": "RFP-CERT:p1",
+          "output_position": "certifications"
+        }
+      ],
+      "expected": {
+        "tier1_start": false,
+        "tier1_done": true,
+        "next_actions": [
+          "manual_handoff:Q-CERT"
+        ]
+      },
+      "reviewer_annotation": "No AI answer or invented WP; whether a fully manual-only RFP bypasses AI-04/05/03 and scenario stages is not specified."
+    }
+  ]
+}
