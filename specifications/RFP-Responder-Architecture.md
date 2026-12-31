@@ -217,6 +217,8 @@ The context engine is a deterministic application module shared by the 13 MVP ta
 
 Before solution planning, AI-15 independently compares each bounded original primary RFP batch with its AI-01 interpretation and AI-02 profile/section/topic seeds; material findings are resolved under existing feedback and human authority before supporting classification uses the seeds. It similarly reviews each supporting batch against its interpretation and mappings. Dagu owns iteration, correction routing and review gates; AI-15 has its own prompt/context/output contract, not a separate service. AI-09 retains its existing answer, plan and final-output review role. Batching, explicit coverage/gaps and usage measurement protect the token budget; no reviewer can guarantee complete interpretation.
 
+Serious or critical AI-15 findings return to AI-01/02 with the relevant previous output, evidence and feedback; AI-15 then independently re-reviews the full affected bounded batch and revised candidate. Repeat until only minor findings remain, then obtain the existing human disposition and approval; persistent findings or uncertain severity escalate to the responsible human. Each iteration binds its exact source and candidate revisions, and does not add a new task contract or service.
+
 The shared preparation and execution pattern is:
 1. Bind approved task ID, mode, prompt, skills, model profile, recipe, schema and limits with exact revisions.
 2. Select mandatory inputs and candidates using RFP-local section mappings, bid-local tags, exact source and dependency links and applicable rules. Deduplicate and filter superseded or unauthorised content; never silently drop mandatory evidence to fit a budget. Automated full-text and similarity retrieval are deferred.
