@@ -1,0 +1,35 @@
+Failed - 2026-12-31T09:23:41.728+01:00
+
+dag: poc-wire (97ms)
+├─log: /private/tmp/rfp-dagu-evidence/wire-126d6bf446b44c4ab5429ca367d184da/dagu-home/logs/poc-wire/dag-run_20261231_082341Z_wire-invalid/dag-run_20261231.092341.727.wire-inv.log
+│
+├─invoke (71ms) [failed]
+│ ├─python3 "$POC_DIR/wire.py" invoke "$REQUEST" "$RESULT"
+│ │
+│ ├─stderr: /private/tmp/rfp-dagu-evidence/wire-126d6bf446b44c4ab5429ca367d184da/dagu-home/logs/poc-wire/dag-run_20261231_082341Z_wire-invalid/run_20261231_082341Z_8207e2fddcfd/invoke.20261231.092341.754.wire-inv.err
+│ │   Traceback (most recent call last):
+│ │   File "/Users/jiperna/Projects/rfp-responder/PoC/wire.py", line 74, in
+│ │   <module>
+│ │   main()
+│ │   ~~~~^^
+│ │   File "/Users/jiperna/Projects/rfp-responder/PoC/wire.py", line 51, in
+│ │   main
+│ │   validate_request(req)
+│ │   ~~~~~~~~~~~~~~~~^^^^^
+│ │   File "/Users/jiperna/Projects/rfp-responder/PoC/wire.py", line 27, in
+│ │   validate_request
+│ │   require(type(req[key]) is int and req[key] > 0, f'invalid {key}')
+│ │   ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+│ │   File "/Users/jiperna/Projects/rfp-responder/PoC/wire.py", line 17, in
+│ │   require
+│ │   raise ValueError(message)
+│ │   ValueError: invalid controller_epoch
+│ │
+│ └─error: exit status 1
+│ 
+├─guard [aborted]
+│ 
+└─consume [aborted]
+
+Result: Failed
+

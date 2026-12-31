@@ -1,0 +1,40 @@
+{
+  "probe": "wire-handoff",
+  "dagu_version": "2.32.1",
+  "checks": {
+    "valid": {
+      "command": [
+        "/private/tmp/dagu-poc-bin/dagu",
+        "start",
+        "--recursive-output",
+        "--run-id",
+        "wire-valid",
+        "/Users/jiperna/Projects/rfp-responder/PoC/dags/wire.yaml",
+        "--",
+        "poc_dir=/Users/jiperna/Projects/rfp-responder/PoC",
+        "request=/private/tmp/rfp-dagu-evidence/wire-126d6bf446b44c4ab5429ca367d184da/valid-request.json",
+        "result=/private/tmp/rfp-dagu-evidence/wire-126d6bf446b44c4ab5429ca367d184da/valid-result.json"
+      ],
+      "exit_code": 0,
+      "passed": true
+    },
+    "invalid": {
+      "command": [
+        "/private/tmp/dagu-poc-bin/dagu",
+        "start",
+        "--recursive-output",
+        "--run-id",
+        "wire-invalid",
+        "/Users/jiperna/Projects/rfp-responder/PoC/dags/wire.yaml",
+        "--",
+        "poc_dir=/Users/jiperna/Projects/rfp-responder/PoC",
+        "request=/private/tmp/rfp-dagu-evidence/wire-126d6bf446b44c4ab5429ca367d184da/invalid-request.json",
+        "result=/private/tmp/rfp-dagu-evidence/wire-126d6bf446b44c4ab5429ca367d184da/invalid-result.json"
+      ],
+      "exit_code": 1,
+      "passed": true
+    }
+  },
+  "verdict": "PASS",
+  "scope": "partial POC-01: fixture IDs are synthetic; no actual attempt/child identity binding yet"
+}

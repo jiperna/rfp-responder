@@ -1,0 +1,21 @@
+name: poc-exhaustion
+steps:
+  - id: bounded
+    run: printf 'done=no\n' >> "$DAGU_OUTPUT_FILE"
+    outputs:
+      - name: done
+    repeat_policy:
+      repeat: until
+      condition: ${steps.bounded.outputs.done}
+      expected: 'yes'
+      interval_sec: 1
+      limit: 3
+      on_limit: fail
+  - id: forbidden_continuation
+    depends: bounded
+    run: touch "$MARKER"
+    env:
+      MARKER: ${params.marker}
+params:
+  - name: marker
+    required: true

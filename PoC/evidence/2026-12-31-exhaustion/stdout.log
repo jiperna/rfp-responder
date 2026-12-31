@@ -1,0 +1,14 @@
+Failed - 2026-12-31T09:23:58.189+01:00
+
+dag: poc-exhaustion (2.1s)
+├─log: /private/tmp/rfp-exhaustion/home/logs/poc-exhaustion/dag-run_20261231_082358Z_exhaustion/dag-run_20261231.092358.187.exhausti.log
+│
+├─bounded (2.1s) [failed] ×3
+│ ├─printf 'done=no\n' >> "$DAGU_OUTPUT_FILE"
+│ │
+│ └─error: repeat limit 3 reached; condition not met
+│ 
+└─forbidden_continuation [aborted]
+
+Result: Failed
+
