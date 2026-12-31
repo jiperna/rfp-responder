@@ -44,6 +44,7 @@ def main():
               'two_tasks_succeeded': [m.get('status') for m in manifests] == ['success', 'success'],
               'fresh_distinct_threads': all(m.get('thread_id') for m in manifests) and manifests[0].get('thread_id') != manifests[1].get('thread_id'),
               'distinct_prompt_bindings': all(m.get('prompt_sha256') for m in manifests) and manifests[0].get('prompt_sha256') != manifests[1].get('prompt_sha256'),
+              'distinct_guidance_bindings': all(m.get('inlined_synthetic_guidance', {}).get('sha256') for m in manifests) and manifests[0]['inlined_synthetic_guidance']['sha256'] != manifests[1]['inlined_synthetic_guidance']['sha256'],
               'correct_task_ids': [r.get('task_id') for r in results] == ['TASK-REQUIREMENT', 'TASK-BOUNDARY'],
               'no_recorded_tools': all(m.get('item_types') == ['agent_message'] for m in manifests)}
     report = {'probe': 'codex-cli-adapter', 'dagu_version': dagu_version, 'codex_version': codex_version,

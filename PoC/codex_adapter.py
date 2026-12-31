@@ -11,8 +11,8 @@ from pathlib import Path
 from wire import atomic_json
 
 HERE = Path(__file__).resolve().parent
-TASKS = {'requirement': ('requirement.prompt.txt', 'TASK-REQUIREMENT'),
-         'boundary': ('boundary.prompt.txt', 'TASK-BOUNDARY')}
+TASKS = {'requirement': ('requirement.prompt.txt', 'requirement-guidance.md', 'TASK-REQUIREMENT'),
+         'boundary': ('boundary.prompt.txt', 'boundary-guidance.md', 'TASK-BOUNDARY')}
 MODEL = 'gpt-6.1-terra'
 SCHEMA = HERE / 'codex/requirement.schema.json'
 
@@ -56,8 +56,9 @@ def main():
     args = p.parse_args()
     output = args.output_dir.resolve()
     output.mkdir(parents=True, exist_ok=False)
-    prompt_name, expected = TASKS[args.task]
-    prompt = (HERE / 'codex' / prompt_name).read_text()
+    prompt_name, guidance_name, expected = TASKS[args.task]
+    guidance = (HERE / 'codex' / guidance_name).read_text()
+    prompt = (HERE / 'codex' / prompt_name).read_text() + '\n' + guidance
     schema = SCHEMA.read_bytes()
     env = {k: v for k, v in os.environ.items() if not k.startswith('OPENAI_') and k != 'CODEX_API_KEY'}
     started = time.monotonic()
@@ -82,13 +83,13 @@ def main():
         'prompt_sha256': hashlib.sha256(prompt.encode()).hexdigest(),
         'schema_sha256': hashlib.sha256(schema).hexdigest(), 'usage': usage,
         'duration_seconds': round(time.monotonic() - started, 3), 'item_types': item_types,
-        'configured_skills': [], 'requested_model': MODEL, 'actual_model': 'not_observed_in_json_events',
+        'inlined_synthetic_guidance': {'file': guidance_name, 'sha256': hashlib.sha256(guidance.encode()).hexdigest()}, 'requested_model': MODEL, 'actual_model': 'not_observed_in_json_events',
         'stderr_warning_lines': sum('WARN' in line for line in proc.stderr.splitlines()),
         'plugin_warning_seen': any('plugin' in line.lower() and 'WARN' in line for line in proc.stderr.splitlines()),
         'flags': ['--json', '--ephemeral', '--ignore-user-config', '--sandbox=read-only', '--skip-git-repo-check', '--model=' + MODEL],
         'login': 'ChatGPT login reported by codex login status',
         'environment': 'OPENAI_* and CODEX_API_KEY removed; no explicit model connection or fallback',
-        'limitations': ['host and built-in configuration isolation not proven', 'read-only sandbox is not a read-access boundary', 'model identity not returned by JSON events']})
+        'limitations': ['native CLI skill loading not tested; guidance was inlined', 'host and built-in configuration isolation not proven', 'read-only sandbox is not a read-access boundary', 'model identity not returned by JSON events']})
     return 0
 
 

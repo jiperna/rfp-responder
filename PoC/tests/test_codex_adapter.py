@@ -47,3 +47,15 @@ class CodexAdapterTests(unittest.TestCase):
             self.assertEqual(proc.returncode, 0, proc.stderr)
             self.assertEqual(json.loads((output / 'result.json').read_text())['task_id'], 'TASK-REQUIREMENT')
             self.assertEqual(json.loads((output / 'manifest.json').read_text())['usage']['input_tokens'], 2)
+
+    def test_injected_failure_and_timeout_are_not_success(self):
+        for mode, body, expected in [('failure', 'exit 75', 'failed'), ('timeout', 'exec /bin/sleep 5', 'timeout')]:
+            with self.subTest(mode=mode), tempfile.TemporaryDirectory() as temp:
+                fake = Path(temp) / 'fake-codex'
+                fake.write_text('#!/bin/sh\n' + body + '\n')
+                fake.chmod(0o755)
+                output = Path(temp) / 'attempt'
+                proc = subprocess.run([sys.executable, str(HERE / 'codex_adapter.py'), '--task', 'requirement', '--output-dir', str(output), '--codex', str(fake), '--timeout', '1'], capture_output=True, text=True, timeout=5)
+                self.assertNotEqual(proc.returncode, 0)
+                self.assertEqual(json.loads((output / 'manifest.json').read_text())['status'], expected)
+                self.assertFalse((output / 'result.json').exists())
