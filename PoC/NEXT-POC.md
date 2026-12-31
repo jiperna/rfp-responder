@@ -14,6 +14,10 @@ Status applies to the PoC, not the product. Use synthetic data and retain comman
 - [ ] Refuse stale/superseded candidates and duplicate effective decisions, including after a review becomes terminal.
 - [ ] Record any unsupported Dagu interface, ambiguous outcome or remaining atomicity gap and identify whether an explicit design decision is needed.
 
+**Progress:** Eight pairs of concurrent CLI enqueues (four identical, four conflicting) each left one queued run; the losing invocation reported an existing ID. These were CLI processes, not Dagu parent runs, and did not test concurrent request correlation. A separate local fixture recovered after process exit before enqueue and after enqueue before correlation, using a replacement process. It refused bindings with a different candidate, revision or base. See [race](evidence/2026-12-31-dagu-reconciliation/race.json) and [recovery](evidence/2026-12-31-dagu-reconciliation/recovery.json).
+
+**Open failure:** In that fixture a request already marked superseded was still enqueued before correlation was refused. A check after enqueue alone is insufficient. We still need an agreed authority and serialization strategy for candidate changes, enqueue and decisions, and a targeted test of races against supersession. Duplicate decisions and terminal-review behavior have not been tested here. These results do not prove Dagu parent integration or a secure/durable implementation.
+
 ## 2. Human authority and agent isolation — PENDING
 
 **Already observed:** a Dagu VM excluded a synthetic host-only file and denied an unlisted network destination. A Community server denied anonymous access but refused a viewer role without a license. The separate Dagu sandbox Codex sign-in has not yet been observed.

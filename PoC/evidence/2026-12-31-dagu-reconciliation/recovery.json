@@ -1,0 +1,129 @@
+{
+  "probe": "explicit-enqueue-replacement-process",
+  "dagu_version": "2.32.1",
+  "scope": "Synthetic local SQLite and replacement CLI process; not Dagu parent runs, protected authority, or production durability.",
+  "cases": [
+    {
+      "case": "before",
+      "exits": [
+        76,
+        0
+      ],
+      "request": [
+        "current",
+        "AP-1"
+      ],
+      "history": [
+        {
+          "name": "poc-bound-review",
+          "dagRunId": "AP-1",
+          "status": "queued",
+          "duration": "-",
+          "params": "request_id=AP-1 candidate=C1 revision=1 base=B1"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "case": "after",
+      "exits": [
+        77,
+        0
+      ],
+      "request": [
+        "current",
+        "AP-1"
+      ],
+      "history": [
+        {
+          "name": "poc-bound-review",
+          "dagRunId": "AP-1",
+          "status": "queued",
+          "duration": "-",
+          "params": "request_id=AP-1 candidate=C1 revision=1 base=B1"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "case": "conflict_candidate",
+      "exits": [
+        3
+      ],
+      "request": [
+        "current",
+        null
+      ],
+      "history": [
+        {
+          "name": "poc-bound-review",
+          "dagRunId": "AP-1",
+          "status": "queued",
+          "duration": "-",
+          "params": "request_id=AP-1 candidate=OTHER revision=1 base=B1"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "case": "conflict_revision",
+      "exits": [
+        3
+      ],
+      "request": [
+        "current",
+        null
+      ],
+      "history": [
+        {
+          "name": "poc-bound-review",
+          "dagRunId": "AP-1",
+          "status": "queued",
+          "duration": "-",
+          "params": "request_id=AP-1 candidate=C1 revision=OTHER base=B1"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "case": "conflict_base",
+      "exits": [
+        3
+      ],
+      "request": [
+        "current",
+        null
+      ],
+      "history": [
+        {
+          "name": "poc-bound-review",
+          "dagRunId": "AP-1",
+          "status": "queued",
+          "duration": "-",
+          "params": "request_id=AP-1 candidate=C1 revision=1 base=OTHER"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "case": "stale",
+      "exits": [
+        4
+      ],
+      "request": [
+        "superseded",
+        null
+      ],
+      "history": [
+        {
+          "name": "poc-bound-review",
+          "dagRunId": "AP-1",
+          "status": "queued",
+          "duration": "-",
+          "params": "request_id=AP-1 candidate=C1 revision=1 base=B1"
+        }
+      ],
+      "pass": false
+    }
+  ]
+}

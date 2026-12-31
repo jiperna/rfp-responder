@@ -1,0 +1,248 @@
+{
+  "probe": "concurrent-explicit-enqueue",
+  "dagu_version": "2.32.1",
+  "scope": "Independent concurrent CLI processes, synthetic payloads; not native dag.enqueue or production safety.",
+  "rounds": [
+    {
+      "round": 0,
+      "case": "same",
+      "pass": true,
+      "attempts": [
+        {
+          "candidate": "C1",
+          "exit": 0,
+          "stdout": "",
+          "stderr": "time=2026-12-31T16:44:35.679+01:00 level=WARN msg=\"No auth.mode configured \u2014 defaulting to 'builtin'. Set auth.mode to 'none' to disable authentication, or complete /setup to create an admin account.\"\ntime=2026-12-31T16:44:35.776+01:00 level=INFO msg=\"Enqueued dag-run\" dag=poc-bound-review run-id=AP-1 params=\"[request_id=AP-1 candidate=C1 revision=1 base=B1]\"\n"
+        },
+        {
+          "candidate": "C1",
+          "exit": 1,
+          "stdout": "",
+          "stderr": "time=2026-12-31T16:44:35.678+01:00 level=WARN msg=\"No auth.mode configured \u2014 defaulting to 'builtin'. Set auth.mode to 'none' to disable authentication, or complete /setup to create an admin account.\"\nError: failed to create queued DAG run: dag-run already exists: AP-1\n"
+        }
+      ],
+      "history_exit": 0,
+      "history_stderr": "time=2026-12-31T16:44:35.824+01:00 level=WARN msg=\"No auth.mode configured \u2014 defaulting to 'builtin'. Set auth.mode to 'none' to disable authentication, or complete /setup to create an admin account.\"\n",
+      "history": [
+        {
+          "name": "poc-bound-review",
+          "dagRunId": "AP-1",
+          "status": "queued",
+          "duration": "-",
+          "params": "request_id=AP-1 candidate=C1 revision=1 base=B1"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "case": "conflict",
+      "pass": true,
+      "attempts": [
+        {
+          "candidate": "C1",
+          "exit": 0,
+          "stdout": "",
+          "stderr": "time=2026-12-31T16:44:35.929+01:00 level=WARN msg=\"No auth.mode configured \u2014 defaulting to 'builtin'. Set auth.mode to 'none' to disable authentication, or complete /setup to create an admin account.\"\ntime=2026-12-31T16:44:36.026+01:00 level=INFO msg=\"Enqueued dag-run\" dag=poc-bound-review run-id=AP-1 params=\"[request_id=AP-1 candidate=C1 revision=1 base=B1]\"\n"
+        },
+        {
+          "candidate": "C2",
+          "exit": 1,
+          "stdout": "",
+          "stderr": "time=2026-12-31T16:44:35.930+01:00 level=WARN msg=\"No auth.mode configured \u2014 defaulting to 'builtin'. Set auth.mode to 'none' to disable authentication, or complete /setup to create an admin account.\"\nError: failed to create queued DAG run: dag-run already exists: AP-1\n"
+        }
+      ],
+      "history_exit": 0,
+      "history_stderr": "time=2026-12-31T16:44:36.075+01:00 level=WARN msg=\"No auth.mode configured \u2014 defaulting to 'builtin'. Set auth.mode to 'none' to disable authentication, or complete /setup to create an admin account.\"\n",
+      "history": [
+        {
+          "name": "poc-bound-review",
+          "dagRunId": "AP-1",
+          "status": "queued",
+          "duration": "-",
+          "params": "request_id=AP-1 candidate=C1 revision=1 base=B1"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "case": "same",
+      "pass": true,
+      "attempts": [
+        {
+          "candidate": "C1",
+          "exit": 1,
+          "stdout": "",
+          "stderr": "time=2026-12-31T16:44:36.182+01:00 level=WARN msg=\"No auth.mode configured \u2014 defaulting to 'builtin'. Set auth.mode to 'none' to disable authentication, or complete /setup to create an admin account.\"\nError: failed to create queued DAG run: dag-run already exists: AP-1\n"
+        },
+        {
+          "candidate": "C1",
+          "exit": 0,
+          "stdout": "",
+          "stderr": "time=2026-12-31T16:44:36.181+01:00 level=WARN msg=\"No auth.mode configured \u2014 defaulting to 'builtin'. Set auth.mode to 'none' to disable authentication, or complete /setup to create an admin account.\"\ntime=2026-12-31T16:44:36.275+01:00 level=INFO msg=\"Enqueued dag-run\" dag=poc-bound-review run-id=AP-1 params=\"[request_id=AP-1 candidate=C1 revision=1 base=B1]\"\n"
+        }
+      ],
+      "history_exit": 0,
+      "history_stderr": "time=2026-12-31T16:44:36.322+01:00 level=WARN msg=\"No auth.mode configured \u2014 defaulting to 'builtin'. Set auth.mode to 'none' to disable authentication, or complete /setup to create an admin account.\"\n",
+      "history": [
+        {
+          "name": "poc-bound-review",
+          "dagRunId": "AP-1",
+          "status": "queued",
+          "duration": "-",
+          "params": "request_id=AP-1 candidate=C1 revision=1 base=B1"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "case": "conflict",
+      "pass": true,
+      "attempts": [
+        {
+          "candidate": "C1",
+          "exit": 0,
+          "stdout": "",
+          "stderr": "time=2026-12-31T16:44:36.429+01:00 level=WARN msg=\"No auth.mode configured \u2014 defaulting to 'builtin'. Set auth.mode to 'none' to disable authentication, or complete /setup to create an admin account.\"\ntime=2026-12-31T16:44:36.527+01:00 level=INFO msg=\"Enqueued dag-run\" dag=poc-bound-review run-id=AP-1 params=\"[request_id=AP-1 candidate=C1 revision=1 base=B1]\"\n"
+        },
+        {
+          "candidate": "C2",
+          "exit": 1,
+          "stdout": "",
+          "stderr": "time=2026-12-31T16:44:36.429+01:00 level=WARN msg=\"No auth.mode configured \u2014 defaulting to 'builtin'. Set auth.mode to 'none' to disable authentication, or complete /setup to create an admin account.\"\nError: failed to create queued DAG run: dag-run already exists: AP-1\n"
+        }
+      ],
+      "history_exit": 0,
+      "history_stderr": "time=2026-12-31T16:44:36.574+01:00 level=WARN msg=\"No auth.mode configured \u2014 defaulting to 'builtin'. Set auth.mode to 'none' to disable authentication, or complete /setup to create an admin account.\"\n",
+      "history": [
+        {
+          "name": "poc-bound-review",
+          "dagRunId": "AP-1",
+          "status": "queued",
+          "duration": "-",
+          "params": "request_id=AP-1 candidate=C1 revision=1 base=B1"
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "case": "same",
+      "pass": true,
+      "attempts": [
+        {
+          "candidate": "C1",
+          "exit": 0,
+          "stdout": "",
+          "stderr": "time=2026-12-31T16:44:36.682+01:00 level=WARN msg=\"No auth.mode configured \u2014 defaulting to 'builtin'. Set auth.mode to 'none' to disable authentication, or complete /setup to create an admin account.\"\ntime=2026-12-31T16:44:36.775+01:00 level=INFO msg=\"Enqueued dag-run\" dag=poc-bound-review run-id=AP-1 params=\"[request_id=AP-1 candidate=C1 revision=1 base=B1]\"\n"
+        },
+        {
+          "candidate": "C1",
+          "exit": 1,
+          "stdout": "",
+          "stderr": "time=2026-12-31T16:44:36.682+01:00 level=WARN msg=\"No auth.mode configured \u2014 defaulting to 'builtin'. Set auth.mode to 'none' to disable authentication, or complete /setup to create an admin account.\"\nError: failed to create queued DAG run: dag-run already exists: AP-1\n"
+        }
+      ],
+      "history_exit": 0,
+      "history_stderr": "time=2026-12-31T16:44:36.823+01:00 level=WARN msg=\"No auth.mode configured \u2014 defaulting to 'builtin'. Set auth.mode to 'none' to disable authentication, or complete /setup to create an admin account.\"\n",
+      "history": [
+        {
+          "name": "poc-bound-review",
+          "dagRunId": "AP-1",
+          "status": "queued",
+          "duration": "-",
+          "params": "request_id=AP-1 candidate=C1 revision=1 base=B1"
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "case": "conflict",
+      "pass": true,
+      "attempts": [
+        {
+          "candidate": "C1",
+          "exit": 0,
+          "stdout": "",
+          "stderr": "time=2026-12-31T16:44:36.927+01:00 level=WARN msg=\"No auth.mode configured \u2014 defaulting to 'builtin'. Set auth.mode to 'none' to disable authentication, or complete /setup to create an admin account.\"\ntime=2026-12-31T16:44:37.028+01:00 level=INFO msg=\"Enqueued dag-run\" dag=poc-bound-review run-id=AP-1 params=\"[request_id=AP-1 candidate=C1 revision=1 base=B1]\"\n"
+        },
+        {
+          "candidate": "C2",
+          "exit": 1,
+          "stdout": "",
+          "stderr": "time=2026-12-31T16:44:36.927+01:00 level=WARN msg=\"No auth.mode configured \u2014 defaulting to 'builtin'. Set auth.mode to 'none' to disable authentication, or complete /setup to create an admin account.\"\nError: failed to create queued DAG run: dag-run already exists: AP-1\n"
+        }
+      ],
+      "history_exit": 0,
+      "history_stderr": "time=2026-12-31T16:44:37.076+01:00 level=WARN msg=\"No auth.mode configured \u2014 defaulting to 'builtin'. Set auth.mode to 'none' to disable authentication, or complete /setup to create an admin account.\"\n",
+      "history": [
+        {
+          "name": "poc-bound-review",
+          "dagRunId": "AP-1",
+          "status": "queued",
+          "duration": "-",
+          "params": "request_id=AP-1 candidate=C1 revision=1 base=B1"
+        }
+      ]
+    },
+    {
+      "round": 6,
+      "case": "same",
+      "pass": true,
+      "attempts": [
+        {
+          "candidate": "C1",
+          "exit": 1,
+          "stdout": "",
+          "stderr": "time=2026-12-31T16:44:37.180+01:00 level=WARN msg=\"No auth.mode configured \u2014 defaulting to 'builtin'. Set auth.mode to 'none' to disable authentication, or complete /setup to create an admin account.\"\nError: failed to create queued DAG run: dag-run already exists: AP-1\n"
+        },
+        {
+          "candidate": "C1",
+          "exit": 0,
+          "stdout": "",
+          "stderr": "time=2026-12-31T16:44:37.180+01:00 level=WARN msg=\"No auth.mode configured \u2014 defaulting to 'builtin'. Set auth.mode to 'none' to disable authentication, or complete /setup to create an admin account.\"\ntime=2026-12-31T16:44:37.282+01:00 level=INFO msg=\"Enqueued dag-run\" dag=poc-bound-review run-id=AP-1 params=\"[request_id=AP-1 candidate=C1 revision=1 base=B1]\"\n"
+        }
+      ],
+      "history_exit": 0,
+      "history_stderr": "time=2026-12-31T16:44:37.330+01:00 level=WARN msg=\"No auth.mode configured \u2014 defaulting to 'builtin'. Set auth.mode to 'none' to disable authentication, or complete /setup to create an admin account.\"\n",
+      "history": [
+        {
+          "name": "poc-bound-review",
+          "dagRunId": "AP-1",
+          "status": "queued",
+          "duration": "-",
+          "params": "request_id=AP-1 candidate=C1 revision=1 base=B1"
+        }
+      ]
+    },
+    {
+      "round": 7,
+      "case": "conflict",
+      "pass": true,
+      "attempts": [
+        {
+          "candidate": "C1",
+          "exit": 0,
+          "stdout": "",
+          "stderr": "time=2026-12-31T16:44:37.435+01:00 level=WARN msg=\"No auth.mode configured \u2014 defaulting to 'builtin'. Set auth.mode to 'none' to disable authentication, or complete /setup to create an admin account.\"\ntime=2026-12-31T16:44:37.531+01:00 level=INFO msg=\"Enqueued dag-run\" dag=poc-bound-review run-id=AP-1 params=\"[request_id=AP-1 candidate=C1 revision=1 base=B1]\"\n"
+        },
+        {
+          "candidate": "C2",
+          "exit": 1,
+          "stdout": "",
+          "stderr": "time=2026-12-31T16:44:37.436+01:00 level=WARN msg=\"No auth.mode configured \u2014 defaulting to 'builtin'. Set auth.mode to 'none' to disable authentication, or complete /setup to create an admin account.\"\nError: failed to create queued DAG run: dag-run already exists: AP-1\n"
+        }
+      ],
+      "history_exit": 0,
+      "history_stderr": "time=2026-12-31T16:44:37.578+01:00 level=WARN msg=\"No auth.mode configured \u2014 defaulting to 'builtin'. Set auth.mode to 'none' to disable authentication, or complete /setup to create an admin account.\"\n",
+      "history": [
+        {
+          "name": "poc-bound-review",
+          "dagRunId": "AP-1",
+          "status": "queued",
+          "duration": "-",
+          "params": "request_id=AP-1 candidate=C1 revision=1 base=B1"
+        }
+      ]
+    }
+  ],
+  "verdict": "PASS"
+}

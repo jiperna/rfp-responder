@@ -41,4 +41,6 @@ Dagu's captured child JSON (`output: MEMBER`, then `${MEMBER.outputValues.done}`
 
 The sandbox boundary probe uses a pinned synthetic `node:26` image, an empty network allowlist and a host-only test file. It is not a security certification. Dagu’s separate sandbox sign-in is not the existing host CLI login; a real sandboxed Codex probe requires the user to sign in separately. The sign-in is available to agents using that Dagu test home, so do not commit or share the ignored `.runs` directory.
 
+`python3 PoC/run_enqueue_race.py --dagu /path/to/dagu` tests concurrent explicit-ID CLI enqueues. `python3 PoC/run_enqueue_reconcile.py --dagu /path/to/dagu` tests replacement-process recovery and mismatched bindings. The latter currently exits nonzero intentionally: its stale-request case demonstrates that refusing correlation after enqueue does not prevent an unwanted review. Both use isolated, synthetic fixtures and do not implement production authority.
+
 `dags/poc-codex-sandbox.yaml` is a validated but **not yet executed** sandboxed Codex probe; it needs the separate Dagu sandbox sign-in. Its `--sandbox read-only` setting is intended to suppress Dagu’s automatic permission-bypass option, but actual flags and behavior must be observed before treating it as evidence.

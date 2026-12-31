@@ -1,0 +1,14 @@
+params:
+  - name: request_id
+    required: true
+  - name: candidate
+    required: true
+  - name: revision
+    required: true
+  - name: base
+    required: true
+steps:
+  - id: review
+    run: echo 'Synthetic review; no business authorization.'
+    approval:
+      prompt: Review the synthetic candidate
