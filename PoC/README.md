@@ -45,4 +45,6 @@ The sandbox boundary probe uses a pinned synthetic `node:26` image, an empty net
 
 `python3 PoC/run_single_instance.py --dagu /path/to/dagu` observes direct-start overlap, a completed failure and an application review marker; `python3 PoC/run_single_queue.py --dagu /path/to/dagu` tests one global queue and a simultaneous direct start. These are diagnostic probes: their successful assertions confirm the observed limitations, not compliance with the single-instance rule. They require local Unix socket access and do not implement application admission.
 
+`python3 PoC/run_single_termination.py --dagu /path/to/dagu` observes local stop and timeout followed by a later run. It does not establish that an external operation or detached process has stopped, or that a replacement is safely admitted.
+
 `dags/poc-codex-sandbox.yaml` is a validated but **not yet executed** sandboxed Codex probe; it needs the separate Dagu sandbox sign-in. Its `--sandbox read-only` setting is intended to suppress Dagu’s automatic permission-bypass option, but actual flags and behavior must be observed before treating it as evidence.

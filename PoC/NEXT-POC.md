@@ -45,6 +45,8 @@ This exploratory approach is closed as superseded, not passed. The agreed direct
 
 These observations show that the tested direct-start paths alone do not enforce the business rule. The global queue serializes all its work, not per-item business state, and only governs work submitted through it. The tests do not establish that an integrated admission design is impossible; the authority, entry points and review-state enforcement remain design choices. These are isolated single-host probes, not tests of distributed workers or crash safety.
 
+A separate local probe observed `aborted` after an explicit stop and `failed` after timeout; in each case the synthetic process did not emit its normal end marker, and a later same-item run succeeded. This does not cover detached processes, uncertain stop, external operations, partial effects or admission enforcement. See [termination evidence](evidence/2026-12-31-dagu-single-instance/termination.json).
+
 - [ ] Determine whether Dagu can enforce the rule across all launch and retry paths or whether an authoritative admission mechanism is needed; agree the design before implementation.
 - [ ] Test simultaneous start attempts, normal completion, failure, waiting for review, cancellation and timeout.
 - [ ] Test interruption and uncertain prior state, including in-flight external operations, before allowing a replacement. Coordinate this with item 5.
