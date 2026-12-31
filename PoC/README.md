@@ -2,7 +2,7 @@
 
 This folder contains exploratory Dagu PoC probes for §17 of the RFP specification. It is not the MVP, a production workflow, or evidence that the full PoC has passed. All fixture data is synthetic.
 
-**Important finding:** the current controller repeat condition can mask a failed child. The failure-aware candidate is experimental and has not been applied. See [DAGU-FINDINGS.md](DAGU-FINDINGS.md).
+**Important finding:** the current controller repeat condition can mask a failed child. The failure-aware candidate is experimental and has not been applied. See [DAGU-FINDINGS.md](DAGU-FINDINGS.md), the [assessment](DAGU-ASSESSMENT.md), and the [remaining PoCs](NEXT-POC.md).
 
 ## Run the nested-loop probe
 

@@ -1,0 +1,41 @@
+# Dagu PoC findings
+
+## Purpose and scope
+
+These probes address the orchestration questions in Phase 0 of the RFP Responder specification. They use synthetic inputs and Dagu 2.32.1. They are experiments, not the responder implementation or pilot acceptance. The domain-oriented fixtures created before the scope was narrowed are exploratory and do not establish business correctness.
+
+## Assessment
+
+Dagu demonstrated the core workflow mechanisms on this host: repeated child workflows, scalar and artifact handoffs, conditional routing, detached review, explicit re-entry, retries and cancellation. The tests also found cases where Dagu's default behavior must be complemented by explicit workflow and application controls. The current evidence is insufficient to say that every RFP Responder requirement is satisfied; the remaining focused PoCs are tracked in [NEXT-POC.md](NEXT-POC.md).
+
+## Findings
+
+### Repeated children and failure handling
+
+A Dagu repeat driven only by the child's `done` output repeated a failed child and later reported success. Dagu also allowed a following step to run after a child was `partially_succeeded`. An invalid but emitted control value repeated until the limit.
+
+A candidate stopped on the tested failed and missing-output cases, validated the control value before the child succeeded, and used a post-repeat status check to stop partial success. It also passed the synthetic normal nested-loop control. A deep child failure stopped the root; explicit same-run retry completed without duplicating fixture acknowledgements. Approval after an earlier iteration resumed with the same parameters; rejection and root cancellation did not advance the dependent step. Independent work completed after a separate child failed.
+
+The candidate is a tested PoC, not an approved production implementation. These observations do not cover every failure, concurrency or distributed-worker scenario. See [repeat status evidence](evidence/2026-12-31-dagu-final/repeat-statuses/report.json), [nested retry](evidence/2026-12-31-dagu-final/guarded-nested/report.json) and [late resume](evidence/2026-12-31-dagu-final/late-resume/report.json).
+
+### Detached review and duplicate launches
+
+A native enqueued review waited while independent parent work continued. Synthetic approve, reject and push-back operations produced the observed Dagu states. A crash after saving a request but before enqueue was recoverable in the fixture; after enqueue but before correlation, retrying the *same* parent run reused its stored output and left one review run.
+
+Two different parent runs enqueuing the same request produced two waiting review runs. Separately, `dagu enqueue --run-id` rejected a second use of an explicit run ID and preserved the original waiting run, including when the second request had different parameters. This is a promising primitive, not a complete reconciliation protocol: an existing run must be matched to the exact candidate and base, and crash/concurrency behavior must be tested. See [duplicate enqueue evidence](evidence/2026-12-31-dagu-final/enqueue-duplicate/report.json) and [explicit-ID evidence](evidence/2026-12-31-dagu-final/enqueue-id/report.json).
+
+### Retry, publication and fencing
+
+A synthetic single-writer fixture recovered one receipt after process exits at intent, pointer, index and receipt phases, with one simulated model invocation. Stale input was routed to a new attempt. Dagu cancellation and a separate epoch-fencing fixture were also exercised.
+
+These are boundary probes, not proof of a protected production ledger, concurrent-writer correctness, real power-loss durability or integrated cancellation/fencing. The application remains responsible for business authority, idempotency and durable state.
+
+### Codex runtime and access boundaries
+
+At the user's direction, the PoC tested Codex as a subscription-backed alternative to the specification's Claude-specific runtime. Both a thin `codex exec` adapter and Dagu `harness.run` returned structured synthetic results. Separate adapter sessions and available usage were recorded. This does not establish Claude behavior, native skill isolation, real quota handling or the product's final runtime choice.
+
+A Dagu VM hid a synthetic host-only file and refused an unlisted network connection. The test did not run Codex inside that VM. Dagu Community denied anonymous access but refused creation of a viewer role without a license; `agent.run` rejected Codex without a model connection. The host Codex login is not the VM's separate sandbox sign-in. Real human identity, role separation and complete authority isolation remain open.
+
+## Evidence and reproduction
+
+[DAGU-FINDINGS.md](DAGU-FINDINGS.md) maps each tested question to its observation and limits. [README.md](README.md) lists the individual commands. Evidence records exact commands, run IDs and outcomes where available. POC-09 learning replay remains deferred by the specification.
