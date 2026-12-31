@@ -1,0 +1,360 @@
+{
+  "probe": "item-status-lookup",
+  "dagu_version": "2.32.1",
+  "scope": "Local direct root runs with explicit labels; no guarantee labels are universal, no pagination/race/crash/distributed/review-state validation.",
+  "checks": {
+    "known_run_reports_running": true,
+    "item_id_is_not_run_id": true,
+    "label_finds_matching_running_runs": true,
+    "labels_case_fold_distinct_item_ids": true,
+    "label_does_not_match_Q10_as_Q1": true,
+    "missing_label_finds_no_running_runs": true,
+    "active_filter_includes_queued": true,
+    "completed_run_not_running": true,
+    "failure_reported": true,
+    "cancellation_reported": true,
+    "timeout_reported": true
+  },
+  "observations": [
+    {
+      "query": "known-run-running",
+      "command": [
+        "/private/tmp/dagu-poc-bin/dagu",
+        "status",
+        "--run-id",
+        "run-one",
+        "-f",
+        "json",
+        "poc-single-instance"
+      ],
+      "exit": 0,
+      "data": {
+        "name": "poc-single-instance",
+        "dagRunId": "run-one",
+        "status": "running",
+        "steps": [
+          {
+            "name": "synthetic_work",
+            "status": "running",
+            "stdout": "/Users/jiperna/Projects/rfp-responder/PoC/.runs/item-status-d75b4e6a901a4ddb814f616cdccf668f/home/logs/poc-single-instance/dag-run_20261231_171113Z_run-one/run_20261231_171113Z_ae64ab0117a0/synthetic_work.20261231.181114.021.run-one.out",
+            "stderr": "/Users/jiperna/Projects/rfp-responder/PoC/.runs/item-status-d75b4e6a901a4ddb814f616cdccf668f/home/logs/poc-single-instance/dag-run_20261231_171113Z_run-one/run_20261231_171113Z_ae64ab0117a0/synthetic_work.20261231.181114.021.run-one.err"
+          }
+        ]
+      },
+      "stderr": "time=2026-12-31T18:11:14.491+01:00 level=WARN msg=\"No auth.mode configured \u2014 defaulting to 'builtin'. Set auth.mode to 'none' to disable authentication, or complete /setup to create an admin account.\"\n"
+    },
+    {
+      "query": "item-id-as-run-id",
+      "command": [
+        "/private/tmp/dagu-poc-bin/dagu",
+        "status",
+        "--run-id",
+        "Q1",
+        "-f",
+        "json",
+        "poc-single-instance"
+      ],
+      "exit": 1,
+      "data": null,
+      "stderr": "time=2026-12-31T18:11:14.536+01:00 level=WARN msg=\"No auth.mode configured \u2014 defaulting to 'builtin'. Set auth.mode to 'none' to disable authentication, or complete /setup to create an admin account.\"\nError: failed to extract attempt: failed to find run data for dag-run ID Q1: dag-run ID not found: Q1\n"
+    },
+    {
+      "query": "running-item-Q1",
+      "command": [
+        "/private/tmp/dagu-poc-bin/dagu",
+        "history",
+        "--labels",
+        "item=Q1",
+        "--status",
+        "running",
+        "-f",
+        "json"
+      ],
+      "exit": 0,
+      "data": [
+        {
+          "name": "poc-single-instance",
+          "dagRunId": "run-case",
+          "status": "running",
+          "startedAt": "2026-12-31T18:11:14.346+01:00",
+          "duration": "< 1s",
+          "params": "item_id=q1 label=run-case events=/Users/jiperna/Projects/rfp-responder/PoC/.runs/item-status-d75b4e6a901a4ddb814f616cdccf668f/events.jsonl helper=/Users/jiperna/Projects/rfp-responder/PoC/instance_probe_step.py outcome=ok",
+          "labels": [
+            "item=q1"
+          ],
+          "workerId": "local"
+        },
+        {
+          "name": "poc-single-instance",
+          "dagRunId": "run-one",
+          "status": "running",
+          "startedAt": "2026-12-31T18:11:13.988+01:00",
+          "duration": "< 1s",
+          "params": "item_id=Q1 label=run-one events=/Users/jiperna/Projects/rfp-responder/PoC/.runs/item-status-d75b4e6a901a4ddb814f616cdccf668f/events.jsonl helper=/Users/jiperna/Projects/rfp-responder/PoC/instance_probe_step.py outcome=ok",
+          "labels": [
+            "item=q1"
+          ],
+          "workerId": "local"
+        }
+      ],
+      "stderr": "time=2026-12-31T18:11:14.579+01:00 level=WARN msg=\"No auth.mode configured \u2014 defaulting to 'builtin'. Set auth.mode to 'none' to disable authentication, or complete /setup to create an admin account.\"\n"
+    },
+    {
+      "query": "running-item-Q10",
+      "command": [
+        "/private/tmp/dagu-poc-bin/dagu",
+        "history",
+        "--labels",
+        "item=Q10",
+        "--status",
+        "running",
+        "-f",
+        "json"
+      ],
+      "exit": 0,
+      "data": [
+        {
+          "name": "poc-single-instance",
+          "dagRunId": "run-other",
+          "status": "running",
+          "startedAt": "2026-12-31T18:11:14.391+01:00",
+          "duration": "< 1s",
+          "params": "item_id=Q10 label=run-other events=/Users/jiperna/Projects/rfp-responder/PoC/.runs/item-status-d75b4e6a901a4ddb814f616cdccf668f/events.jsonl helper=/Users/jiperna/Projects/rfp-responder/PoC/instance_probe_step.py outcome=ok",
+          "labels": [
+            "item=q10"
+          ],
+          "workerId": "local"
+        }
+      ],
+      "stderr": "time=2026-12-31T18:11:14.622+01:00 level=WARN msg=\"No auth.mode configured \u2014 defaulting to 'builtin'. Set auth.mode to 'none' to disable authentication, or complete /setup to create an admin account.\"\n"
+    },
+    {
+      "query": "running-item-Q2",
+      "command": [
+        "/private/tmp/dagu-poc-bin/dagu",
+        "history",
+        "--labels",
+        "item=Q2",
+        "--status",
+        "running",
+        "-f",
+        "json"
+      ],
+      "exit": 0,
+      "data": [],
+      "stderr": "time=2026-12-31T18:11:14.667+01:00 level=WARN msg=\"No auth.mode configured \u2014 defaulting to 'builtin'. Set auth.mode to 'none' to disable authentication, or complete /setup to create an admin account.\"\nNo DAG runs found matching the specified filters.\n"
+    },
+    {
+      "query": "enqueue",
+      "command": [
+        "/private/tmp/dagu-poc-bin/dagu",
+        "enqueue",
+        "--labels",
+        "item=Q1",
+        "--run-id",
+        "run-queued",
+        "/Users/jiperna/Projects/rfp-responder/PoC/.runs/item-status-d75b4e6a901a4ddb814f616cdccf668f/home/dags/poc-single-instance.yaml",
+        "--",
+        "item_id=Q1",
+        "label=run-queued",
+        "events=/Users/jiperna/Projects/rfp-responder/PoC/.runs/item-status-d75b4e6a901a4ddb814f616cdccf668f/events.jsonl",
+        "helper=/Users/jiperna/Projects/rfp-responder/PoC/instance_probe_step.py",
+        "outcome=ok"
+      ],
+      "exit": 0,
+      "data": null,
+      "stderr": "time=2026-12-31T18:11:14.711+01:00 level=WARN msg=\"No auth.mode configured \u2014 defaulting to 'builtin'. Set auth.mode to 'none' to disable authentication, or complete /setup to create an admin account.\"\ntime=2026-12-31T18:11:14.776+01:00 level=INFO msg=\"Enqueued dag-run\" dag=poc-single-instance run-id=run-queued params=\"[item_id=Q1 label=run-queued events=/Users/jiperna/Projects/rfp-responder/PoC/.runs/item-status-d75b4e6a901a4ddb814f616cdccf668f/events.jsonl helper=/Users/jiperna/Projects/rfp-responder/PoC/instance_probe_step.py outcome=ok]\"\n"
+    },
+    {
+      "query": "active-item-Q1",
+      "command": [
+        "/private/tmp/dagu-poc-bin/dagu",
+        "history",
+        "--labels",
+        "item=Q1",
+        "--status",
+        "running,queued",
+        "-f",
+        "json"
+      ],
+      "exit": 0,
+      "data": [
+        {
+          "name": "poc-single-instance",
+          "dagRunId": "run-queued",
+          "status": "queued",
+          "duration": "-",
+          "params": "item_id=Q1 label=run-queued events=/Users/jiperna/Projects/rfp-responder/PoC/.runs/item-status-d75b4e6a901a4ddb814f616cdccf668f/events.jsonl helper=/Users/jiperna/Projects/rfp-responder/PoC/instance_probe_step.py outcome=ok",
+          "labels": [
+            "item=q1"
+          ]
+        },
+        {
+          "name": "poc-single-instance",
+          "dagRunId": "run-case",
+          "status": "running",
+          "startedAt": "2026-12-31T18:11:14.346+01:00",
+          "duration": "< 1s",
+          "params": "item_id=q1 label=run-case events=/Users/jiperna/Projects/rfp-responder/PoC/.runs/item-status-d75b4e6a901a4ddb814f616cdccf668f/events.jsonl helper=/Users/jiperna/Projects/rfp-responder/PoC/instance_probe_step.py outcome=ok",
+          "labels": [
+            "item=q1"
+          ],
+          "workerId": "local"
+        },
+        {
+          "name": "poc-single-instance",
+          "dagRunId": "run-one",
+          "status": "running",
+          "startedAt": "2026-12-31T18:11:13.988+01:00",
+          "duration": "< 1s",
+          "params": "item_id=Q1 label=run-one events=/Users/jiperna/Projects/rfp-responder/PoC/.runs/item-status-d75b4e6a901a4ddb814f616cdccf668f/events.jsonl helper=/Users/jiperna/Projects/rfp-responder/PoC/instance_probe_step.py outcome=ok",
+          "labels": [
+            "item=q1"
+          ],
+          "workerId": "local"
+        }
+      ],
+      "stderr": "time=2026-12-31T18:11:14.821+01:00 level=WARN msg=\"No auth.mode configured \u2014 defaulting to 'builtin'. Set auth.mode to 'none' to disable authentication, or complete /setup to create an admin account.\"\n"
+    },
+    {
+      "query": "known-run-completed",
+      "command": [
+        "/private/tmp/dagu-poc-bin/dagu",
+        "status",
+        "--run-id",
+        "run-one",
+        "-f",
+        "json",
+        "poc-single-instance"
+      ],
+      "exit": 0,
+      "data": {
+        "name": "poc-single-instance",
+        "dagRunId": "run-one",
+        "status": "succeeded",
+        "steps": [
+          {
+            "name": "synthetic_work",
+            "status": "succeeded",
+            "stdout": "/Users/jiperna/Projects/rfp-responder/PoC/.runs/item-status-d75b4e6a901a4ddb814f616cdccf668f/home/logs/poc-single-instance/dag-run_20261231_171113Z_run-one/run_20261231_171113Z_ae64ab0117a0/synthetic_work.20261231.181114.021.run-one.out",
+            "stderr": "/Users/jiperna/Projects/rfp-responder/PoC/.runs/item-status-d75b4e6a901a4ddb814f616cdccf668f/home/logs/poc-single-instance/dag-run_20261231_171113Z_run-one/run_20261231_171113Z_ae64ab0117a0/synthetic_work.20261231.181114.021.run-one.err"
+          }
+        ]
+      },
+      "stderr": "time=2026-12-31T18:11:16.567+01:00 level=WARN msg=\"No auth.mode configured \u2014 defaulting to 'builtin'. Set auth.mode to 'none' to disable authentication, or complete /setup to create an admin account.\"\n"
+    },
+    {
+      "query": "running-item-Q1-after-completion",
+      "command": [
+        "/private/tmp/dagu-poc-bin/dagu",
+        "history",
+        "--labels",
+        "item=Q1",
+        "--status",
+        "running",
+        "-f",
+        "json"
+      ],
+      "exit": 0,
+      "data": [],
+      "stderr": "time=2026-12-31T18:11:16.611+01:00 level=WARN msg=\"No auth.mode configured \u2014 defaulting to 'builtin'. Set auth.mode to 'none' to disable authentication, or complete /setup to create an admin account.\"\nNo DAG runs found matching the specified filters.\n"
+    },
+    {
+      "query": "known-run-failed",
+      "command": [
+        "/private/tmp/dagu-poc-bin/dagu",
+        "status",
+        "--run-id",
+        "run-failed",
+        "-f",
+        "json",
+        "poc-single-instance"
+      ],
+      "exit": 0,
+      "data": {
+        "name": "poc-single-instance",
+        "dagRunId": "run-failed",
+        "status": "failed",
+        "steps": [
+          {
+            "name": "synthetic_work",
+            "status": "failed",
+            "error": "exit status 1",
+            "stdout": "/Users/jiperna/Projects/rfp-responder/PoC/.runs/item-status-d75b4e6a901a4ddb814f616cdccf668f/home/logs/poc-single-instance/dag-run_20261231_171116Z_run-failed/run_20261231_171116Z_38c5ac9572c3/synthetic_work.20261231.181116.700.run-fail.out",
+            "stderr": "/Users/jiperna/Projects/rfp-responder/PoC/.runs/item-status-d75b4e6a901a4ddb814f616cdccf668f/home/logs/poc-single-instance/dag-run_20261231_171116Z_run-failed/run_20261231_171116Z_38c5ac9572c3/synthetic_work.20261231.181116.700.run-fail.err"
+          }
+        ]
+      },
+      "stderr": "time=2026-12-31T18:11:18.838+01:00 level=WARN msg=\"No auth.mode configured \u2014 defaulting to 'builtin'. Set auth.mode to 'none' to disable authentication, or complete /setup to create an admin account.\"\n"
+    },
+    {
+      "query": "stop",
+      "command": [
+        "/private/tmp/dagu-poc-bin/dagu",
+        "stop",
+        "--run-id",
+        "run-cancel",
+        "poc-single-instance"
+      ],
+      "exit": 0,
+      "data": null,
+      "stderr": "time=2026-12-31T18:11:19.027+01:00 level=WARN msg=\"No auth.mode configured \u2014 defaulting to 'builtin'. Set auth.mode to 'none' to disable authentication, or complete /setup to create an admin account.\"\ntime=2026-12-31T18:11:19.027+01:00 level=INFO msg=\"Dag-run stop/cancel requested\" dag=poc-single-instance\ntime=2026-12-31T18:11:19.027+01:00 level=INFO msg=\"Stopping DAG\" dag=poc-single-instance\ntime=2026-12-31T18:11:19.052+01:00 level=INFO msg=\"Cancel request created for attempt\" dag=poc-single-instance run-id=run-cancel attempt-id=838fb5560a73 file=/Users/jiperna/Projects/rfp-responder/PoC/.runs/item-status-d75b4e6a901a4ddb814f616cdccf668f/home/data/dag-runs/poc-single-instance/dag-runs/2026/12/31/dag-run_20261231_171118Z_run-cancel/a_20261231_171118_887Z_838fb5560a73/CANCEL_REQUESTED\ntime=2026-12-31T18:11:19.052+01:00 level=INFO msg=\"Abort flag created for DAG run\" dag=poc-single-instance run-id=run-cancel\ntime=2026-12-31T18:11:19.052+01:00 level=INFO msg=\"Successfully stopped DAG via socket\" dag=poc-single-instance run-id=run-cancel\ntime=2026-12-31T18:11:19.052+01:00 level=INFO msg=\"Dag-run stop/cancel completed\" dag=poc-single-instance\n"
+    },
+    {
+      "query": "known-run-cancelled",
+      "command": [
+        "/private/tmp/dagu-poc-bin/dagu",
+        "status",
+        "--run-id",
+        "run-cancel",
+        "-f",
+        "json",
+        "poc-single-instance"
+      ],
+      "exit": 0,
+      "data": {
+        "name": "poc-single-instance",
+        "dagRunId": "run-cancel",
+        "status": "aborted",
+        "steps": [
+          {
+            "name": "synthetic_work",
+            "status": "aborted",
+            "error": "signal: terminated",
+            "stdout": "/Users/jiperna/Projects/rfp-responder/PoC/.runs/item-status-d75b4e6a901a4ddb814f616cdccf668f/home/logs/poc-single-instance/dag-run_20261231_171118Z_run-cancel/run_20261231_171118Z_838fb5560a73/synthetic_work.20261231.181118.933.run-canc.out",
+            "stderr": "/Users/jiperna/Projects/rfp-responder/PoC/.runs/item-status-d75b4e6a901a4ddb814f616cdccf668f/home/logs/poc-single-instance/dag-run_20261231_171118Z_run-cancel/run_20261231_171118Z_838fb5560a73/synthetic_work.20261231.181118.933.run-canc.err"
+          }
+        ]
+      },
+      "stderr": "time=2026-12-31T18:11:19.117+01:00 level=WARN msg=\"No auth.mode configured \u2014 defaulting to 'builtin'. Set auth.mode to 'none' to disable authentication, or complete /setup to create an admin account.\"\n"
+    },
+    {
+      "query": "known-run-timeout",
+      "command": [
+        "/private/tmp/dagu-poc-bin/dagu",
+        "status",
+        "--run-id",
+        "run-timeout",
+        "-f",
+        "json",
+        "poc-single-timeout"
+      ],
+      "exit": 0,
+      "data": {
+        "name": "poc-single-timeout",
+        "dagRunId": "run-timeout",
+        "status": "failed",
+        "steps": [
+          {
+            "name": "synthetic_work",
+            "status": "aborted",
+            "error": "context deadline exceeded",
+            "stdout": "/Users/jiperna/Projects/rfp-responder/PoC/.runs/item-status-d75b4e6a901a4ddb814f616cdccf668f/home/logs/poc-single-timeout/dag-run_20261231_171119Z_run-timeout/run_20261231_171119Z_cb038ff7f32c/synthetic_work.20261231.181119.238.run-time.out",
+            "stderr": "/Users/jiperna/Projects/rfp-responder/PoC/.runs/item-status-d75b4e6a901a4ddb814f616cdccf668f/home/logs/poc-single-timeout/dag-run_20261231_171119Z_run-timeout/run_20261231_171119Z_cb038ff7f32c/synthetic_work.20261231.181119.238.run-time.err"
+          }
+        ]
+      },
+      "stderr": "time=2026-12-31T18:11:20.344+01:00 level=WARN msg=\"No auth.mode configured \u2014 defaulting to 'builtin'. Set auth.mode to 'none' to disable authentication, or complete /setup to create an admin account.\"\n"
+    }
+  ]
+}

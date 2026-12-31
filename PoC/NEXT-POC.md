@@ -47,7 +47,10 @@ These observations show that the tested direct-start paths alone do not enforce 
 
 A separate local probe observed `aborted` after an explicit stop and `failed` after timeout; in each case the synthetic process did not emit its normal end marker, and a later same-item run succeeded. This does not cover detached processes, uncertain stop, external operations, partial effects or admission enforcement. See [termination evidence](evidence/2026-12-31-dagu-single-instance/termination.json).
 
+**Status lookup:** `dagu status` reports a specific run when given its Dagu name and run ID. `dagu history --labels item=... --status running,queued -f json` found matching labelled jobs without knowing their run IDs, including a queued job; a different ID `Q10` did not match `Q1`. Dagu folded label values to lowercase, so IDs `Q1` and `q1` both matched the same label. The CLI history query defaults to the last 30 days and 100 results (maximum 1,000); unlabelled jobs, retention, filtering, limits, snapshots and races need consideration. Status returned `succeeded`, `failed`, `aborted` and `failed` for success, failure, cancellation and timeout respectively; timeout detail appeared in the step error. Human-review state is not Dagu run state. See [status evidence](evidence/2026-12-31-dagu-single-instance/item-status.json).
+
 - [ ] Determine whether Dagu can enforce the rule across all launch and retry paths or whether an authoritative admission mechanism is needed; agree the design before implementation.
+- [x] Probe status by a known Dagu run ID and labelled lookup for synthetic running/queued item IDs and terminal outcomes; record label normalization and query limits.
 - [ ] Test simultaneous start attempts, normal completion, failure, waiting for review, cancellation and timeout.
 - [ ] Test interruption and uncertain prior state, including in-flight external operations, before allowing a replacement. Coordinate this with item 5.
 - [ ] Revisit stale or superseded reviews and duplicate decisions under the agreed rule; the superseded fixture still launched a stale review.

@@ -47,4 +47,6 @@ The sandbox boundary probe uses a pinned synthetic `node:26` image, an empty net
 
 `python3 PoC/run_single_termination.py --dagu /path/to/dagu` observes local stop and timeout followed by a later run. It does not establish that an external operation or detached process has stopped, or that a replacement is safely admitted.
 
+`python3 PoC/run_item_status.py --dagu /path/to/dagu` checks Dagu status by run ID and labelled history for running/queued synthetic items, including case-folded labels and final statuses. It needs local Unix socket access; it does not prove complete listing across pagination, retention, worker failures or application review state.
+
 `dags/poc-codex-sandbox.yaml` is a validated but **not yet executed** sandboxed Codex probe; it needs the separate Dagu sandbox sign-in. Its `--sandbox read-only` setting is intended to suppress Dagu’s automatic permission-bypass option, but actual flags and behavior must be observed before treating it as evidence.
