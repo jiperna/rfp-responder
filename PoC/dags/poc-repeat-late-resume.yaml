@@ -1,0 +1,65 @@
+params:
+  - name: state_dir
+    required: true
+  - name: token
+    required: true
+steps:
+  - id: repeated_child
+    action: dag.run
+    with:
+      dag: late-review-child
+      params:
+        state_dir: ${params.state_dir}
+        token: ${params.token}
+    output: CHILD
+    repeat_policy:
+      repeat: until
+      condition: "${CHILD.status}:${CHILD.outputValues.done}"
+      expected: "re:^(failed|aborted|rejected|partially_succeeded):.*$|^succeeded:true$"
+      interval_sec: 1
+      limit: 3
+      on_limit: fail
+  - id: assert_complete
+    depends: repeated_child
+    run: test "$CHILD_STATUS" = succeeded && test "$CHILD_DONE" = true
+    env:
+      CHILD_STATUS: ${CHILD.status}
+      CHILD_DONE: ${CHILD.outputValues.done}
+  - id: finish
+    depends: assert_complete
+    run: printf 'continued\n' >> "$STATE_DIR/continued"
+    env:
+      STATE_DIR: ${params.state_dir}
+---
+name: late-review-child
+params:
+  - name: state_dir
+    required: true
+  - name: token
+    required: true
+outputs:
+  done: ${steps.report.outputs.done}
+steps:
+  - id: review
+    preconditions:
+      - condition: 'test -f "${params.state_dir}/first-done"'
+    continue_on: skipped
+    run: echo 'Synthetic second-iteration review'
+    approval:
+      prompt: Continue the synthetic second iteration?
+  - id: report
+    depends: review
+    run: |
+      if [ ! -e "$STATE_DIR/first-done" ]; then
+        printf 'first:%s\n' "$TOKEN" >> "$STATE_DIR/calls"
+        touch "$STATE_DIR/first-done"
+        printf 'done=false\n' >> "$DAGU_OUTPUT_FILE"
+      else
+        printf 'second:%s\n' "$TOKEN" >> "$STATE_DIR/calls"
+        printf 'done=true\n' >> "$DAGU_OUTPUT_FILE"
+      fi
+    env:
+      STATE_DIR: ${params.state_dir}
+      TOKEN: ${params.token}
+    outputs:
+      - name: done
