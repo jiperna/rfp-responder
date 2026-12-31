@@ -1,0 +1,22 @@
+{
+  "probe": "rbac-community",
+  "dagu_version": "2.32.1",
+  "observations": {
+    "anonymous_read_status": 401,
+    "admin_read_status": 200,
+    "license_http_status": 200,
+    "community": true,
+    "license_valid": false,
+    "viewer_create_status": 403,
+    "viewer_create_error": "Roles and access other than admin require an active Dagu license or trial",
+    "viewer_login_status": null,
+    "viewer_effective_role": null,
+    "viewer_start_status": null
+  },
+  "checks": {
+    "anonymous_denied": true,
+    "admin_read_allowed": true
+  },
+  "scope": "partial POC-11: synthetic local users; role/licence capability reported as observed, no real human attribution",
+  "verdict": "PASS"
+}
