@@ -1,0 +1,106 @@
+{
+  "probe": "direct-start-same-item",
+  "dagu_version": "2.32.1",
+  "scope": "Direct CLI starts, one host and one synthetic DAG; review marker is external application state, no admission layer, queues or distributed workers.",
+  "configured_max_active_runs": 1,
+  "checks": {
+    "same_item_overlapped": true,
+    "failure_was_nonzero": true,
+    "fresh_run_after_failure_succeeded": true,
+    "direct_start_during_app_review_succeeded": true
+  },
+  "results": [
+    {
+      "label": "same-A",
+      "exit": 0,
+      "stdout": "Succeeded - 2026-12-31T18:01:33.215+01:00\n\ndag: poc-single-instance (2.1s)\n\u251c\u2500log: /Users/jiperna/Projects/rfp-responder/PoC/.runs/single-instance-f0a236a202984c72a2dbfc26200706e6/home/logs/poc-single-instance/dag-run_20261231_170133Z_same-A/dag-run_20261231.180133.214.same-A.log\n\u2502\n\u2514\u2500synthetic_work (2.1s) [succeeded]\n  \u2514\u2500python3 \"$HELPER\" \"$EVENTS\" \"$ITEM_ID\" \"$LABEL\" \"$OUTCOME\"\n\nResult: Succeeded\n\n",
+      "stderr": "time=2026-12-31T18:01:33.166+01:00 level=INFO msg=\"Executing root dag-run\" dag=poc-single-instance run-id=same-A params=\"item_id=Q1 label=same-A events=/Users/jiperna/Projects/rfp-responder/PoC/.runs/single-instance-f0a236a202984c72a2dbfc26200706e6/events.jsonl helper=/Users/jiperna/Projects/rfp-responder/PoC/instance_probe_step.py outcome=ok\"\ntime=2026-12-31T18:01:33.248+01:00 level=INFO msg=\"DAG run started\" dag=poc-single-instance run-id=same-A worker-id=local attempt-id=945d6dba31b3 params=\"[item_id=Q1 label=same-A events=/Users/jiperna/Projects/rfp-responder/PoC/.runs/single-instance-f0a236a202984c72a2dbfc26200706e6/events.jsonl helper=/Users/jiperna/Projects/rfp-responder/PoC/instance_probe_step.py outcome=ok]\"\ntime=2026-12-31T18:01:33.248+01:00 level=INFO msg=\"Step started\" dag=poc-single-instance run-id=same-A worker-id=local attempt-id=945d6dba31b3 step=synthetic_work\ntime=2026-12-31T18:01:35.307+01:00 level=INFO msg=\"DAG run finished\" dag=poc-single-instance run-id=same-A worker-id=local attempt-id=945d6dba31b3 status=succeeded started-at=2026-12-31T18:01:33.215+01:00 finished-at=2026-12-31T18:01:35.307+01:00\n"
+    },
+    {
+      "label": "same-B",
+      "exit": 0,
+      "stdout": "Succeeded - 2026-12-31T18:01:33.812+01:00\n\ndag: poc-single-instance (2.1s)\n\u251c\u2500log: /Users/jiperna/Projects/rfp-responder/PoC/.runs/single-instance-f0a236a202984c72a2dbfc26200706e6/home/logs/poc-single-instance/dag-run_20261231_170133Z_same-B/dag-run_20261231.180133.808.same-B.log\n\u2502\n\u2514\u2500synthetic_work (2.1s) [succeeded]\n  \u2514\u2500python3 \"$HELPER\" \"$EVENTS\" \"$ITEM_ID\" \"$LABEL\" \"$OUTCOME\"\n\nResult: Succeeded\n\n",
+      "stderr": "time=2026-12-31T18:01:33.166+01:00 level=INFO msg=\"Executing root dag-run\" dag=poc-single-instance run-id=same-B params=\"item_id=Q1 label=same-B events=/Users/jiperna/Projects/rfp-responder/PoC/.runs/single-instance-f0a236a202984c72a2dbfc26200706e6/events.jsonl helper=/Users/jiperna/Projects/rfp-responder/PoC/instance_probe_step.py outcome=ok\"\ntime=2026-12-31T18:01:33.847+01:00 level=INFO msg=\"DAG run started\" dag=poc-single-instance run-id=same-B worker-id=local attempt-id=bf2dc1fc938a params=\"[item_id=Q1 label=same-B events=/Users/jiperna/Projects/rfp-responder/PoC/.runs/single-instance-f0a236a202984c72a2dbfc26200706e6/events.jsonl helper=/Users/jiperna/Projects/rfp-responder/PoC/instance_probe_step.py outcome=ok]\"\ntime=2026-12-31T18:01:33.848+01:00 level=INFO msg=\"Step started\" dag=poc-single-instance run-id=same-B worker-id=local attempt-id=bf2dc1fc938a step=synthetic_work\ntime=2026-12-31T18:01:35.920+01:00 level=INFO msg=\"DAG run finished\" dag=poc-single-instance run-id=same-B worker-id=local attempt-id=bf2dc1fc938a status=succeeded started-at=2026-12-31T18:01:33.812+01:00 finished-at=2026-12-31T18:01:35.920+01:00\n"
+    },
+    {
+      "label": "failure",
+      "exit": 1,
+      "stdout": "Failed - 2026-12-31T18:01:36.022+01:00\n\ndag: poc-single-instance (2.1s)\n\u251c\u2500log: /Users/jiperna/Projects/rfp-responder/PoC/.runs/single-instance-f0a236a202984c72a2dbfc26200706e6/home/logs/poc-single-instance/dag-run_20261231_170136Z_failure/dag-run_20261231.180136.021.failure.log\n\u2502\n\u2514\u2500synthetic_work (2.1s) [failed]\n  \u251c\u2500python3 \"$HELPER\" \"$EVENTS\" \"$ITEM_ID\" \"$LABEL\" \"$OUTCOME\"\n  \u2502\n  \u2514\u2500error: exit status 1\n\nResult: Failed\n\n",
+      "stderr": "time=2026-12-31T18:01:36.005+01:00 level=INFO msg=\"Executing root dag-run\" dag=poc-single-instance run-id=failure params=\"item_id=Q1 label=failure events=/Users/jiperna/Projects/rfp-responder/PoC/.runs/single-instance-f0a236a202984c72a2dbfc26200706e6/events.jsonl helper=/Users/jiperna/Projects/rfp-responder/PoC/instance_probe_step.py outcome=fail\"\ntime=2026-12-31T18:01:36.052+01:00 level=INFO msg=\"DAG run started\" dag=poc-single-instance run-id=failure worker-id=local attempt-id=e50281fd41e3 params=\"[item_id=Q1 label=failure events=/Users/jiperna/Projects/rfp-responder/PoC/.runs/single-instance-f0a236a202984c72a2dbfc26200706e6/events.jsonl helper=/Users/jiperna/Projects/rfp-responder/PoC/instance_probe_step.py outcome=fail]\"\ntime=2026-12-31T18:01:36.052+01:00 level=INFO msg=\"Step started\" dag=poc-single-instance run-id=failure worker-id=local attempt-id=e50281fd41e3 step=synthetic_work\ntime=2026-12-31T18:01:38.104+01:00 level=INFO msg=\"DAG run finished\" dag=poc-single-instance run-id=failure worker-id=local attempt-id=e50281fd41e3 status=failed started-at=2026-12-31T18:01:36.022+01:00 finished-at=2026-12-31T18:01:38.104+01:00\ntime=2026-12-31T18:01:38.129+01:00 level=ERROR msg=\"Failed to execute dag-run\" dag=poc-single-instance run-id=failure err=\"exit status 1\"\nError: failed to execute the dag-run poc-single-instance (dag-run ID: failure): exit status 1\n"
+    },
+    {
+      "label": "after-failure",
+      "exit": 0,
+      "stdout": "Succeeded - 2026-12-31T18:01:38.215+01:00\n\ndag: poc-single-instance (2.1s)\n\u251c\u2500log: /Users/jiperna/Projects/rfp-responder/PoC/.runs/single-instance-f0a236a202984c72a2dbfc26200706e6/home/logs/poc-single-instance/dag-run_20261231_170138Z_after-failure/dag-run_20261231.180138.214.after-fa.log\n\u2502\n\u2514\u2500synthetic_work (2.1s) [succeeded]\n  \u2514\u2500python3 \"$HELPER\" \"$EVENTS\" \"$ITEM_ID\" \"$LABEL\" \"$OUTCOME\"\n\nResult: Succeeded\n\n",
+      "stderr": "time=2026-12-31T18:01:38.198+01:00 level=INFO msg=\"Executing root dag-run\" dag=poc-single-instance run-id=after-failure params=\"item_id=Q1 label=after-failure events=/Users/jiperna/Projects/rfp-responder/PoC/.runs/single-instance-f0a236a202984c72a2dbfc26200706e6/events.jsonl helper=/Users/jiperna/Projects/rfp-responder/PoC/instance_probe_step.py outcome=ok\"\ntime=2026-12-31T18:01:38.246+01:00 level=INFO msg=\"DAG run started\" dag=poc-single-instance run-id=after-failure worker-id=local attempt-id=98793e2083d6 params=\"[item_id=Q1 label=after-failure events=/Users/jiperna/Projects/rfp-responder/PoC/.runs/single-instance-f0a236a202984c72a2dbfc26200706e6/events.jsonl helper=/Users/jiperna/Projects/rfp-responder/PoC/instance_probe_step.py outcome=ok]\"\ntime=2026-12-31T18:01:38.246+01:00 level=INFO msg=\"Step started\" dag=poc-single-instance run-id=after-failure worker-id=local attempt-id=98793e2083d6 step=synthetic_work\ntime=2026-12-31T18:01:40.305+01:00 level=INFO msg=\"DAG run finished\" dag=poc-single-instance run-id=after-failure worker-id=local attempt-id=98793e2083d6 status=succeeded started-at=2026-12-31T18:01:38.215+01:00 finished-at=2026-12-31T18:01:40.305+01:00\n"
+    },
+    {
+      "label": "during-review",
+      "exit": 0,
+      "stdout": "Succeeded - 2026-12-31T18:01:40.408+01:00\n\ndag: poc-single-instance (2.1s)\n\u251c\u2500log: /Users/jiperna/Projects/rfp-responder/PoC/.runs/single-instance-f0a236a202984c72a2dbfc26200706e6/home/logs/poc-single-instance/dag-run_20261231_170140Z_during-review/dag-run_20261231.180140.407.during-r.log\n\u2502\n\u2514\u2500synthetic_work (2.1s) [succeeded]\n  \u2514\u2500python3 \"$HELPER\" \"$EVENTS\" \"$ITEM_ID\" \"$LABEL\" \"$OUTCOME\"\n\nResult: Succeeded\n\n",
+      "stderr": "time=2026-12-31T18:01:40.396+01:00 level=INFO msg=\"Executing root dag-run\" dag=poc-single-instance run-id=during-review params=\"item_id=Q1 label=during-review events=/Users/jiperna/Projects/rfp-responder/PoC/.runs/single-instance-f0a236a202984c72a2dbfc26200706e6/events.jsonl helper=/Users/jiperna/Projects/rfp-responder/PoC/instance_probe_step.py outcome=ok\"\ntime=2026-12-31T18:01:40.445+01:00 level=INFO msg=\"DAG run started\" dag=poc-single-instance run-id=during-review worker-id=local attempt-id=afcf68accfc1 params=\"[item_id=Q1 label=during-review events=/Users/jiperna/Projects/rfp-responder/PoC/.runs/single-instance-f0a236a202984c72a2dbfc26200706e6/events.jsonl helper=/Users/jiperna/Projects/rfp-responder/PoC/instance_probe_step.py outcome=ok]\"\ntime=2026-12-31T18:01:40.445+01:00 level=INFO msg=\"Step started\" dag=poc-single-instance run-id=during-review worker-id=local attempt-id=afcf68accfc1 step=synthetic_work\ntime=2026-12-31T18:01:42.503+01:00 level=INFO msg=\"DAG run finished\" dag=poc-single-instance run-id=during-review worker-id=local attempt-id=afcf68accfc1 status=succeeded started-at=2026-12-31T18:01:40.408+01:00 finished-at=2026-12-31T18:01:42.502+01:00\n"
+    }
+  ],
+  "events": [
+    {
+      "item": "Q1",
+      "label": "same-A",
+      "event": "start",
+      "time_ns": 1798736493283868000
+    },
+    {
+      "item": "Q1",
+      "label": "same-B",
+      "event": "start",
+      "time_ns": 1798736493903883000
+    },
+    {
+      "item": "Q1",
+      "label": "same-A",
+      "event": "end",
+      "time_ns": 1798736495289328000
+    },
+    {
+      "item": "Q1",
+      "label": "same-B",
+      "event": "end",
+      "time_ns": 1798736495909095000
+    },
+    {
+      "item": "Q1",
+      "label": "failure",
+      "event": "start",
+      "time_ns": 1798736496089182000
+    },
+    {
+      "item": "Q1",
+      "label": "failure",
+      "event": "end",
+      "time_ns": 1798736498091202000
+    },
+    {
+      "item": "Q1",
+      "label": "after-failure",
+      "event": "start",
+      "time_ns": 1798736498283034000
+    },
+    {
+      "item": "Q1",
+      "label": "after-failure",
+      "event": "end",
+      "time_ns": 1798736500288336000
+    },
+    {
+      "item": "Q1",
+      "label": "during-review",
+      "event": "start",
+      "time_ns": 1798736500482969000
+    },
+    {
+      "item": "Q1",
+      "label": "during-review",
+      "event": "end",
+      "time_ns": 1798736502488184000
+    }
+  ]
+}

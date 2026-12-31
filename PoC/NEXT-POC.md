@@ -37,9 +37,13 @@ This exploratory approach is closed as superseded, not passed. The agreed direct
 - [ ] Explore how identifiers relate an item (section, question or work package), its stages and successive attempts; define the level at which the single-active-instance rule applies.
 - [ ] Discuss and agree the identifier model before changing specifications or implementing it.
 
-## 4. Single-instance enforcement — PENDING
+## 4. Single-instance enforcement — IN PROGRESS
 
 **Agreed rule:** do not start more than one instance of an ID until the prior instance has finished successfully or unsuccessfully, or has been killed. Waiting for review keeps the ID occupied and must not allow further work to launch for that ID. A timeout or kill request alone does not establish that the prior instance has stopped or has been prevented from making authoritative changes.
+
+**Observed (Dagu 2.32.1):** Direct starts with distinct Dagu run IDs and the same synthetic work-item parameter overlapped, even with deprecated `max_active_runs: 1` in the DAG. A direct start also ran while an external synthetic review marker said the item was waiting; Dagu was not integrated with that marker. A one-slot global queue serialized two queued runs, but a direct start overlapped a queued run. A separate direct run succeeded after a deliberately failed run had ended. See [direct-start evidence](evidence/2026-12-31-dagu-single-instance/direct.json) and [queue evidence](evidence/2026-12-31-dagu-single-instance/queue.json).
+
+These observations show that the tested direct-start paths alone do not enforce the business rule. The global queue serializes all its work, not per-item business state, and only governs work submitted through it. The tests do not establish that an integrated admission design is impossible; the authority, entry points and review-state enforcement remain design choices. These are isolated single-host probes, not tests of distributed workers or crash safety.
 
 - [ ] Determine whether Dagu can enforce the rule across all launch and retry paths or whether an authoritative admission mechanism is needed; agree the design before implementation.
 - [ ] Test simultaneous start attempts, normal completion, failure, waiting for review, cancellation and timeout.

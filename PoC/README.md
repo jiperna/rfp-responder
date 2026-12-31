@@ -43,4 +43,6 @@ The sandbox boundary probe uses a pinned synthetic `node:26` image, an empty net
 
 `python3 PoC/run_enqueue_race.py --dagu /path/to/dagu` tests concurrent explicit-ID CLI enqueues. `python3 PoC/run_enqueue_reconcile.py --dagu /path/to/dagu` tests replacement-process recovery and mismatched bindings. The latter currently exits nonzero intentionally: its stale-request case demonstrates that refusing correlation after enqueue does not prevent an unwanted review. Both use isolated, synthetic fixtures and do not implement production authority.
 
+`python3 PoC/run_single_instance.py --dagu /path/to/dagu` observes direct-start overlap, a completed failure and an application review marker; `python3 PoC/run_single_queue.py --dagu /path/to/dagu` tests one global queue and a simultaneous direct start. These are diagnostic probes: their successful assertions confirm the observed limitations, not compliance with the single-instance rule. They require local Unix socket access and do not implement application admission.
+
 `dags/poc-codex-sandbox.yaml` is a validated but **not yet executed** sandboxed Codex probe; it needs the separate Dagu sandbox sign-in. Its `--sandbox read-only` setting is intended to suppress Dagu’s automatic permission-bypass option, but actual flags and behavior must be observed before treating it as evidence.

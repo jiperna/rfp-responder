@@ -30,6 +30,8 @@ In eight subsequent two-process CLI races, one enqueue succeeded and one was rej
 
 ### Retry, publication and fencing
 
+For the agreed single-instance rule, two direct Dagu starts with different run IDs and the same synthetic work-item ID overlapped. A direct start also executed while a separate synthetic application marker recorded a pending human review; no integration with that marker was configured. A global one-slot Dagu queue serialized two queued runs, but a direct start overlapped one of them. A fresh run started after a deliberately failed run had ended. See [direct evidence](evidence/2026-12-31-dagu-single-instance/direct.json) and [queue evidence](evidence/2026-12-31-dagu-single-instance/queue.json). These probes do not settle the admission design, termination, crashes or distributed behavior.
+
 A synthetic single-writer fixture recovered one receipt after process exits at intent, pointer, index and receipt phases, with one simulated model invocation. Stale input was routed to a new attempt. Dagu cancellation and a separate epoch-fencing fixture were also exercised.
 
 These are boundary probes, not proof of a protected production ledger, concurrent-writer correctness, real power-loss durability or integrated cancellation/fencing. The application remains responsible for business authority, idempotency and durable state.
