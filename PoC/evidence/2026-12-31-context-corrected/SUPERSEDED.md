@@ -1,0 +1,1 @@
+This historical run retained the unclassified fragment without selecting it in member manifests, but the synthetic baseline still fingerprinted the entire corpus. It is superseded by `../2026-12-31-context-selected/`, which binds the baseline to selected evidence only.

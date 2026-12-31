@@ -30,6 +30,7 @@ def main():
     manifests = actual.get('manifests', [])
     checks = {'dagu_succeeded': proc.returncode == 0,
               'ordered_operations': ops == ['primary', 'supporting', 'synthesize', 'adversarial-check', 'synthetic-review', 'publish', 'Q1', 'Q2'],
+              'baseline_excludes_unselected_fragment': [f['id'] for f in actual.get('baseline_evidence', [])] == ['F-RFP', 'F-ANNEX'],
               'one_check_two_members': ops.count('adversarial-check') == 1 and len(manifests) == 2,
               'same_baseline_different_manifests': len(manifests) == 2 and manifests[0]['baseline_ref'] == manifests[1]['baseline_ref'] and manifests[0] != manifests[1],
               'exact_anchor_and_unclassified': len(manifests) == 2 and manifests[0]['fragments'][0]['anchor'] == 'annex.md#interfaces' and manifests[0]['unclassified'] == [] and manifests[0]['retained_unclassified'] == ['F-UNKNOWN']}

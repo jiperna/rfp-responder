@@ -22,15 +22,19 @@ elif operation == 'supporting':
     state['fragments'].extend(fixture[1:])
     model.ingest(state['fragments'])
 elif operation == 'synthesize':
-    state['candidate'] = model.baseline_candidate(state['fragments'])
+    selection = model.select(state['fragments'], 'SECTION', [], ['migration', 'integration'], 9)
+    by_id = {fragment['id']: fragment for fragment in state['fragments']}
+    state['baseline_manifest'] = selection
+    state['baseline_evidence'] = [by_id[ref['id']] for ref in selection['fragments']]
+    state['candidate'] = model.baseline_candidate(state['baseline_evidence'])
 elif operation == 'adversarial-check':
-    state['check'] = model.checked(state['candidate'], state['fragments'])
+    state['check'] = model.checked(state['candidate'], state['baseline_evidence'])
 elif operation == 'synthetic-review':
     state['decision'] = 'synthetic_approve'
 elif operation == 'publish':
     state['baseline'] = model.publish(state['candidate'], state['check'], state['decision'])
 elif operation in {'Q1', 'Q2'}:
-    if model.member_route(state.get('baseline'), state['fragments']) != 'baseline_reuse':
+    if model.member_route(state.get('baseline'), state['baseline_evidence']) != 'baseline_reuse':
         raise ValueError('baseline required')
     required = ['F-ANNEX'] if operation == 'Q1' else []
     manifest = model.select(state['fragments'], operation, required, [], 12)

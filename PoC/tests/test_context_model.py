@@ -30,18 +30,19 @@ class ContextTests(unittest.TestCase):
         self.assertEqual(linked['unclassified'], ['F-UNKNOWN'])
 
     def test_reviewed_baseline_reuse_and_evidence_invalidation(self):
-        candidate = model.baseline_candidate(self.fragments)
-        check = model.checked(candidate, self.fragments)
+        evidence = [f for f in self.fragments if f['id'] in {'F-RFP', 'F-ANNEX'}]
+        candidate = model.baseline_candidate(evidence)
+        check = model.checked(candidate, evidence)
         with self.assertRaises(model.ContextError):
             model.publish(candidate, check, 'reject')
         with self.assertRaises(model.ContextError):
             model.publish(candidate, model.checked(candidate, []), 'synthetic_approve')
         baseline = model.publish(candidate, check, 'synthetic_approve')
-        self.assertEqual(model.member_route(None, self.fragments), 'baseline_required')
-        self.assertEqual(model.member_route(candidate, self.fragments), 'baseline_required')
-        self.assertEqual(model.member_route(baseline, self.fragments), 'baseline_reuse')
-        self.assertTrue(model.check_cache_hit(check, candidate, self.fragments))
-        changed = copy.deepcopy(self.fragments)
+        self.assertEqual(model.member_route(None, evidence), 'baseline_required')
+        self.assertEqual(model.member_route(candidate, evidence), 'baseline_required')
+        self.assertEqual(model.member_route(baseline, evidence), 'baseline_reuse')
+        self.assertTrue(model.check_cache_hit(check, candidate, evidence))
+        changed = copy.deepcopy(evidence)
         changed[1]['anchor'] = 'annex.md#revised'
         self.assertEqual(model.member_route(baseline, changed), 'baseline_required')
         self.assertFalse(model.check_cache_hit(check, candidate, changed))
