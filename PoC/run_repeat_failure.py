@@ -30,11 +30,12 @@ def main():
         (root / (case + '.stderr.log')).write_text(proc.stderr)
         return {'command': cmd, 'exit': proc.returncode, 'continued': (state / 'continued').exists(),
                 'child_failed': 'status=failed' in proc.stderr, 'child_repeated': 'Repeating step' in proc.stderr}
-    for case, dag in [('unguarded', 'poc-repeat-failure.yaml'), ('guarded', 'poc-repeat-guard.yaml'), ('missing', 'poc-repeat-missing.yaml')]:
+    for case, dag in [('unguarded', 'poc-repeat-failure.yaml'), ('guarded', 'poc-repeat-guard.yaml'), ('missing', 'poc-repeat-missing.yaml'), ('invalid', 'poc-repeat-invalid.yaml')]:
         state = root / case
         state.mkdir()
         outcomes[case] = run(case, HERE / 'dags' / dag, state)
     missing_calls = (root / 'missing' / 'calls').read_text().splitlines() if (root / 'missing' / 'calls').exists() else []
+    invalid_calls = (root / 'invalid' / 'calls').read_text().splitlines() if (root / 'invalid' / 'calls').exists() else []
     normal = root / 'normal'
     normal.mkdir()
     shutil.copyfile(HERE / 'fixture.json', normal / 'state.json')
@@ -55,12 +56,13 @@ def main():
         'original_masks_failure': outcomes['unguarded']['exit'] == 0 and outcomes['unguarded']['child_failed'] and outcomes['unguarded']['child_repeated'] and outcomes['unguarded']['continued'],
         'candidate_stops_on_failure': outcomes['guarded']['exit'] != 0 and outcomes['guarded']['child_failed'] and not outcomes['guarded']['child_repeated'] and not outcomes['guarded']['continued'],
         'candidate_stops_on_missing_output': outcomes['missing']['exit'] != 0 and not outcomes['missing']['continued'] and missing_calls == ['attempt'],
+        'invalid_output_repeats_until_limit': outcomes['invalid']['exit'] != 0 and not outcomes['invalid']['continued'] and invalid_calls == ['attempt', 'attempt', 'attempt'],
         'candidate_allows_normal_nested_loop': outcomes['normal']['exit'] == 0 and queries == [('process_scope', 'A'), ('process_scope', 'B'), ('process_scope', 'A'), ('process_scope', 'C'), ('empty', 'none')],
     }
     report = {'probe': 'repeat-child-failure', 'dagu_version': version, 'checks': checks, 'outcomes': outcomes,
               'verdict': 'PASS' if all(checks.values()) else 'FAIL',
-              'finding': 'The current repeat condition masks a failed child; the candidate condition stopped on this failure and passed one normal control.',
-              'limitations': ['Candidate not applied to the controller.', 'Other child statuses, invalid enum values, retry/resume and concurrent effects remain untested.']}
+              'finding': 'The current repeat condition masks a failed child; the candidate stops that failure but repeats an invalid completion value until the limit.',
+              'limitations': ['Candidate not applied to the controller.', 'Other child statuses, retry/resume and concurrent effects remain untested.']}
     (root / 'report.json').write_text(json.dumps(report, indent=2) + '\n')
     print(json.dumps(report, indent=2))
     print('Evidence:', root)

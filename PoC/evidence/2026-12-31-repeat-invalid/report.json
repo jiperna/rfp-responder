@@ -1,0 +1,122 @@
+{
+  "probe": "repeat-child-failure",
+  "dagu_version": "2.32.1",
+  "checks": {
+    "original_masks_failure": true,
+    "candidate_stops_on_failure": true,
+    "candidate_stops_on_missing_output": true,
+    "invalid_output_repeats_until_limit": true,
+    "candidate_allows_normal_nested_loop": true
+  },
+  "outcomes": {
+    "unguarded": {
+      "command": [
+        "/private/tmp/dagu-poc-bin/dagu",
+        "start",
+        "--recursive-output",
+        "--run-id",
+        "unguarded",
+        "/Users/jiperna/Projects/rfp-responder/PoC/dags/poc-repeat-failure.yaml",
+        "--",
+        "state_dir=/private/tmp/rfp-dagu-evidence/repeat-failure-fcc807a4fde4426da9d18a644d41196f/unguarded"
+      ],
+      "exit": 0,
+      "continued": true,
+      "child_failed": true,
+      "child_repeated": true
+    },
+    "guarded": {
+      "command": [
+        "/private/tmp/dagu-poc-bin/dagu",
+        "start",
+        "--recursive-output",
+        "--run-id",
+        "guarded",
+        "/Users/jiperna/Projects/rfp-responder/PoC/dags/poc-repeat-guard.yaml",
+        "--",
+        "state_dir=/private/tmp/rfp-dagu-evidence/repeat-failure-fcc807a4fde4426da9d18a644d41196f/guarded"
+      ],
+      "exit": 1,
+      "continued": false,
+      "child_failed": true,
+      "child_repeated": false
+    },
+    "missing": {
+      "command": [
+        "/private/tmp/dagu-poc-bin/dagu",
+        "start",
+        "--recursive-output",
+        "--run-id",
+        "missing",
+        "/Users/jiperna/Projects/rfp-responder/PoC/dags/poc-repeat-missing.yaml",
+        "--",
+        "state_dir=/private/tmp/rfp-dagu-evidence/repeat-failure-fcc807a4fde4426da9d18a644d41196f/missing"
+      ],
+      "exit": 1,
+      "continued": false,
+      "child_failed": true,
+      "child_repeated": false
+    },
+    "invalid": {
+      "command": [
+        "/private/tmp/dagu-poc-bin/dagu",
+        "start",
+        "--recursive-output",
+        "--run-id",
+        "invalid",
+        "/Users/jiperna/Projects/rfp-responder/PoC/dags/poc-repeat-invalid.yaml",
+        "--",
+        "state_dir=/private/tmp/rfp-dagu-evidence/repeat-failure-fcc807a4fde4426da9d18a644d41196f/invalid"
+      ],
+      "exit": 1,
+      "continued": false,
+      "child_failed": true,
+      "child_repeated": true
+    },
+    "normal": {
+      "command": [
+        "/private/tmp/dagu-poc-bin/dagu",
+        "start",
+        "--recursive-output",
+        "--run-id",
+        "normal",
+        "/private/tmp/rfp-dagu-evidence/repeat-failure-fcc807a4fde4426da9d18a644d41196f/guarded-controller.yaml",
+        "--",
+        "state_dir=/private/tmp/rfp-dagu-evidence/repeat-failure-fcc807a4fde4426da9d18a644d41196f/normal",
+        "poc_dir=/Users/jiperna/Projects/rfp-responder/PoC"
+      ],
+      "exit": 0,
+      "continued": false,
+      "child_failed": false,
+      "child_repeated": true,
+      "queries": [
+        [
+          "process_scope",
+          "A"
+        ],
+        [
+          "process_scope",
+          "B"
+        ],
+        [
+          "process_scope",
+          "A"
+        ],
+        [
+          "process_scope",
+          "C"
+        ],
+        [
+          "empty",
+          "none"
+        ]
+      ]
+    }
+  },
+  "verdict": "PASS",
+  "finding": "The current repeat condition masks a failed child; the candidate stops that failure but repeats an invalid completion value until the limit.",
+  "limitations": [
+    "Candidate not applied to the controller.",
+    "Other child statuses, retry/resume and concurrent effects remain untested."
+  ]
+}
