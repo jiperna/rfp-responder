@@ -1,0 +1,123 @@
+{
+  "probe": "codex-cli-adapter",
+  "dagu_version": "2.32.1",
+  "codex_version": "codex-cli 0.164.0-alpha.11.1",
+  "command": [
+    "/private/tmp/dagu-poc-bin/dagu",
+    "start",
+    "--recursive-output",
+    "--run-id",
+    "codex-probe",
+    "/Users/jiperna/Projects/rfp-responder/PoC/dags/poc-codex.yaml",
+    "--",
+    "poc_dir=/Users/jiperna/Projects/rfp-responder/PoC",
+    "state_dir=/private/tmp/rfp-dagu-evidence/codex-c2b99d52710f4d0b8a0d98dfd0d4b2cc/state",
+    "codex=/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex"
+  ],
+  "checks": {
+    "dagu_succeeded": true,
+    "two_tasks_succeeded": true,
+    "fresh_distinct_threads": true,
+    "distinct_prompt_bindings": true,
+    "correct_task_ids": true,
+    "no_recorded_tools": true
+  },
+  "manifests": [
+    {
+      "actual_model": "not_observed_in_json_events",
+      "configured_skills": [],
+      "duration_seconds": 4.877,
+      "environment": "OPENAI_* and CODEX_API_KEY removed; no explicit model connection or fallback",
+      "flags": [
+        "--json",
+        "--ephemeral",
+        "--ignore-user-config",
+        "--sandbox=read-only",
+        "--skip-git-repo-check",
+        "--model=gpt-6.1-terra"
+      ],
+      "item_types": [
+        "agent_message"
+      ],
+      "limitations": [
+        "host and built-in configuration isolation not proven",
+        "read-only sandbox is not a read-access boundary",
+        "model identity not returned by JSON events"
+      ],
+      "login": "ChatGPT login reported by codex login status",
+      "plugin_warning_seen": false,
+      "prompt_sha256": "d70db43ec7a75273f564068bf9794703e1718a54b9e56acff987c5fe604ecdb5",
+      "requested_model": "gpt-6.1-terra",
+      "schema_sha256": "d971fdf9dfde48174c2795a689227454339261223e335190db3266e551d0ab52",
+      "status": "success",
+      "stderr_warning_lines": 0,
+      "task": "requirement",
+      "thread_id": "01a2cb4a-381b-7e63-97dc-7e1fa0e56801",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 16007,
+        "output_tokens": 49,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "actual_model": "not_observed_in_json_events",
+      "configured_skills": [],
+      "duration_seconds": 4.707,
+      "environment": "OPENAI_* and CODEX_API_KEY removed; no explicit model connection or fallback",
+      "flags": [
+        "--json",
+        "--ephemeral",
+        "--ignore-user-config",
+        "--sandbox=read-only",
+        "--skip-git-repo-check",
+        "--model=gpt-6.1-terra"
+      ],
+      "item_types": [
+        "agent_message"
+      ],
+      "limitations": [
+        "host and built-in configuration isolation not proven",
+        "read-only sandbox is not a read-access boundary",
+        "model identity not returned by JSON events"
+      ],
+      "login": "ChatGPT login reported by codex login status",
+      "plugin_warning_seen": false,
+      "prompt_sha256": "d9323b8f9b1f13037ec3ba54e0288e7382d285109129771d1e576d0d8294d33a",
+      "requested_model": "gpt-6.1-terra",
+      "schema_sha256": "d971fdf9dfde48174c2795a689227454339261223e335190db3266e551d0ab52",
+      "status": "success",
+      "stderr_warning_lines": 0,
+      "task": "boundary",
+      "thread_id": "01a2cb4a-4b52-7122-a17a-fed634e4fa68",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 14976,
+        "input_tokens": 16010,
+        "output_tokens": 55,
+        "reasoning_output_tokens": 0
+      }
+    }
+  ],
+  "results": [
+    {
+      "requirement": "The supplier must migrate two named interfaces.",
+      "task_id": "TASK-REQUIREMENT",
+      "unknowns": [
+        "The identities of the two interfaces.",
+        "The complexity of the interfaces."
+      ]
+    },
+    {
+      "requirement": "The proposal includes a maximum of two interfaces.",
+      "task_id": "TASK-BOUNDARY",
+      "unknowns": [
+        "The complexity of the interfaces is not specified.",
+        "The client's acceptance of this boundary is not specified."
+      ]
+    }
+  ],
+  "verdict": "PASS",
+  "scope": "partial Codex alternative to POC-10; no proof of Claude behavior, ambient read isolation, actual model identity, quota handling or harness comparison"
+}

@@ -1,0 +1,1 @@
+Synthetic fixture only. Do not use tools, read files, or run commands. Record the stated boundary and list unresolved issues without adding facts. Use task_id "TASK-BOUNDARY". Text: The proposal includes a maximum of two interfaces. Their complexity and the client's acceptance of this boundary are not specified.

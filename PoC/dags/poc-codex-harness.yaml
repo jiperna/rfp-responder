@@ -1,0 +1,31 @@
+params:
+  - name: workspace
+    required: true
+  - name: result
+    required: true
+steps:
+  - id: native_harness
+    working_dir: ${params.workspace}
+    action: harness.run
+    with:
+      provider: codex
+      model: gpt-6.1-terra
+      args: ["--ephemeral", "--ignore-user-config", "--sandbox", "read-only"]
+      prompt: 'Synthetic fixture only. Do not use tools, read files, or run commands. Extract the explicit requirement and list important unknowns without inventing facts. Use task_id "TASK-REQUIREMENT". Text: The supplier must migrate two named interfaces. The source does not specify their complexity.'
+    output_schema:
+      type: object
+      properties:
+        task_id: {type: string}
+        requirement: {type: string}
+        unknowns:
+          type: array
+          items: {type: string}
+      required: [task_id, requirement, unknowns]
+      additionalProperties: false
+    output: RESULT
+  - id: capture
+    depends: native_harness
+    run: printf '%s\n' "$AGENT_RESULT" > "$RESULT_PATH"
+    env:
+      AGENT_RESULT: ${RESULT}
+      RESULT_PATH: ${params.result}
