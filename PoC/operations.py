@@ -40,14 +40,21 @@ def main():
     state = json.loads(STATE.read_text())
     run = os.environ.get('DAG_RUN_ID', 'unknown')
     if operation == 'query-controller':
-        ready = [s for s in state['scopes'] if s['reviewed'] < s['generation']]
-        scope = ready[0]['id'] if ready else 'none'
-        route = 'process_scope' if ready else 'empty'
+        pending = [s for s in state['scopes'] if s['reviewed'] < s['generation']]
+        ready = [s for s in pending if not s.get('blocked', False)]
+        if state.get('terminal', False):
+            route, scope = 'terminal', 'none'
+        elif ready:
+            route, scope = 'process_scope', ready[0]['id']
+        elif pending:
+            route, scope = 'blocked', 'none'
+        else:
+            route, scope = 'empty', 'none'
         if route not in ROUTES:
             raise ValueError('unknown route')
         state['trace'].append({'operation': operation, 'run': run, 'route': route, 'scope': scope})
         write_json(STATE, state)
-        emit(route=route, scope=scope, done=str(not ready).lower())
+        emit(route=route, scope=scope, done=str(route != 'process_scope').lower())
     else:
         scope = next(s for s in state['scopes'] if s['id'] == os.environ['POC_SCOPE'])
         generation = scope['generation']
