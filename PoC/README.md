@@ -1,0 +1,27 @@
+# Dagu Phase 0 PoC — work in progress
+
+This folder starts the orchestration PoC specified in §17 of the RFP specification. It is not the MVP, a production workflow, or evidence that the full PoC has passed. All fixture data is synthetic.
+
+## Run the nested-loop probe
+
+Requires Python 3 and the official Dagu **2.32.1** executable. Dagu needs permission to open a local Unix control socket. Run from any directory:
+
+```sh
+python3 PoC/run.py --dagu /path/to/dagu
+```
+
+The runner creates a separate `.runs/<id>` directory, including an isolated Dagu home, fixture, captured logs and machine-readable assertions. It executes the actual Dagu binary; it does not call Claude or an external service. Each run takes around 10–20 seconds. `.runs` is ignored by Git. To store evidence elsewhere use `--runs-dir /path/to/evidence`.
+
+The controller repeats a Dagu child that re-queries current readiness. A scope child repeats another child that processes one member. Scope B introduces a change that reopens the already processed A, and the assertions require FIFO selection, fresh child run IDs and one acknowledgement per generation. Empty terminates this probe only; it is not an assertion that the bid is complete.
+
+## Coverage and limitations
+
+| Specification | Status |
+| --- | --- |
+| POC-02 | Partial: the single reopening/nested-loop probe above. Resume, parameter persistence, not-yet-worked scope already in the FIFO, and other required cases remain untested. |
+| POC-01, 03–08, 10–14 | NOT RUN / not implemented. |
+| POC-09 | Deferred by the specification. |
+
+This simple fixture has no validated request/result envelopes, durable ledger, controller fencing, human decisions or recovery guarantees. It is intentionally single-operator and must not be used for real RFP data. A passing probe is not a pass for POC-02 as a whole. In particular, failures within repeated children and fail-closed routing still need dedicated fault tests.
+
+Dagu's captured child JSON (`output: MEMBER`, then `${MEMBER.outputValues.done}`) stopped the repeat in the observed run. A first experiment using `${steps.member.outputs.done}` did not stop it and caused duplicate fixture acknowledgements; this is a local observation, not a general claim about the API. The final probe asserts against duplicate acknowledgements.
