@@ -1,0 +1,26 @@
+{
+  "probe": "amendment-and-scenario",
+  "dagu_version": "2.32.1",
+  "command": [
+    "/private/tmp/dagu-poc-bin/dagu",
+    "start",
+    "--recursive-output",
+    "--run-id",
+    "amendment",
+    "/private/tmp/rfp-dagu-evidence/amendment-c6e888e76272438d903bf739e48b45ce/home/dags/poc-amendment.yaml",
+    "--",
+    "poc_dir=/Users/jiperna/Projects/rfp-responder/PoC",
+    "state_dir=/private/tmp/rfp-dagu-evidence/amendment-c6e888e76272438d903bf739e48b45ce/state"
+  ],
+  "checks": {
+    "dagu_succeeded": true,
+    "only_changed_scope_reentered": true,
+    "ordered_scenario_and_activation": true,
+    "shared_work_counted_once": true,
+    "unbounded_never_unconditional": true,
+    "narrative_waits_for_revised_publication": true,
+    "accepted_bounds_and_no_bid_controls": true
+  },
+  "verdict": "PASS",
+  "scope": "partial POC-12: synthetic decisions and estimates; no real client acceptance or integrated protected writer"
+}

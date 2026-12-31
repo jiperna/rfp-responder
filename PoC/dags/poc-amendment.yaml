@@ -1,0 +1,66 @@
+type: chain
+params:
+  - name: poc_dir
+    required: true
+  - name: state_dir
+    required: true
+steps:
+  - id: initialize
+    run: python3 "$POC_DIR/commercial_cli.py" initialize
+    env:
+      POC_DIR: ${params.poc_dir}
+      POC_STATE_DIR: ${params.state_dir}
+  - id: initial_worklist
+    action: dag.run
+    with:
+      dag: controller.yaml
+      params:
+        poc_dir: ${params.poc_dir}
+        state_dir: ${params.state_dir}
+  - id: calculate_initial
+    run: python3 "$POC_DIR/commercial_cli.py" calculate
+    env:
+      POC_DIR: ${params.poc_dir}
+      POC_STATE_DIR: ${params.state_dir}
+  - id: publish_initial
+    run: python3 "$POC_DIR/commercial_cli.py" publish
+    env:
+      POC_DIR: ${params.poc_dir}
+      POC_STATE_DIR: ${params.state_dir}
+  - id: activate_initial
+    run: python3 "$POC_DIR/commercial_cli.py" activate
+    env:
+      POC_DIR: ${params.poc_dir}
+      POC_STATE_DIR: ${params.state_dir}
+  - id: amend
+    run: python3 "$POC_DIR/commercial_cli.py" amend
+    env:
+      POC_DIR: ${params.poc_dir}
+      POC_STATE_DIR: ${params.state_dir}
+  - id: reenter_worklist
+    action: dag.run
+    with:
+      dag: controller.yaml
+      params:
+        poc_dir: ${params.poc_dir}
+        state_dir: ${params.state_dir}
+  - id: calculate_revised
+    run: python3 "$POC_DIR/commercial_cli.py" calculate
+    env:
+      POC_DIR: ${params.poc_dir}
+      POC_STATE_DIR: ${params.state_dir}
+  - id: publish_revised
+    run: python3 "$POC_DIR/commercial_cli.py" publish
+    env:
+      POC_DIR: ${params.poc_dir}
+      POC_STATE_DIR: ${params.state_dir}
+  - id: activate_revised
+    run: python3 "$POC_DIR/commercial_cli.py" activate
+    env:
+      POC_DIR: ${params.poc_dir}
+      POC_STATE_DIR: ${params.state_dir}
+  - id: controls
+    run: python3 "$POC_DIR/commercial_cli.py" controls
+    env:
+      POC_DIR: ${params.poc_dir}
+      POC_STATE_DIR: ${params.state_dir}

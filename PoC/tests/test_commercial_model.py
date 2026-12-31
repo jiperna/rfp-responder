@@ -11,8 +11,8 @@ spec.loader.exec_module(model)
 class CommercialTests(unittest.TestCase):
     def setUp(self):
         self.packages = [
-            {'id': 'WP-INTEGRATION', 'approval': 'synthetic_approved', 'sections': ['CAP-A', 'CAP-B', 'CAP-A'], 'role_days': {'engineer': '12'}},
-            {'id': 'WP-RELEASE', 'approval': 'synthetic_approved', 'sections': ['CAP-B', 'CAP-C'], 'role_days': {'engineer': '3'}},
+            {'id': 'WP-INTEGRATION', 'revision': 1, 'approval': 'synthetic_approved', 'sections': ['CAP-A', 'CAP-B', 'CAP-A'], 'role_days': {'engineer': '12'}},
+            {'id': 'WP-RELEASE', 'revision': 1, 'approval': 'synthetic_approved', 'sections': ['CAP-B', 'CAP-C'], 'role_days': {'engineer': '3'}},
         ]
         self.rates = {'engineer': '1000'}
 
@@ -20,6 +20,7 @@ class CommercialTests(unittest.TestCase):
         unbounded = [{'bounded': False, 'client_accepted': False, 'reviewed': True}]
         scenario = model.calculate(self.packages, self.rates, unbounded)
         self.assertEqual(scenario['cost'], '15000')
+        self.assertEqual(scenario['wp_refs'], ['WP-INTEGRATION@1', 'WP-RELEASE@1'])
         self.assertEqual(scenario['role_days'], {'engineer': '15'})
         self.assertEqual(scenario['links']['WP-INTEGRATION'], ['CAP-A', 'CAP-B'])
         self.assertEqual(scenario['eligibility'], 'conditional_only')

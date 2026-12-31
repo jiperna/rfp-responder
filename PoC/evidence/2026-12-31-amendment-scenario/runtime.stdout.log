@@ -1,0 +1,193 @@
+Succeeded - 2026-12-31T09:54:45.724+01:00
+
+dag: poc-amendment (16.3s)
+├─log: /private/tmp/rfp-dagu-evidence/amendment-c6e888e76272438d903bf739e48b45ce/home/logs/poc-amendment/dag-run_20261231_085445Z_amendment/dag-run_20261231.095445.723.amendmen.log
+│
+├─initialize (70ms) [succeeded]
+│ └─python3 "$POC_DIR/commercial_cli.py" initialize
+│ 
+├─initial_worklist (12.9s) [succeeded]
+│ ├─stdout: /private/tmp/rfp-dagu-evidence/amendment-c6e888e76272438d903bf739e48b45ce/home/logs/poc-amendment/dag-run_20261231_085445Z_amendment/run_20261231_085445Z_044b8209e992/initial_worklist.20261231.095445.829.amendmen.out
+│ │   {
+│ │   "name": "poc-controller",
+│ │   "dagRunId": "CKMxGibfcnnvbsASD9f5r5kVtaB7mcGAmyLpeunvZyGy",
+│ │   "params":
+│ │   "state_dir=/private/tmp/rfp-dagu-evidence/amendment-c6e888e76272438d90
+│ │   3bf739e48b45ce/state
+│ │   poc_dir=/Users/jiperna/Projects/rfp-responder/PoC",
+│ │   "outputs": {
+│ │   "ITERATION": "{\n \"name\": \"poc-iteration\",\n \"dagRunId\":
+│ │   \"6TeDowXQqAa9tjpDKCdozqdfXfA1Lg3NW1ztxBG2vZQ5\",\n \"params\":
+│ │   \"state_dir=/private/tmp/rfp-dagu-evidence/amendment-c6e888e76272438d9
+│ │   03bf739e48b45ce/state
+│ │   poc_dir=/Users/jiperna/Projects/rfp-responder/PoC\",\n \"outputs\":
+│ │   {},\n \"outputValues\": {\n \"done\": \"true\"\n },\n \"status\":
+│ │   \"succeeded\"\n}"
+│ │   },
+│ │   "outputValues": {
+│ │   "done": "true"
+│ │   },
+│ │   "status": "succeeded"
+│ │   }
+│ │
+│ └─subdag: CKMxGibfcnnvbsASD9f5r5kVtaB7mcGAmyLpeunvZyGy [poc_dir="/Users/jiperna/Projects/rfp-responder/PoC" state_dir="/private/tmp/rfp-dagu-evidence/amendment-c6e888e76272438d903bf739e48b45ce/state"] (poc-controller: succeeded)
+│   └─iteration (12.8s) [succeeded] ×5
+│     ├─stdout: /private/tmp/rfp-dagu-evidence/amendment-c6e888e76272438d903bf739e48b45ce/home/logs/run_20261231_085445Z_0682f2489134/iteration.20261231.095445.900.CKMxGibf.out
+│     │   {
+│     │   "name": "poc-iteration",
+│     │   "dagRunId": "EkCwjsqZyE9TUFrRzqsmMXkWjJbD6iPs5GJLLjWQkYti",
+│     │   "params":
+│     │   "state_dir=/private/tmp/rfp-dagu-evidence/amendment-c6e888e7627243
+│     │   8d903bf739e48b45ce/state
+│     │   poc_dir=/Users/jiperna/Projects/rfp-responder/PoC",
+│     │   "outputs": {},
+│     │   "outputValues": {
+│     │   "done": "false"
+│     │   },
+│     │   "status": "succeeded"
+│     │   }
+│     │   {
+│     │   "name": "poc-iteration",
+│     │   "dagRunId": "DDQWJf5PPX8keXJggUBRPYhpAyq5C2Gz4puLGiHvKQFV",
+│     │   "params":
+│     │   "state_dir=/private/tmp/rfp-dagu-evidence/amendment-c6e888e7627243
+│     │   8d903bf739e48b45ce/state
+│     │   poc_dir=/Users/jiperna/Projects/rfp-responder/PoC",
+│     │   "outputs": {},
+│     │   "outputValues": {
+│     │   "done": "false"
+│     │   },
+│     │   "status": "succeeded"
+│     │   }
+│     │   {
+│     │   "name": "poc-iteration",
+│     │   "dagRunId": "BErTTaXPpyH8egSAJ9zHfaRaLxL9CwYbTmptF5EXrgxg",
+│     │   "params":
+│     │   "state_dir=/private/tmp/rfp-dagu-evidence/amendment-c6e888e7627243
+│     │   8d903bf739e48b45ce/state
+│     │   poc_dir=/Users/jiperna/Projects/rfp-responder/PoC",
+│     │   "outputs": {},
+│     │   "outputValues": {
+│     │   "done": "false"
+│     │   },
+│     │   "status": "succeeded"
+│     │   }
+│     │   {
+│     │   "name": "poc-iteration",
+│     │   "dagRunId": "HvUE1NXTZ7gDUmz9Kgx7FsgsiRfNGimGz4CtFbvFTP85",
+│     │   "params":
+│     │   "state_dir=/private/tmp/rfp-dagu-evidence/amendment-c6e888e7627243
+│     │   8d903bf739e48b45ce/state
+│     │   poc_dir=/Users/jiperna/Projects/rfp-responder/PoC",
+│     │   "outputs": {},
+│     │   "outputValues": {
+│     │   "done": "false"
+│     │   },
+│     │   "status": "succeeded"
+│     │   }
+│     │   {
+│     │   "name": "poc-iteration",
+│     │   "dagRunId": "6TeDowXQqAa9tjpDKCdozqdfXfA1Lg3NW1ztxBG2vZQ5",
+│     │   "params":
+│     │   "state_dir=/private/tmp/rfp-dagu-evidence/amendment-c6e888e7627243
+│     │   8d903bf739e48b45ce/state
+│     │   poc_dir=/Users/jiperna/Projects/rfp-responder/PoC",
+│     │   "outputs": {},
+│     │   "outputValues": {
+│     │   "done": "true"
+│     │   },
+│     │   "status": "succeeded"
+│     │   }
+│     │
+│     └─subdag: 6TeDowXQqAa9tjpDKCdozqdfXfA1Lg3NW1ztxBG2vZQ5 [poc_dir="/Users/jiperna/Projects/rfp-responder/PoC" state_dir="/private/tmp/rfp-dagu-evidence/amendment-c6e888e76272438d903bf739e48b45ce/state"] (poc-iteration: succeeded)
+│       ├─query (87ms) [succeeded]
+│       │ └─python3 "$POC_DIR/operations.py" query-controller
+│       │ 
+│       └─scope [skipped]
+│ 
+├─calculate_initial (67ms) [succeeded]
+│ └─python3 "$POC_DIR/commercial_cli.py" calculate
+│ 
+├─publish_initial (62ms) [succeeded]
+│ └─python3 "$POC_DIR/commercial_cli.py" publish
+│ 
+├─activate_initial (60ms) [succeeded]
+│ └─python3 "$POC_DIR/commercial_cli.py" activate
+│ 
+├─amend (61ms) [succeeded]
+│ └─python3 "$POC_DIR/commercial_cli.py" amend
+│ 
+├─reenter_worklist (2.8s) [succeeded]
+│ ├─stdout: /private/tmp/rfp-dagu-evidence/amendment-c6e888e76272438d903bf739e48b45ce/home/logs/poc-amendment/dag-run_20261231_085445Z_amendment/run_20261231_085445Z_044b8209e992/reenter_worklist.20261231.095458.975.amendmen.out
+│ │   {
+│ │   "name": "poc-controller",
+│ │   "dagRunId": "6dbiiH53ijFQuYvSATZMYJDXhtBm9rFCEoUParSbomMu",
+│ │   "params":
+│ │   "state_dir=/private/tmp/rfp-dagu-evidence/amendment-c6e888e76272438d90
+│ │   3bf739e48b45ce/state
+│ │   poc_dir=/Users/jiperna/Projects/rfp-responder/PoC",
+│ │   "outputs": {
+│ │   "ITERATION": "{\n \"name\": \"poc-iteration\",\n \"dagRunId\":
+│ │   \"5PZ9aYD81HtE6Lj33F6LarfTB9n3PPaFDk3X7NN9ZjXJ\",\n \"params\":
+│ │   \"state_dir=/private/tmp/rfp-dagu-evidence/amendment-c6e888e76272438d9
+│ │   03bf739e48b45ce/state
+│ │   poc_dir=/Users/jiperna/Projects/rfp-responder/PoC\",\n \"outputs\":
+│ │   {},\n \"outputValues\": {\n \"done\": \"true\"\n },\n \"status\":
+│ │   \"succeeded\"\n}"
+│ │   },
+│ │   "outputValues": {
+│ │   "done": "true"
+│ │   },
+│ │   "status": "succeeded"
+│ │   }
+│ │
+│ └─subdag: 6dbiiH53ijFQuYvSATZMYJDXhtBm9rFCEoUParSbomMu [poc_dir="/Users/jiperna/Projects/rfp-responder/PoC" state_dir="/private/tmp/rfp-dagu-evidence/amendment-c6e888e76272438d903bf739e48b45ce/state"] (poc-controller: succeeded)
+│   └─iteration (2.7s) [succeeded] ×2
+│     ├─stdout: /private/tmp/rfp-dagu-evidence/amendment-c6e888e76272438d903bf739e48b45ce/home/logs/run_20261231_085459Z_d702bd84fc1d/iteration.20261231.095459.037.6dbiiH53.out
+│     │   {
+│     │   "name": "poc-iteration",
+│     │   "dagRunId": "9Uh4QQyWWpTh4Jm27qTBYFmcEN4BLjrnJU3uDroevGSy",
+│     │   "params":
+│     │   "state_dir=/private/tmp/rfp-dagu-evidence/amendment-c6e888e7627243
+│     │   8d903bf739e48b45ce/state
+│     │   poc_dir=/Users/jiperna/Projects/rfp-responder/PoC",
+│     │   "outputs": {},
+│     │   "outputValues": {
+│     │   "done": "false"
+│     │   },
+│     │   "status": "succeeded"
+│     │   }
+│     │   {
+│     │   "name": "poc-iteration",
+│     │   "dagRunId": "5PZ9aYD81HtE6Lj33F6LarfTB9n3PPaFDk3X7NN9ZjXJ",
+│     │   "params":
+│     │   "state_dir=/private/tmp/rfp-dagu-evidence/amendment-c6e888e7627243
+│     │   8d903bf739e48b45ce/state
+│     │   poc_dir=/Users/jiperna/Projects/rfp-responder/PoC",
+│     │   "outputs": {},
+│     │   "outputValues": {
+│     │   "done": "true"
+│     │   },
+│     │   "status": "succeeded"
+│     │   }
+│     │
+│     └─subdag: 5PZ9aYD81HtE6Lj33F6LarfTB9n3PPaFDk3X7NN9ZjXJ [poc_dir="/Users/jiperna/Projects/rfp-responder/PoC" state_dir="/private/tmp/rfp-dagu-evidence/amendment-c6e888e76272438d903bf739e48b45ce/state"] (poc-iteration: succeeded)
+│       ├─query (75ms) [succeeded]
+│       │ └─python3 "$POC_DIR/operations.py" query-controller
+│       │ 
+│       └─scope [skipped]
+│ 
+├─calculate_revised (70ms) [succeeded]
+│ └─python3 "$POC_DIR/commercial_cli.py" calculate
+│ 
+├─publish_revised (59ms) [succeeded]
+│ └─python3 "$POC_DIR/commercial_cli.py" publish
+│ 
+├─activate_revised (59ms) [succeeded]
+│ └─python3 "$POC_DIR/commercial_cli.py" activate
+│ 
+└─controls (47ms) [succeeded]
+  └─python3 "$POC_DIR/commercial_cli.py" controls
+
+Result: Succeeded
+

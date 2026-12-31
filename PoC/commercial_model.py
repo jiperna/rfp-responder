@@ -8,6 +8,7 @@ class ScenarioError(Exception):
 
 def calculate(work_packages, rates, bounds):
     seen = set()
+    wp_refs = []
     effort = {}
     links = {}
     for wp in work_packages:
@@ -15,6 +16,9 @@ def calculate(work_packages, rates, bounds):
         if wp_id in seen:
             raise ScenarioError('duplicate canonical work package')
         seen.add(wp_id)
+        if type(wp.get('revision')) is not int or wp['revision'] < 1:
+            raise ScenarioError('invalid work package revision')
+        wp_refs.append(f"{wp_id}@{wp['revision']}")
         if wp.get('approval') != 'synthetic_approved':
             raise ScenarioError('estimate is not reviewed')
         links[wp_id] = sorted(set(wp['sections']))
@@ -37,7 +41,7 @@ def calculate(work_packages, rates, bounds):
         parsed_rates[role] = rate
     cost = sum((days * parsed_rates[role] for role, days in effort.items()), Decimal(0))
     bounded = bool(bounds) and all(b.get('bounded') is True and b.get('client_accepted') is True and b.get('reviewed') is True for b in bounds)
-    return {'wp_ids': sorted(seen), 'links': links,
+    return {'wp_ids': sorted(seen), 'wp_refs': sorted(wp_refs), 'links': links,
             'role_days': {role: str(value) for role, value in sorted(effort.items())},
             'cost': str(cost), 'eligibility': 'qualified_candidate' if bounded else 'conditional_only',
             'unconditional_offer': False}
