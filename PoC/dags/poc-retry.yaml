@@ -1,0 +1,22 @@
+params:
+  - name: poc_dir
+    required: true
+  - name: state_dir
+    required: true
+steps:
+  - id: simulate_model
+    run: printf 'simulated invocation\n' >> "$STATE_DIR/model-calls"
+    env:
+      STATE_DIR: ${params.state_dir}
+  - id: publish
+    depends: simulate_model
+    run: python3 "$POC_DIR/publish_cli.py"
+    env:
+      POC_DIR: ${params.poc_dir}
+      POC_STATE_DIR: ${params.state_dir}
+    retry_policy:
+      limit: 1
+      interval_sec: 1
+      exit_code: [75]
+    outputs:
+      - name: snapshot

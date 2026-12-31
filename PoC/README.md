@@ -23,9 +23,12 @@ The controller repeats a Dagu child that re-queries current readiness. A scope c
 | POC-03 | Partial: `dags/exhaustion.yaml` was run with Dagu 2.32.1 and failed at the limit, preventing its dependent step. Other routes, convergence and cycle checks are not yet implemented. |
 | POC-05 | Partial: `python3 PoC/run_queue.py --dagu /path/to/dagu` observes a real queued native approval waiting while its parent completes independent work. Candidate binding, decisions, identity, persistence and recovery are untested. |
 | POC-06 | Partial: `python3 PoC/run_review.py --dagu /path/to/dagu` observes approve, reject and push-back in actual Dagu. It starts an isolated **unauthenticated loopback-only** test server and uses synthetic decisions; no business record, attribution, candidate binding or crash reconciliation is tested. |
-| POC-04, 07–08, 10–14 | NOT RUN / not implemented. |
+| POC-07 | Partial: `python3 PoC/run_retry.py --dagu /path/to/dagu` observes Dagu retry after a synthetic process exit following index update, with one simulated model call and one receipt. Other failure, stale-input, timeout and correction paths remain. |
+| POC-08 | Partial: local unit tests exercise duplicate admission, replacement fence and terminal no-bid. Real Dagu cancellation/re-entry and upstream staleness remain untested. |
+| POC-14 | Partial: single-writer candidate ledger tests recovery from four injected interruption points, index rebuild, corrupted/mixed data rejection and a quiescent copy. It does not test concurrent writers, actual power loss, approval preservation or uncertain restore. |
+| POC-04, 10–13 | NOT RUN / not implemented. |
 | POC-09 | Deferred by the specification. |
 
-This simple fixture has no validated request/result envelopes, durable ledger, controller fencing, human decisions or recovery guarantees. It is intentionally single-operator and must not be used for real RFP data. A passing probe is not a pass for POC-02 as a whole. In particular, failures within repeated children and fail-closed routing still need dedicated fault tests.
+The wire probe has its own validated synthetic envelopes; the loop fixture does not yet use them. The candidate ledger is single-writer test code, not a protected or production durability guarantee. Human business decisions and recovery under concurrent writers are not implemented. It is intentionally single-operator and must not be used for real RFP data. A passing probe is not a pass for POC-02 as a whole. In particular, failures within repeated children and fail-closed routing still need dedicated fault tests.
 
 Dagu's captured child JSON (`output: MEMBER`, then `${MEMBER.outputValues.done}`) stopped the repeat in the observed run. A first experiment using `${steps.member.outputs.done}` did not stop it and caused duplicate fixture acknowledgements; this is a local observation, not a general claim about the API. The final probe asserts against duplicate acknowledgements.
