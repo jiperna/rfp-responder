@@ -1,0 +1,111 @@
+name: poc-controller
+params:
+  - name: state_dir
+    required: true
+  - name: poc_dir
+    required: true
+steps:
+  - id: iteration
+    action: dag.run
+    with:
+      dag: poc-iteration
+      params:
+        state_dir: ${params.state_dir}
+        poc_dir: ${params.poc_dir}
+    output: ITERATION
+    repeat_policy:
+      repeat: until
+      condition: "${ITERATION.status}:${ITERATION.outputValues.done}"
+      expected: "re:^(failed|aborted|rejected|partially_succeeded):.*$|^succeeded:true$"
+      interval_sec: 1
+      limit: 12
+      on_limit: fail
+  - id: assert_controller
+    depends: iteration
+    run: test "$CHILD_STATUS" = succeeded && test "$CHILD_DONE" = true
+    env:
+      CHILD_STATUS: ${ITERATION.status}
+      CHILD_DONE: ${ITERATION.outputValues.done}
+---
+name: poc-iteration
+params:
+  - name: state_dir
+    required: true
+  - name: poc_dir
+    required: true
+outputs:
+  done: ${steps.query.outputs.done}
+steps:
+  - id: query
+    run: python3 "$POC_DIR/operations.py" query-controller
+    env:
+      POC_STATE_DIR: ${params.state_dir}
+      POC_DIR: ${params.poc_dir}
+    outputs:
+      - name: route
+      - name: scope
+      - name: done
+  - id: scope
+    depends: query
+    action: dag.run
+    with:
+      dag: poc-scope
+      params:
+        state_dir: ${params.state_dir}
+        poc_dir: ${params.poc_dir}
+        scope: ${steps.query.outputs.scope}
+    preconditions:
+      - condition: ${steps.query.outputs.route}
+        expected: process_scope
+---
+name: poc-scope
+params:
+  - name: state_dir
+    required: true
+  - name: poc_dir
+    required: true
+  - name: scope
+    required: true
+steps:
+  - id: member
+    action: dag.run
+    with:
+      dag: poc-member
+      params:
+        state_dir: ${params.state_dir}
+        poc_dir: ${params.poc_dir}
+        scope: ${params.scope}
+    output: MEMBER
+    repeat_policy:
+      repeat: until
+      condition: "${MEMBER.status}:${MEMBER.outputValues.done}"
+      expected: "re:^(failed|aborted|rejected|partially_succeeded):.*$|^succeeded:true$"
+      interval_sec: 1
+      limit: 8
+      on_limit: fail
+  - id: assert_scope
+    depends: member
+    run: test "$CHILD_STATUS" = succeeded && test "$CHILD_DONE" = true
+    env:
+      CHILD_STATUS: ${MEMBER.status}
+      CHILD_DONE: ${MEMBER.outputValues.done}
+---
+name: poc-member
+params:
+  - name: state_dir
+    required: true
+  - name: poc_dir
+    required: true
+  - name: scope
+    required: true
+outputs:
+  done: ${steps.work.outputs.done}
+steps:
+  - id: work
+    run: python3 "$POC_DIR/operations.py" member
+    env:
+      POC_STATE_DIR: ${params.state_dir}
+      POC_DIR: ${params.poc_dir}
+      POC_SCOPE: ${params.scope}
+    outputs:
+      - name: done

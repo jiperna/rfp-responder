@@ -1,0 +1,66 @@
+params:
+  - name: state_dir
+    required: true
+  - name: token
+    required: true
+steps:
+  - id: repeated_child
+    action: dag.run
+    with:
+      dag: retry-child
+      params:
+        state_dir: ${params.state_dir}
+        token: ${params.token}
+    output: CHILD
+    repeat_policy:
+      repeat: until
+      condition: "${CHILD.status}:${CHILD.outputValues.done}"
+      expected: "re:^(failed|aborted|rejected|partially_succeeded):.*$|^succeeded:true$"
+      interval_sec: 1
+      limit: 3
+      on_limit: fail
+  - id: assert_complete
+    depends: repeated_child
+    run: test "$CHILD_STATUS" = succeeded && test "$CHILD_DONE" = true
+    env:
+      CHILD_STATUS: ${CHILD.status}
+      CHILD_DONE: ${CHILD.outputValues.done}
+  - id: after_repeat
+    depends: assert_complete
+    run: printf 'continued\n' >> "$STATE_DIR/continued"
+    env:
+      STATE_DIR: ${params.state_dir}
+---
+name: retry-child
+params:
+  - name: state_dir
+    required: true
+  - name: token
+    required: true
+outputs:
+  done: ${steps.report.outputs.done}
+steps:
+  - id: once
+    run: printf 'once\n' >> "$STATE_DIR/prior"
+    env:
+      STATE_DIR: ${params.state_dir}
+  - id: fail_once
+    depends: once
+    run: |
+      printf 'attempt\n' >> "$STATE_DIR/attempts"
+      if [ ! -e "$STATE_DIR/failed-once" ]; then
+        touch "$STATE_DIR/failed-once"
+        exit 42
+      fi
+    env:
+      STATE_DIR: ${params.state_dir}
+  - id: report
+    depends: fail_once
+    run: |
+      printf '%s\n' "$TOKEN" > "$STATE_DIR/token"
+      printf 'done=true\n' >> "$DAGU_OUTPUT_FILE"
+    env:
+      TOKEN: ${params.token}
+      STATE_DIR: ${params.state_dir}
+    outputs:
+      - name: done

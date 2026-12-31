@@ -1,0 +1,31 @@
+Failed - 2026-12-31T16:29:39.933+01:00
+
+dag: poc-repeat-validated (181ms)
+├─log: /private/tmp/rfp-dagu-evidence/repeat-statuses-f1aabf403fbc450d8d00c2ab8fd4a7bf/home/logs/poc-repeat-validated/dag-run_20261231_152939Z_validated/dag-run_20261231.162939.932.validate.log
+│
+├─repeated_child (149ms) [failed]
+│ ├─stdout: /private/tmp/rfp-dagu-evidence/repeat-statuses-f1aabf403fbc450d8d00c2ab8fd4a7bf/home/logs/poc-repeat-validated/dag-run_20261231_152939Z_validated/run_20261231_152939Z_b72fa9cc5a7a/repeated_child.20261231.162939.965.validate.out
+│ │   {
+│ │   "name": "validated-child",
+│ │   "dagRunId": "FEaSvA3aKaPbZgXNs5Dk3ETajtGrGEmExe72Y3pFXG2B",
+│ │   "params":
+│ │   "state_dir=/private/tmp/rfp-dagu-evidence/repeat-statuses-f1aabf403fbc
+│ │   450d8d00c2ab8fd4a7bf/validated",
+│ │   "outputs": {},
+│ │   "status": "failed"
+│ │   }
+│ │
+│ ├─subdag: FEaSvA3aKaPbZgXNs5Dk3ETajtGrGEmExe72Y3pFXG2B [state_dir="/private/tmp/rfp-dagu-evidence/repeat-statuses-f1aabf403fbc450d8d00c2ab8fd4a7bf/validated"] (validated-child: failed)
+│ │ ├─produce (34ms) [succeeded]
+│ │ │ 
+│ │ └─validate (23ms) [failed]
+│ │   └─error: exit status 2
+│ │
+│ └─error: exit status 2
+│ 
+├─assert_complete [aborted]
+│ 
+└─after_repeat [aborted]
+
+Result: Failed
+

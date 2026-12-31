@@ -1,0 +1,32 @@
+Waiting - 2026-12-31T16:28:16.655+01:00
+
+dag: poc-repeat-review (129ms)
+├─log: /private/tmp/rfp-dagu-evidence/repeat-review-ae76af5cc27c4d999d6975f89f879b4b/home/logs/poc-repeat-review/dag-run_20261231_152816Z_approve/dag-run_20261231.162816.654.approve.log
+│
+├─repeated_child [waiting]
+│ ├─stdout: /private/tmp/rfp-dagu-evidence/repeat-review-ae76af5cc27c4d999d6975f89f879b4b/home/logs/poc-repeat-review/dag-run_20261231_152816Z_approve/run_20261231_152816Z_a7c7b1cf999b/repeated_child.20261231.162816.689.approve.out
+│ │   {
+│ │   "name": "review-child",
+│ │   "dagRunId": "BzwxfbLrZgrPLE6kk1MfYRPEtGbTFLvYGPntTGbd8qJB",
+│ │   "params":
+│ │   "state_dir=/private/tmp/rfp-dagu-evidence/repeat-review-ae76af5cc27c4d
+│ │   999d6975f89f879b4b/approve token=generation-7",
+│ │   "outputs": {},
+│ │   "status": "waiting"
+│ │   }
+│ │
+│ └─subdag: BzwxfbLrZgrPLE6kk1MfYRPEtGbTFLvYGPntTGbd8qJB [state_dir="/private/tmp/rfp-dagu-evidence/repeat-review-ae76af5cc27c4d999d6975f89f879b4b/approve" token="generation-7"] (review-child: waiting)
+│   ├─review [waiting]
+│   │ ├─printf 'Synthetic review %s\n' "$TOKEN"
+│   │ │
+│   │ └─stdout: /private/tmp/rfp-dagu-evidence/repeat-review-ae76af5cc27c4d999d6975f89f879b4b/home/logs/run_20261231_152816Z_09dab623c275/review.20261231.162816.743.BzwxfbLr.out
+│   │     Synthetic review generation-7
+│   │ 
+│   └─report
+│ 
+├─assert_complete
+│ 
+└─after_repeat
+
+Result: Waiting
+

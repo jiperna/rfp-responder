@@ -1,0 +1,117 @@
+{
+  "probe": "repeat-statuses-retry",
+  "dagu_version": "2.32.1",
+  "outcomes": {
+    "retry": {
+      "start": [
+        "/private/tmp/dagu-poc-bin/dagu",
+        "start",
+        "--recursive-output",
+        "--run-id",
+        "retry",
+        "/Users/jiperna/Projects/rfp-responder/PoC/dags/poc-repeat-retry.yaml",
+        "--",
+        "state_dir=/private/tmp/rfp-dagu-evidence/repeat-statuses-f1aabf403fbc450d8d00c2ab8fd4a7bf/retry",
+        "token=generation-7"
+      ],
+      "retry": [
+        "/private/tmp/dagu-poc-bin/dagu",
+        "retry",
+        "--run-id",
+        "retry",
+        "/Users/jiperna/Projects/rfp-responder/PoC/dags/poc-repeat-retry.yaml"
+      ],
+      "first_exit": 1,
+      "retry_exit": 0,
+      "child_id_first": "HDewAUP9fGkfWykGudgERG9Qu1Two5yJzTq7F7jWWtTu",
+      "child_id_retry": "HDewAUP9fGkfWykGudgERG9Qu1Two5yJzTq7F7jWWtTu",
+      "prior": [
+        "once"
+      ],
+      "attempts": [
+        "attempt",
+        "attempt"
+      ],
+      "continued": [
+        "continued"
+      ],
+      "token": [
+        "generation-7"
+      ],
+      "absent_before_retry": true
+    },
+    "partial": {
+      "command": [
+        "/private/tmp/dagu-poc-bin/dagu",
+        "start",
+        "--recursive-output",
+        "--run-id",
+        "partial",
+        "/Users/jiperna/Projects/rfp-responder/PoC/dags/poc-repeat-partial.yaml",
+        "--",
+        "state_dir=/private/tmp/rfp-dagu-evidence/repeat-statuses-f1aabf403fbc450d8d00c2ab8fd4a7bf/partial"
+      ],
+      "exit": 0,
+      "partial_reported": true,
+      "continued": true
+    },
+    "partial_guard": {
+      "command": [
+        "/private/tmp/dagu-poc-bin/dagu",
+        "start",
+        "--recursive-output",
+        "--run-id",
+        "partial-guard",
+        "/Users/jiperna/Projects/rfp-responder/PoC/dags/poc-repeat-partial-guard.yaml",
+        "--",
+        "state_dir=/private/tmp/rfp-dagu-evidence/repeat-statuses-f1aabf403fbc450d8d00c2ab8fd4a7bf/partial-guard"
+      ],
+      "exit": 1,
+      "partial_child_seen": true,
+      "continued": false
+    },
+    "validated": {
+      "command": [
+        "/private/tmp/dagu-poc-bin/dagu",
+        "start",
+        "--recursive-output",
+        "--run-id",
+        "validated",
+        "/Users/jiperna/Projects/rfp-responder/PoC/dags/poc-repeat-validated.yaml",
+        "--",
+        "state_dir=/private/tmp/rfp-dagu-evidence/repeat-statuses-f1aabf403fbc450d8d00c2ab8fd4a7bf/validated"
+      ],
+      "exit": 1,
+      "calls": [
+        "attempt"
+      ],
+      "continued": false
+    },
+    "concurrent": {
+      "command": [
+        "/private/tmp/dagu-poc-bin/dagu",
+        "start",
+        "--recursive-output",
+        "--run-id",
+        "concurrent",
+        "/Users/jiperna/Projects/rfp-responder/PoC/dags/poc-repeat-concurrent.yaml",
+        "--",
+        "state_dir=/private/tmp/rfp-dagu-evidence/repeat-statuses-f1aabf403fbc450d8d00c2ab8fd4a7bf/concurrent"
+      ],
+      "exit": 1,
+      "independent": "independent",
+      "dependent": false
+    }
+  },
+  "checks": {
+    "failed_child_requires_explicit_retry": true,
+    "retry_preserves_child_identity_and_completed_step": true,
+    "retry_keeps_parameters_and_continues_once": true,
+    "partial_without_post_guard_advances": true,
+    "post_guard_blocks_partial": true,
+    "invalid_control_rejected_without_repeat": true,
+    "independent_branch_finishes_after_failure": true
+  },
+  "verdict": "PASS",
+  "scope": "synthetic local steps; no distributed worker, real authority, concurrent writer or power-loss claim"
+}

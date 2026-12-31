@@ -1,0 +1,39 @@
+params:
+  - name: state_dir
+    required: true
+steps:
+  - id: repeated_child
+    action: dag.run
+    with:
+      dag: partial-child
+      params:
+        state_dir: ${params.state_dir}
+    output: CHILD
+    repeat_policy:
+      repeat: until
+      condition: "${CHILD.status}:${CHILD.outputValues.done}"
+      expected: "re:^(failed|aborted|rejected|partially_succeeded):.*$|^succeeded:true$"
+      interval_sec: 1
+      limit: 3
+      on_limit: fail
+  - id: after_repeat
+    depends: repeated_child
+    run: touch "$STATE_DIR/continued"
+    env:
+      STATE_DIR: ${params.state_dir}
+---
+name: partial-child
+params:
+  - name: state_dir
+    required: true
+outputs:
+  done: ${steps.report.outputs.done}
+steps:
+  - id: fail_but_continue
+    run: exit 42
+    continue_on: failed
+  - id: report
+    depends: fail_but_continue
+    run: printf 'done=true\n' >> "$DAGU_OUTPUT_FILE"
+    outputs:
+      - name: done

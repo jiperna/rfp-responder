@@ -1,0 +1,2 @@
+time=2026-12-31T16:32:46.930+01:00 level=WARN msg="No auth.mode configured — defaulting to 'builtin'. Set auth.mode to 'none' to disable authentication, or complete /setup to create an admin account."
+time=2026-12-31T16:32:47.085+01:00 level=INFO msg="Enqueued dag-run" dag=poc-review run-id=AP-1 params="[request_id=AP-1]"
