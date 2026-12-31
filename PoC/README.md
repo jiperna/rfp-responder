@@ -18,7 +18,7 @@ The controller repeats a Dagu child that re-queries current readiness. A scope c
 
 | Specification | Status |
 | --- | --- |
-| POC-02 | Partial: the single reopening/nested-loop probe above. Resume, parameter persistence, and other required cases remain untested. |
+| POC-02 | Partial: the single reopening/nested-loop probe above. `python3 PoC/run_resume.py --dagu /path/to/dagu` observes one child parameter surviving a synthetic approval and resume. Other resume and nested transport cases remain untested. |
 | POC-01 | Partial: `python3 PoC/run_wire.py --dagu /path/to/dagu` tests one typed handoff and malformed request through Dagu; `python3 -m unittest discover -s PoC/tests` tests additional malformed results. A child run also binds and checks actual root, child and attempt IDs. Full per-operation schemas and all failure paths remain untested. |
 | POC-03 | Partial: `dags/exhaustion.yaml` was run with Dagu 2.32.1 and failed at the limit, preventing its dependent step. `python3 PoC/run_routes.py --dagu /path/to/dagu` also tests one branch per readiness enum and unknown-route refusal. Branches are markers; local tests distinguish hard milestone cycles from acyclic cross-section prerequisites and feedback back-edges. Integrated convergence remains untested. |
 | POC-05 | Partial: `python3 PoC/run_queue.py --dagu /path/to/dagu` observes a real queued native approval waiting while its parent completes independent work. The separate review probe tests synthetic candidate/decision correlation; actual identity enforcement, integrated queue recovery and persistence remain untested. |
