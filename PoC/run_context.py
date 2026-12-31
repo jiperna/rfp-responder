@@ -32,7 +32,7 @@ def main():
               'ordered_operations': ops == ['primary', 'supporting', 'synthesize', 'adversarial-check', 'synthetic-review', 'publish', 'Q1', 'Q2'],
               'one_check_two_members': ops.count('adversarial-check') == 1 and len(manifests) == 2,
               'same_baseline_different_manifests': len(manifests) == 2 and manifests[0]['baseline_ref'] == manifests[1]['baseline_ref'] and manifests[0] != manifests[1],
-              'exact_anchor_and_unclassified': len(manifests) == 2 and manifests[0]['fragments'][1]['anchor'] == 'annex.md#interfaces' and manifests[0]['unclassified'] == ['F-UNKNOWN']}
+              'exact_anchor_and_unclassified': len(manifests) == 2 and manifests[0]['fragments'][0]['anchor'] == 'annex.md#interfaces' and manifests[0]['unclassified'] == [] and manifests[0]['retained_unclassified'] == ['F-UNKNOWN']}
     report = {'probe': 'context-baseline-reuse', 'dagu_version': version, 'command': cmd, 'checks': checks,
               'verdict': 'PASS' if all(checks.values()) else 'FAIL',
               'scope': 'partial POC-04: synthetic model and review; no real human gate, cache persistence, impact workflow or foundation-consumer flow'}

@@ -20,10 +20,14 @@ class ContextTests(unittest.TestCase):
         with self.assertRaises(model.ContextError):
             model.select(self.fragments, 'Q1', ['missing'], [], 99)
         with self.assertRaises(model.ContextError):
-            model.select(self.fragments, 'Q1', ['F-ANNEX'], [], 11)
+            model.select(self.fragments, 'Q1', ['F-ANNEX'], [], 8)
         selected = model.select(self.fragments, 'Q1', ['F-ANNEX'], [], 12)
-        self.assertEqual(selected['fragments'], [{'id':'F-RFP','anchor':'rfp.md#scope'}, {'id':'F-ANNEX','anchor':'annex.md#interfaces'}, {'id':'F-UNKNOWN','anchor':'annex.md#unknown'}])
-        self.assertEqual(selected['unclassified'], ['F-UNKNOWN'])
+        self.assertEqual(selected['fragments'], [{'id':'F-ANNEX','anchor':'annex.md#interfaces'}, {'id':'F-RFP','anchor':'rfp.md#scope'}])
+        self.assertEqual(selected['unclassified'], [])
+        self.assertEqual(selected['retained_unclassified'], ['F-UNKNOWN'])
+        linked = model.select(self.fragments, 'Q1', ['F-UNKNOWN'], [], 12)
+        self.assertEqual(linked['fragments'][0], {'id': 'F-UNKNOWN', 'anchor': 'annex.md#unknown'})
+        self.assertEqual(linked['unclassified'], ['F-UNKNOWN'])
 
     def test_reviewed_baseline_reuse_and_evidence_invalidation(self):
         candidate = model.baseline_candidate(self.fragments)
@@ -44,4 +48,5 @@ class ContextTests(unittest.TestCase):
         first = model.select(self.fragments, 'Q1', ['F-ANNEX'], [], 12)
         second = model.select(self.fragments, 'Q2', [], [], 12)
         self.assertNotEqual(first, second)
-        self.assertEqual(first['fragments'][0], second['fragments'][0])
+        self.assertIn({'id': 'F-RFP', 'anchor': 'rfp.md#scope'}, first['fragments'])
+        self.assertIn({'id': 'F-RFP', 'anchor': 'rfp.md#scope'}, second['fragments'])

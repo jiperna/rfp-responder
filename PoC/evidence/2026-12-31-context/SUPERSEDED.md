@@ -1,0 +1,1 @@
+This historical run selected an unclassified fragment without an explicit link, contrary to specification §16.6 CT-03R. Its reported pass is invalid for that requirement. See the corrected subsequent run in `../2026-12-31-context-corrected/`.

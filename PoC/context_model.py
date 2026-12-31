@@ -28,11 +28,13 @@ def select(fragments, member, required_ids, tags, budget):
     by_id = {f['id']: f for f in fragments}
     if set(required_ids) - by_id.keys():
         raise ContextError('required exact link missing')
-    selected = [f for f in fragments if f['kind'] == 'primary' or f['id'] in required_ids or not f['tags'] or set(tags).intersection(f['tags'])]
+    selected = [by_id[fragment_id] for fragment_id in dict.fromkeys(required_ids)]
+    selected_ids = {f['id'] for f in selected}
+    selected.extend(f for f in fragments if f['id'] not in selected_ids and (f['kind'] == 'primary' or set(tags).intersection(f['tags'])))
     if sum(f['tokens'] for f in selected) > budget:
         raise ContextError('mandatory context exceeds budget')
     return {'member': member, 'fragments': [{'id': f['id'], 'anchor': f['anchor']} for f in selected],
-            'unclassified': [f['id'] for f in selected if not f['tags']], 'required': list(required_ids)}
+            'unclassified': [f['id'] for f in selected if not f['tags']], 'retained_unclassified': [f['id'] for f in fragments if not f['tags']], 'required': list(required_ids)}
 
 
 def baseline_candidate(fragments):
