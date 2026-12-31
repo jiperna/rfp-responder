@@ -1,0 +1,31 @@
+params:
+  - name: state_dir
+    required: true
+  - name: item_id
+    required: true
+steps:
+  - id: process_item
+    action: dag.run
+    with:
+      dag: poc-status-child
+      params:
+        state_dir: ${params.state_dir}
+        item_id: ${params.item_id}
+---
+name: poc-status-child
+labels: item=Q1
+params:
+  - name: state_dir
+    required: true
+  - name: item_id
+    required: true
+steps:
+  - id: synthetic_work
+    env:
+      STATE_DIR: ${params.state_dir}
+      ITEM_ID: ${params.item_id}
+      ROOT_ID: ${context.run.root_id}
+      CHILD_ID: ${context.run.id}
+    run: |
+      printf '%s\n%s\n%s\n' "$ROOT_ID" "$CHILD_ID" "$ITEM_ID" > "$STATE_DIR/child-identity"
+      sleep 8
