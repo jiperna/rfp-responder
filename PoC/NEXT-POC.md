@@ -24,9 +24,11 @@ This exploratory approach is closed as superseded, not passed. The agreed direct
 
 **Already observed:** a Dagu VM excluded a synthetic host-only file and denied an unlisted network destination. A Community server denied anonymous access but refused a viewer role without a license. The separate Dagu sandbox Codex sign-in has not yet been observed.
 
-- [ ] Agree the pilot authority path: trusted single operator with externally enforced agent isolation, or licensed Dagu roles and the required identity model.
+**Agreed boundary:** human review and decisions belong to the application; Dagu executes eligible work and re-queries readiness on authorised re-entry. Human-review items are not dispatched as Dagu gates. The implementation and enforcement of human identity and agent isolation remain to be designed and tested.
+
+- [ ] Define and test the human identity and authority implementation for the pilot; licensed Dagu roles are not the selected review decision path.
 - [ ] Complete the separate sandbox Codex sign-in without sharing credentials, then test the subscription-backed agent in the isolated Dagu VM.
-- [ ] Verify the agent cannot reach Dagu approval controls or mutate authoritative documents/ledger, while an attributable human can inspect and decide the exact candidate.
+- [ ] Verify the agent cannot use the application's human decision path or mutate authoritative documents/ledger, while an attributable human can inspect and decide the exact candidate; protect Dagu execution controls as applicable.
 - [ ] Exercise stale and duplicate human decisions and verify that denial is enforced outside prompts.
 - [ ] Record the actual Dagu version, license/role behavior, sandbox settings, credential exposure, limitations and any unresolved architecture choice.
 

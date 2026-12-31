@@ -29,7 +29,7 @@ flowchart TD
     Reviewer --> EDIT[Document editor / CLI]
     UI -->|Read and submit bounded human inputs| API[Shared application operations]
     EDIT --> API
-    UI -->|Explicit human decision or execution request| DAGU[Dagu controller]
+    UI -->|Explicit authorised execution request| DAGU[Dagu controller]
     DU --> DAGU
     DAGU -->|Bounded commands / typed results| API
     API --> CORE[Python domain modules]
@@ -149,7 +149,7 @@ Keep one derived list of active scopes requiring work, whether new, incompletely
 
 ## 5. Execution architecture
 
-Dagu controls the MVP Generate and Revise workflow families, approval workflows and shared single-task child. Learn is deferred. Intake registers and converts the RFP first; AI interprets its sections, questions and bid-local tags before supporting sources are mapped to exact fragments. Unclassified and ambiguous material remains available for review. A compact planning inventory covers every identified requirement with exact source refs and material conditions; completeness over identified IDs does not prove intake found all source requirements or that summaries preserve meaning. The initial business/technical solution and WP plan precede the first AI-03 feasibility assessment; detailed processing may later change assumptions, design and work packages. Delivery and commercial responsibilities remain distinct from solution design.
+Dagu controls the MVP Generate and Revise workflow families and shared single-task child; the application owns human review and decisions. Learn is deferred. Intake registers and converts the RFP first; AI interprets its sections, questions and bid-local tags before supporting sources are mapped to exact fragments. Unclassified and ambiguous material remains available for review. A compact planning inventory covers every identified requirement with exact source refs and material conditions; completeness over identified IDs does not prove intake found all source requirements or that summaries preserve meaning. The initial business/technical solution and WP plan precede the first AI-03 feasibility assessment; detailed processing may later change assumptions, design and work packages. Delivery and commercial responsibilities remain distinct from solution design.
 
 The reviewed initial solution and first-pass WP set precede Tier 1 AI-08 processing. Once all required Tier 1 units are current and reviewed and the relevant inputs are ready, delivery and cost scenarios can be produced even while Tier 2 units in the same section await them. Tier 2 units then use the existing answer/review loop; feedback may re-enter affected Tier 1 work and planning. Questions solely about company credentials or existing capabilities are identified in the existing plan and handed off for manual completion outside the responder, not dispatched to AI-08 or counted as answered. No second worklist or service is introduced.
 
@@ -175,7 +175,9 @@ flowchart TD
 
 The specification §5.2 walkthrough provides the detailed end-to-end diagram, review triggers, feedback handoffs and examples. The graph is conceptual, not deployable Dagu YAML. Each repeated child queries current readiness **inside** its iteration. The controller branches on typed output, not on model-generated commands or a one-time static array. The application computes eligibility/FIFO; Dagu decides when to call the query and dispatch, handles repeat bounds and invokes the child. At blocked-only state it yields instead of polling. An empty list requires final readiness checks. No-bid is a valid separately authorised terminal disposition.
 
-Use a separate asynchronous Dagu approval run (or tested equivalent) for nonblocking dependent review, so a synchronously waiting child cannot prevent the outer loop from advancing. This is a PoC hypothesis. The application persists approval request and blocker before Dagu enqueues; run identity is correlated and duplicate launches reconciled. A rejected gate may terminate its own workflow, so explicit decision/status reconciliation is required. Human-triggered Dagu re-entry is sufficient for MVP.
+Human review is owned by the application, not dispatched as a Dagu approval run. The application persists the exact candidate-bound request and blocker, presents it to the authorised reviewer, validates and records the decision, and updates readiness through the controlled business operations. Dagu continues independent eligible work or yields if none exists; after a decision an authorised human can trigger Dagu re-entry, which re-queries current readiness. The application does not autonomously dispatch. A Dagu attempt ending while review is pending does not complete the business item, and pending review prevents another execution for that ID. The admission mechanism and identifier hierarchy remain open for design and testing.
+
+The lifecycle has five logical stages: RFP intake/classification and review; solution and initial WP preparation/review; Tier 1 question context, answers and review; delivery/commercial scenarios and review; and Tier 2 question processing and review. They are readiness views over the existing domain state and single scope worklist, not five separate queues. Final reconciliation and export follow. Feedback may reopen affected earlier work without restarting unaffected work. Empty eligible work means yield, not stage completion; current required review dispositions and prerequisites determine the relevant gate.
 
 ### 5.1 Cross-boundary interfaces
 
@@ -234,7 +236,7 @@ Feedback enters the context of the existing task, with exact target/revision, re
 
 ## 7. Human operating model and feedback
 
-The MVP includes a **thin RFP web workspace** rather than requiring reviewers to navigate Dagu logs. Dagu UI remains for workflow operators and native approval gates if selected. Documents and CLI remain accessible.
+The MVP includes a **thin RFP web workspace** rather than requiring reviewers to navigate Dagu logs. Dagu UI remains for workflow operators; human decisions use the application review path. Documents and CLI remain accessible.
 
 | View | What humans do |
 |---|---|
@@ -255,11 +257,11 @@ These are capabilities, not a requirement for seven separate screens. The MVP us
 - **Submit feedback:** actor, target artifact/revision, observation, optional suspected class/severity/evidence; durable feedback ID and links to context/execution if available. A stale historical comment remains historical; it does not amend the latest answer.
 - **Stage correction:** exact base, proposed diff/content, material rationale; candidate digest, review requirements and impact preview. Direct editor/Git modifications follow the same import and validation contract.
 - **Review bundle:** save, resume or discard one local draft spanning wording, evidence, assumptions, design, delivery/WPs, estimates, dependencies and findings. An unsent draft does not mutate authoritative records, change readiness or dispatch Dagu. Submission validates the exact candidate, accepted base and manifest and records one immutable bundle with independent item dispositions, actor, authority and rationale as applicable. A stale draft is refused or explicitly rebased with reviewer confirmation. Partial acceptance does not satisfy complete-unit prerequisites or authorise pending/rejected dependencies; compatible unrelated dispositions may be retained under the normal review and publication rules.
-- **Decide:** request ID, exact candidate digest and relevant base, current review attempt, actor/authority, approve/reject/request-changes and rationale. Native Dagu gate response is not business publication. Record validated decision and separate publication receipt; reject stale or unauthorised attempts.
+- **Decide:** request ID, exact candidate digest and relevant base, current review attempt, actor/authority, approve/reject/request-changes and rationale. An application review decision is not itself a publication receipt. Record validated decision and separate publication receipt; reject stale or unauthorised attempts.
 - **Clarification:** preserve client document/mandate and authority; route as source change, not automatic accepted assumption.
 - **Start/resume/cancel:** explicit authorised human execution action via Dagu; the application checks controller admission and fencing. No background UI dispatcher.
 
-Use one decision path per pending gate: native Dagu approval with a link from workspace evidence, or tested human-initiated Dagu decision adapter. Phase 0 selects the interface; no competing approval store or buttons with different effects. Protect source and commercial data per viewer. A UI read must not execute a task.
+Use one application-owned decision path per pending review. Validate human identity, authority and exact candidate/base; record the decision and use the controlled writer for authorised publication. Dagu re-queries readiness after authorised re-entry; the application does not dispatch. Protect source and commercial data per viewer. A UI read must not execute a task.
 
 Post-MVP brainstorming remains an ephemeral, non-authoritative activity: only suggestions explicitly selected by the reviewer enter the normal review draft. It cannot itself create feedback, approve content or change business state.
 
@@ -295,13 +297,13 @@ Agent processes read authorised inputs and write staged candidate outputs only. 
 
 ## 10. Implementation and validation
 
-The companion specification contains 14 numbered PoC tests and 157 acceptance criteria, including RB-01–04 for multi-aspect review; it remains the authoritative test inventory. The PoC is planned, not executed: use synthetic document fixtures, actual Dagu, simulated AI outcomes for most paths, a few real subscription CLI calls, and injected faults. Capture executable definitions, pinned versions, run/attempt IDs, exact envelopes, manifests, approval/receipt refs, pass/fail and known limitations. Historical fixture/replay evidence does not establish current acceptance; adapt and rerun the companion suite before claiming coverage of the current specification.
+The companion specification contains 14 numbered PoC tests, 157 AC anchors and additional acceptance contracts including RB-01–04 and ST-01–07; it remains the authoritative test inventory. Earlier PoC probes are partial and must be adapted to the selected application-review boundary. Use synthetic fixtures, actual Dagu, simulated AI outcomes for most paths, a few real subscription CLI calls, and injected faults. Capture definitions, pinned versions, run/attempt IDs, envelopes, manifests, decision/receipt refs, pass/fail and limitations. Historical evidence does not establish current acceptance.
 
 | PoC focus | Evidence required |
 |---|---|
 | POC-01..03 | Dynamic nested repeated subworkflows, typed refs and branches, FIFO/reopened scopes, explicit convergence |
 | POC-04 | RFP-first mapping, reviewed section baseline reuse, conditional validation, exact reuse and indexed impact |
-| POC-05..06 | Detached nonblocking approval, rejection/revision, durable correlation and re-entry |
+| POC-05..06 | Application-held nonblocking review, rejection/revision, durable decision and Dagu re-entry |
 | POC-07..08 | Retry/recovery, controller fence and terminal no-bid |
 | POC-10 | Actual Claude Code subscription/session/config/usage behaviour; POC-09 learning replay is deferred |
 | POC-11..12 | Human authority, observable execution, late clarification and commercial eligibility |
@@ -315,9 +317,9 @@ The earlier Meridian walkthrough and fixed-price undefined transformation case a
 
 | Decision | Treatment |
 |---|---|
-| Exact Dagu release and loop/output/approval syntax | Pin a release and test actual behaviour |
+| Exact Dagu release and loop/output syntax | Pin a release and test actual behaviour |
 | Native Claude harness vs thin CLI adapter | Prefer smallest supported one-call approach with controlled context and structured output; prove subscription use |
-| Native gate link vs integrated decision adapter | Select one human decision path after PoC |
+| Application-owned review and decision path | Validate identity, exact binding, protected records and authorised Dagu re-entry |
 | Publication journal/pointer/index mechanics | Validate fault recovery, coherent backup and authority enforcement |
 | Web framework and exact layouts | FastAPI/server-rendered HTML/HTMX as replaceable defaults; simple review forms/views first |
 | Token/model budgets, permission and retention policy | Set against real pilot, provider and organisation constraints |

@@ -20,6 +20,8 @@ The candidate is a tested PoC, not an approved production implementation. These 
 
 ### Detached review and duplicate launches
 
+These are historical probes of an earlier candidate. The selected design holds human review and decisions in the application and does not launch a Dagu review run. The new boundary and the single-instance rule remain to be tested.
+
 A native enqueued review waited while independent parent work continued. Synthetic approve, reject and push-back operations produced the observed Dagu states. A crash after saving a request but before enqueue was recoverable in the fixture; after enqueue but before correlation, retrying the *same* parent run reused its stored output and left one review run.
 
 Two different parent runs enqueuing the same request produced two waiting review runs. Separately, `dagu enqueue --run-id` rejected a second use of an explicit run ID and preserved the original waiting run, including when the second request had different parameters. This is a promising primitive, not a complete reconciliation protocol: an existing run must be matched to the exact candidate and base, and crash/concurrency behavior must be tested. See [duplicate enqueue evidence](evidence/2026-12-31-dagu-final/enqueue-duplicate/report.json) and [explicit-ID evidence](evidence/2026-12-31-dagu-final/enqueue-id/report.json).
