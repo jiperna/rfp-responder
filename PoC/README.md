@@ -53,4 +53,6 @@ The sandbox boundary probe uses a pinned synthetic `node:26` image, an empty net
 
 `python3 PoC/run_repeat_child_status.py --dagu /path/to/dagu` observes API discovery of earlier and current iterations and an explicit retry after synthetic child failure. It uses an isolated unauthenticated loopback test server. An abrupt controller crash and distributed or production recovery are not covered.
 
+`python3 PoC/run_auto_wake.py --dagu /path/to/dagu` tests a synthetic ready pool with a local authenticated webhook, one-slot Dagu queue, sleep-transition barrier and connection-refusal retry. `python3 PoC/run_wake_hold.py --dagu /path/to/dagu` tests a self-held step and later release of the same run. Both need local Unix socket access; the webhook fixture also starts an isolated loopback server and scheduler. They are experiments, not production wake or failure-recovery implementations.
+
 `python3 PoC/run_codex_sandbox.py --dagu /path/to/dagu --dagu-home /path/to/dedicated/home` runs one synthetic Codex task in a Dagu VM. It requires the separate sandbox sign-in and consumes the associated allowance. The observed trace reported `read-only` mode; this is not a full security test. Sanitized results are recorded in [the evidence](evidence/2027-01-01-codex-sandbox/report.json); raw logs and sandbox credentials must not be committed.

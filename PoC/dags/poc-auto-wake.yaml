@@ -1,0 +1,73 @@
+queue: shared
+params:
+  - name: fixture
+    required: true
+  - name: helper
+    required: true
+steps:
+  - id: begin
+    env:
+      FIXTURE: ${params.fixture}
+      HELPER: ${params.helper}
+      RUN_ID: ${context.run.id}
+    run: python3 "$HELPER" begin "$FIXTURE" "$RUN_ID"
+  - id: iteration
+    depends: begin
+    action: dag.run
+    with:
+      dag: poc-wake-iteration
+      params:
+        fixture: ${params.fixture}
+        helper: ${params.helper}
+    output: ITERATION
+    repeat_policy:
+      repeat: until
+      condition: "${ITERATION.status}:${ITERATION.outputValues.done}"
+      expected: "re:^(failed|aborted|rejected|partially_succeeded):.*$|^succeeded:true$"
+      interval_sec: 1
+      limit: 20
+      on_limit: fail
+  - id: guard
+    depends: iteration
+    env:
+      CHILD_STATUS: ${ITERATION.status}
+      CHILD_DONE: ${ITERATION.outputValues.done}
+    run: test "$CHILD_STATUS" = succeeded && test "$CHILD_DONE" = true
+  - id: finish
+    depends: guard
+    env:
+      FIXTURE: ${params.fixture}
+      HELPER: ${params.helper}
+      RUN_ID: ${context.run.id}
+    run: python3 "$HELPER" finish "$FIXTURE" "$RUN_ID"
+---
+name: poc-wake-iteration
+params:
+  - name: fixture
+    required: true
+  - name: helper
+    required: true
+outputs:
+  done: ${steps.query.outputs.done}
+steps:
+  - id: query
+    env:
+      FIXTURE: ${params.fixture}
+      HELPER: ${params.helper}
+      ROOT_ID: ${context.run.root_id}
+    run: python3 "$HELPER" query "$FIXTURE" "$ROOT_ID"
+    outputs:
+      - name: route
+      - name: item
+      - name: done
+  - id: work
+    depends: query
+    preconditions:
+      - condition: ${steps.query.outputs.route}
+        expected: work
+    env:
+      FIXTURE: ${params.fixture}
+      HELPER: ${params.helper}
+      ROOT_ID: ${context.run.root_id}
+      ITEM: ${steps.query.outputs.item}
+    run: python3 "$HELPER" work "$FIXTURE" "$ROOT_ID" "$ITEM"

@@ -20,12 +20,18 @@ These are the focused Dagu-specific checks identified for the current PoC. Use s
 
 **Limits:** This is one synthetic task, not a full security or quota test. Dagu's sign-in help states the sandbox sign-in is accessible to agents and other programs of that sandbox while the command runs. The sandbox CLI version differs from the earlier host CLI. Claude-specific behavior, actual human authority, role separation and complete access enforcement remain unproven.
 
-## 3. Automatic wake-up when work becomes ready — PENDING
+## 3. Automatic wake-up when work becomes ready — COMPLETE for tested scope
 
 **Goal:** Continue without a separate human start action when ready work appears after the controller has no eligible work. Work enters the ready pool independently of Dagu's running state; the proposed sleep and wake checks coordinate Dagu state and the pool through a shared mutex. The application records human decisions, while Dagu remains responsible for choosing and executing work.
 
-- [ ] Test the available Dagu binding for automatic re-entry, including a webhook-started new controller and whether a waiting run can be resumed where applicable; record actual behavior and requirements.
-- [ ] With a minimal synthetic fixture, exercise work arriving while Dagu is asleep, while it is running, and around the empty-pool/sleep transition. Verify that ready work is not missed and that the observed behavior does not start conflicting controllers.
-- [ ] Record failure or ambiguity of wake-up delivery and any remaining recovery or integration decisions. Do not treat this probe as a full application implementation.
+- [x] Test the available Dagu binding for automatic re-entry, including a webhook-started new controller and whether a waiting run can be resumed where applicable; record actual behavior and requirements.
+- [x] With a minimal synthetic fixture, exercise work arriving while Dagu is asleep, starting, running, and around the empty-pool/sleep transition. Verify that ready work is not missed and that the observed behavior does not start conflicting controllers.
+- [x] Record failure or ambiguity of wake-up delivery and remaining recovery or integration decisions. Do not treat this probe as a full application implementation.
+
+**Result:** An authenticated Dagu webhook queued a controller for work arriving while asleep. Work added while the controller was starting or running was consumed by that controller without another wake. Work added during the sleep transition caused a successor to be queued; the one-slot Dagu queue started it only after the prior run finished. All five synthetic items ran once, and retrying an already accepted explicit run ID returned 409. A simulated connection refusal left an item ready; the test harness retried the webhook and Dagu processed it. See [webhook evidence](evidence/2027-01-01-dagu-wake/webhook.json).
+
+A separate Dagu run held its own next step, entered `waiting` and resumed the same run after release. Releasing after the hold was set but before the run entered `waiting` also worked. See [hold/release evidence](evidence/2027-01-01-dagu-wake/hold.json).
+
+**Limits:** The webhook fixture uses a synthetic SQLite serialization mechanism and one-slot Dagu queue; it queues a successor during `stopping` and is a tested candidate, not an agreed production binding. The fixture's retry after connection refusal was performed by the test harness. An accepted webhook with a lost response, application or controller crash, repeated hold/sleep cycles, real review integration and bypass through direct starts were not proven safe by this test. Earlier tests show that direct Dagu starts can bypass the one-slot queue. Choosing the binding and implementing/recovering the coordination remain design and integration work.
 
 Application identity/admission, human authority and failed-instance recovery questions are tracked in [R14–R16](../reviews/RFP-specification-review-v030.md).

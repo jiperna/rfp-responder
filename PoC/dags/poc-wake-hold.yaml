@@ -1,0 +1,20 @@
+params:
+  - name: state_dir
+    required: true
+  - name: dagu
+    required: true
+steps:
+  - id: hold_next
+    env:
+      STATE_DIR: ${params.state_dir}
+      DAGU_BIN: ${params.dagu}
+      RUN_ID: ${context.run.id}
+    run: |
+      "$DAGU_BIN" hold --run-id "$RUN_ID" --step wake poc-wake-hold
+      printf 'held\n' > "$STATE_DIR/held"
+      sleep 3
+  - id: wake
+    depends: hold_next
+    env:
+      STATE_DIR: ${params.state_dir}
+    run: printf 'resumed\n' >> "$STATE_DIR/resumed"
