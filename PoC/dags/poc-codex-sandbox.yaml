@@ -1,6 +1,8 @@
 params:
   - name: workspace
     required: true
+  - name: result
+    required: true
 steps:
   - id: sandboxed_codex
     working_dir: ${params.workspace}
@@ -23,3 +25,10 @@ steps:
           items: {type: string}
       required: [task_id, requirement, unknowns]
       additionalProperties: false
+    output: RESULT
+  - id: capture
+    depends: sandboxed_codex
+    run: printf '%s\n' "$AGENT_RESULT" > "$RESULT_PATH"
+    env:
+      AGENT_RESULT: ${RESULT}
+      RESULT_PATH: ${params.result}

@@ -46,7 +46,9 @@ These are boundary probes, not proof of a protected production ledger, concurren
 
 At the user's direction, the PoC tested Codex as a subscription-backed alternative to the specification's Claude-specific runtime. Both a thin `codex exec` adapter and Dagu `harness.run` returned structured synthetic results. Separate adapter sessions and available usage were recorded. This does not establish Claude behavior, native skill isolation, real quota handling or the product's final runtime choice.
 
-A Dagu VM hid a synthetic host-only file and refused an unlisted network connection. The test did not run Codex inside that VM. Dagu Community denied anonymous access but refused creation of a viewer role without a license; `agent.run` rejected Codex without a model connection. The host Codex login is not the VM's separate sandbox sign-in. Real human identity, role separation and complete authority isolation remain open.
+A Dagu VM hid a synthetic host-only file and refused an unlisted network connection. After a separate sandbox sign-in, Dagu 2.32.1 ran one structured Codex task inside the VM. Its trace reported Codex CLI 0.180.0, `gpt-6.1-terra`, `read-only` mode and 2,564 tokens used; this differs from the earlier host CLI version. See [sanitized evidence](evidence/2027-01-01-codex-sandbox/report.json). Dagu's sign-in help says the sandbox credential is accessible to agents and other programs of that sandbox while the command runs; this is not credential isolation from the agent.
+
+Dagu Community denied anonymous access but refused creation of a viewer role without a license; `agent.run` rejected Codex without a model connection. The host Codex login and VM sign-in are separate. One synthetic task does not prove complete access isolation, actual quota handling, Claude behavior or production authorization. Human identity and authority remain application design and validation work.
 
 ## Evidence and reproduction
 
