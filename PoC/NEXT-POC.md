@@ -1,6 +1,6 @@
 # Remaining focused Dagu PoC checks
 
-These are the two focused Dagu-specific checks identified for the current PoC. Use synthetic data, retain actual outcomes and limitations, and do not interpret a passing probe as complete product acceptance. Earlier observations and links to their evidence remain in [DAGU-ASSESSMENT.md](DAGU-ASSESSMENT.md).
+These are the focused Dagu-specific checks identified for the current PoC. Use synthetic data, retain actual outcomes and limitations, and do not interpret a passing probe as complete product acceptance. Earlier observations and links to their evidence remain in [DAGU-ASSESSMENT.md](DAGU-ASSESSMENT.md).
 
 ## 1. Repeated child-workflow status and retry — COMPLETE for tested scope
 
@@ -19,5 +19,13 @@ These are the two focused Dagu-specific checks identified for the current PoC. U
 - [x] Record Dagu/Codex versions, sandbox configuration, outcome, available usage and runtime or credential-exposure limitations.
 
 **Limits:** This is one synthetic task, not a full security or quota test. Dagu's sign-in help states the sandbox sign-in is accessible to agents and other programs of that sandbox while the command runs. The sandbox CLI version differs from the earlier host CLI. Claude-specific behavior, actual human authority, role separation and complete access enforcement remain unproven.
+
+## 3. Automatic wake-up when work becomes ready — PENDING
+
+**Goal:** Continue without a separate human start action when ready work appears after the controller has no eligible work. Work enters the ready pool independently of Dagu's running state; the proposed sleep and wake checks coordinate Dagu state and the pool through a shared mutex. The application records human decisions, while Dagu remains responsible for choosing and executing work.
+
+- [ ] Test the available Dagu binding for automatic re-entry, including a webhook-started new controller and whether a waiting run can be resumed where applicable; record actual behavior and requirements.
+- [ ] With a minimal synthetic fixture, exercise work arriving while Dagu is asleep, while it is running, and around the empty-pool/sleep transition. Verify that ready work is not missed and that the observed behavior does not start conflicting controllers.
+- [ ] Record failure or ambiguity of wake-up delivery and any remaining recovery or integration decisions. Do not treat this probe as a full application implementation.
 
 Application identity/admission, human authority and failed-instance recovery questions are tracked in [R14–R16](../reviews/RFP-specification-review-v030.md).
