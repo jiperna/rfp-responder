@@ -49,6 +49,8 @@ The sandbox boundary probe uses a pinned synthetic `node:26` image, an empty net
 
 `python3 PoC/run_item_status.py --dagu /path/to/dagu` checks Dagu status by run ID and labelled history for running/queued synthetic items, including case-folded labels and final statuses. It needs local Unix socket access; it does not prove complete listing across pagination, retention, worker failures or application review state.
 
-`python3 PoC/run_child_status.py --dagu /path/to/dagu` observes child discovery in CLI history, recursive text and status-by-IDs. `python3 PoC/run_child_status_api.py --dagu /path/to/dagu` tests the read-only API for direct and two-level nested children against an isolated, unauthenticated loopback-only server. Both use synthetic data; real deployment auth, repeated children and interrupted-run consistency remain untested.
+`python3 PoC/run_child_status.py --dagu /path/to/dagu` observes child discovery in CLI history, recursive text and status-by-IDs. `python3 PoC/run_child_status_api.py --dagu /path/to/dagu` tests the read-only API for direct and two-level nested children against an isolated, unauthenticated loopback-only server. Both use synthetic data; neither covers real deployment auth, repeated children or interrupted-run consistency.
+
+`python3 PoC/run_repeat_child_status.py --dagu /path/to/dagu` observes API discovery of earlier and current iterations and an explicit retry after synthetic child failure. It uses an isolated unauthenticated loopback test server. An abrupt controller crash and distributed or production recovery are not covered.
 
 `dags/poc-codex-sandbox.yaml` is a validated but **not yet executed** sandboxed Codex probe; it needs the separate Dagu sandbox sign-in. Its `--sandbox read-only` setting is intended to suppress Dagu’s automatic permission-bypass option, but actual flags and behavior must be observed before treating it as evidence.

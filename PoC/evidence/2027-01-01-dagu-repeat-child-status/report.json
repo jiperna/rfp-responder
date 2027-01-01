@@ -1,0 +1,850 @@
+{
+  "probe": "repeated-nested-child-status",
+  "dagu_version": "2.32.1",
+  "scope": "Isolated unauthenticated loopback test server; one repeated root-to-iteration-to-item flow and one explicit retry after a synthetic child failure. Not process crash, network partition, distributed workers, application admission or human review.",
+  "checks": {
+    "normal_previous_Q1_found": true,
+    "normal_active_Q2_found": true,
+    "normal_both_completed": true,
+    "fault_injected": true,
+    "failed_Q2_found": true,
+    "retry_active_Q2_found": true,
+    "retry_completed": true,
+    "old_failed_child_queryable_after_retry": true
+  },
+  "active_identity": {
+    "item": "Q2",
+    "root": "normal",
+    "child": "7HWm2AcmEk6kqLukNUCSytCoi6xzo8kuKfPYdyiFKZXG",
+    "attempt": "fc5445296371"
+  },
+  "failed_identity": {
+    "item": "Q2",
+    "root": "fault",
+    "child": "7zzcEYUPpkqtZaFZyejVzn42bRKTRVdyRCRN3n9Nbuwn",
+    "attempt": "6f0930c383ac"
+  },
+  "retry_identity": {
+    "item": "Q2",
+    "root": "fault",
+    "child": "GFUQuipifshNnNvGYLBoqeEWdcNwJuvugbazyM7LmAwF",
+    "attempt": "1f1326bd0e39"
+  },
+  "findings": {
+    "old_failed_child_in_live_listing": false,
+    "old_failed_child_in_final_listing": false,
+    "old_failed_child_detail_during_retry": {
+      "dagRunDetails": {
+        "artifactsAvailable": false,
+        "attemptId": "6f0930c383ac",
+        "autoRetryCount": 0,
+        "dagRunId": "7zzcEYUPpkqtZaFZyejVzn42bRKTRVdyRCRN3n9Nbuwn",
+        "finishedAt": "2027-01-01T13:18:53.237+01:00",
+        "labels": null,
+        "log": "/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/home/logs/7zzcEYUPpkqtZaFZyejVzn42bRKTRVdyRCRN3n9Nbuwn.log",
+        "modelUsage": {},
+        "name": "poc-status-item",
+        "nodes": [
+          {
+            "doneCount": 1,
+            "error": "exit status 42",
+            "failureId": "6f0930c383ac.1",
+            "finishedAt": "2027-01-01T13:18:53.237+01:00",
+            "retryCount": 0,
+            "retryRefusal": "A step of this child run cannot be changed on its own.",
+            "startedAt": "2027-01-01T13:18:46.179+01:00",
+            "status": 2,
+            "statusLabel": "failed",
+            "stderr": "/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/home/logs/run_20270101_121846Z_6f0930c383ac/work.20270101.131846.179.7zzcEYUP.err",
+            "stdout": "/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/home/logs/run_20270101_121846Z_6f0930c383ac/work.20270101.131846.179.7zzcEYUP.out",
+            "step": {
+              "commands": [
+                {
+                  "args": [
+                    "/Users/jiperna/Projects/rfp-responder/PoC/repeat_status_step.py",
+                    "work",
+                    "/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/fault",
+                    "Q2",
+                    "fail-once",
+                    "fault",
+                    "7zzcEYUPpkqtZaFZyejVzn42bRKTRVdyRCRN3n9Nbuwn",
+                    "6f0930c383ac"
+                  ],
+                  "command": "python3"
+                }
+              ],
+              "id": "work",
+              "name": "work",
+              "preconditions": []
+            },
+            "subRuns": [],
+            "subRunsRepeated": []
+          }
+        ],
+        "params": "state_dir=/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/fault helper=/Users/jiperna/Projects/rfp-responder/PoC/repeat_status_step.py fault=fail-once item_id=Q2",
+        "parentDAGRunId": "4HfRmejQCsgMRpvixKaXaZn3yWQTN2QWUP575G1BDMhr",
+        "parentDAGRunName": "poc-status-iteration",
+        "preconditions": [],
+        "rootDAGRunId": "fault",
+        "rootDAGRunName": "poc-repeat-status",
+        "startedAt": "2027-01-01T13:18:46.143+01:00",
+        "status": 2,
+        "statusLabel": "failed",
+        "tags": null,
+        "triggerType": "subdag",
+        "workerId": "local"
+      }
+    },
+    "old_failed_child_detail_after_retry": {
+      "dagRunDetails": {
+        "artifactsAvailable": false,
+        "attemptId": "6f0930c383ac",
+        "autoRetryCount": 0,
+        "dagRunId": "7zzcEYUPpkqtZaFZyejVzn42bRKTRVdyRCRN3n9Nbuwn",
+        "finishedAt": "2027-01-01T13:18:53.237+01:00",
+        "labels": null,
+        "log": "/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/home/logs/7zzcEYUPpkqtZaFZyejVzn42bRKTRVdyRCRN3n9Nbuwn.log",
+        "modelUsage": {},
+        "name": "poc-status-item",
+        "nodes": [
+          {
+            "doneCount": 1,
+            "error": "exit status 42",
+            "failureId": "6f0930c383ac.1",
+            "finishedAt": "2027-01-01T13:18:53.237+01:00",
+            "retryCount": 0,
+            "startedAt": "2027-01-01T13:18:46.179+01:00",
+            "status": 2,
+            "statusLabel": "failed",
+            "stderr": "/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/home/logs/run_20270101_121846Z_6f0930c383ac/work.20270101.131846.179.7zzcEYUP.err",
+            "stdout": "/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/home/logs/run_20270101_121846Z_6f0930c383ac/work.20270101.131846.179.7zzcEYUP.out",
+            "step": {
+              "commands": [
+                {
+                  "args": [
+                    "/Users/jiperna/Projects/rfp-responder/PoC/repeat_status_step.py",
+                    "work",
+                    "/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/fault",
+                    "Q2",
+                    "fail-once",
+                    "fault",
+                    "7zzcEYUPpkqtZaFZyejVzn42bRKTRVdyRCRN3n9Nbuwn",
+                    "6f0930c383ac"
+                  ],
+                  "command": "python3"
+                }
+              ],
+              "id": "work",
+              "name": "work",
+              "preconditions": []
+            },
+            "subRuns": [],
+            "subRunsRepeated": []
+          }
+        ],
+        "params": "state_dir=/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/fault helper=/Users/jiperna/Projects/rfp-responder/PoC/repeat_status_step.py fault=fail-once item_id=Q2",
+        "parentDAGRunId": "4HfRmejQCsgMRpvixKaXaZn3yWQTN2QWUP575G1BDMhr",
+        "parentDAGRunName": "poc-status-iteration",
+        "preconditions": [],
+        "rootDAGRunId": "fault",
+        "rootDAGRunName": "poc-repeat-status",
+        "startedAt": "2027-01-01T13:18:46.143+01:00",
+        "status": 2,
+        "statusLabel": "failed",
+        "tags": null,
+        "triggerType": "subdag",
+        "workerId": "local"
+      }
+    }
+  },
+  "snapshots": {
+    "normal_live": {
+      "iterations": [
+        {
+          "dagName": "poc-status-iteration",
+          "dagRunId": "4WshQyPjBZkNkadvyn7DtZfugWjqTpGiqThHnX8D3z9j",
+          "finishedAt": "",
+          "params": "fault=\"none\" helper=\"/Users/jiperna/Projects/rfp-responder/PoC/repeat_status_step.py\" state_dir=\"/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/normal\"",
+          "startedAt": "2027-01-01T13:18:35.177+01:00",
+          "status": 1,
+          "statusLabel": "running"
+        },
+        {
+          "dagName": "poc-status-iteration",
+          "dagRunId": "4yjrsxxDgQmK5LiPmLXkgaaY9yyei25cw2s7uD7nbwXh",
+          "finishedAt": "2027-01-01T13:18:34.094+01:00",
+          "params": "fault=\"none\" helper=\"/Users/jiperna/Projects/rfp-responder/PoC/repeat_status_step.py\" state_dir=\"/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/normal\"",
+          "startedAt": "2027-01-01T13:18:31.865+01:00",
+          "status": 4,
+          "statusLabel": "succeeded"
+        }
+      ],
+      "items": [
+        {
+          "iteration_id": "4WshQyPjBZkNkadvyn7DtZfugWjqTpGiqThHnX8D3z9j",
+          "dagName": "poc-status-item",
+          "dagRunId": "7HWm2AcmEk6kqLukNUCSytCoi6xzo8kuKfPYdyiFKZXG",
+          "finishedAt": "",
+          "params": "fault=\"none\" helper=\"/Users/jiperna/Projects/rfp-responder/PoC/repeat_status_step.py\" item_id=\"Q2\" state_dir=\"/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/normal\"",
+          "startedAt": "2027-01-01T13:18:35.302+01:00",
+          "status": 1,
+          "statusLabel": "running"
+        },
+        {
+          "iteration_id": "4yjrsxxDgQmK5LiPmLXkgaaY9yyei25cw2s7uD7nbwXh",
+          "dagName": "poc-status-item",
+          "dagRunId": "3LjTFqW1f1xgV1zT3CJW6aSiRFptjhwaEirRXAdkzQHT",
+          "finishedAt": "2027-01-01T13:18:34.070+01:00",
+          "params": "fault=\"none\" helper=\"/Users/jiperna/Projects/rfp-responder/PoC/repeat_status_step.py\" item_id=\"Q1\" state_dir=\"/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/normal\"",
+          "startedAt": "2027-01-01T13:18:31.980+01:00",
+          "status": 4,
+          "statusLabel": "succeeded"
+        }
+      ]
+    },
+    "normal_completed": {
+      "iterations": [
+        {
+          "dagName": "poc-status-iteration",
+          "dagRunId": "4WshQyPjBZkNkadvyn7DtZfugWjqTpGiqThHnX8D3z9j",
+          "finishedAt": "2027-01-01T13:18:42.429+01:00",
+          "params": "fault=\"none\" helper=\"/Users/jiperna/Projects/rfp-responder/PoC/repeat_status_step.py\" state_dir=\"/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/normal\"",
+          "startedAt": "2027-01-01T13:18:35.177+01:00",
+          "status": 4,
+          "statusLabel": "succeeded"
+        },
+        {
+          "dagName": "poc-status-iteration",
+          "dagRunId": "4yjrsxxDgQmK5LiPmLXkgaaY9yyei25cw2s7uD7nbwXh",
+          "finishedAt": "2027-01-01T13:18:34.094+01:00",
+          "params": "fault=\"none\" helper=\"/Users/jiperna/Projects/rfp-responder/PoC/repeat_status_step.py\" state_dir=\"/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/normal\"",
+          "startedAt": "2027-01-01T13:18:31.865+01:00",
+          "status": 4,
+          "statusLabel": "succeeded"
+        }
+      ],
+      "items": [
+        {
+          "iteration_id": "4WshQyPjBZkNkadvyn7DtZfugWjqTpGiqThHnX8D3z9j",
+          "dagName": "poc-status-item",
+          "dagRunId": "7HWm2AcmEk6kqLukNUCSytCoi6xzo8kuKfPYdyiFKZXG",
+          "finishedAt": "2027-01-01T13:18:42.403+01:00",
+          "params": "fault=\"none\" helper=\"/Users/jiperna/Projects/rfp-responder/PoC/repeat_status_step.py\" item_id=\"Q2\" state_dir=\"/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/normal\"",
+          "startedAt": "2027-01-01T13:18:35.302+01:00",
+          "status": 4,
+          "statusLabel": "succeeded"
+        },
+        {
+          "iteration_id": "4yjrsxxDgQmK5LiPmLXkgaaY9yyei25cw2s7uD7nbwXh",
+          "dagName": "poc-status-item",
+          "dagRunId": "3LjTFqW1f1xgV1zT3CJW6aSiRFptjhwaEirRXAdkzQHT",
+          "finishedAt": "2027-01-01T13:18:34.070+01:00",
+          "params": "fault=\"none\" helper=\"/Users/jiperna/Projects/rfp-responder/PoC/repeat_status_step.py\" item_id=\"Q1\" state_dir=\"/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/normal\"",
+          "startedAt": "2027-01-01T13:18:31.980+01:00",
+          "status": 4,
+          "statusLabel": "succeeded"
+        }
+      ]
+    },
+    "fault_completed": {
+      "iterations": [
+        {
+          "dagName": "poc-status-iteration",
+          "dagRunId": "4HfRmejQCsgMRpvixKaXaZn3yWQTN2QWUP575G1BDMhr",
+          "finishedAt": "2027-01-01T13:18:53.261+01:00",
+          "params": "fault=\"fail-once\" helper=\"/Users/jiperna/Projects/rfp-responder/PoC/repeat_status_step.py\" state_dir=\"/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/fault\"",
+          "startedAt": "2027-01-01T13:18:46.013+01:00",
+          "status": 2,
+          "statusLabel": "failed"
+        },
+        {
+          "dagName": "poc-status-iteration",
+          "dagRunId": "FqpurNBiNG3eTqewWb4kinkyPhJfof7F6CqMLSnhQL4y",
+          "finishedAt": "2027-01-01T13:18:44.937+01:00",
+          "params": "fault=\"fail-once\" helper=\"/Users/jiperna/Projects/rfp-responder/PoC/repeat_status_step.py\" state_dir=\"/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/fault\"",
+          "startedAt": "2027-01-01T13:18:42.700+01:00",
+          "status": 4,
+          "statusLabel": "succeeded"
+        }
+      ],
+      "items": [
+        {
+          "iteration_id": "4HfRmejQCsgMRpvixKaXaZn3yWQTN2QWUP575G1BDMhr",
+          "dagName": "poc-status-item",
+          "dagRunId": "7zzcEYUPpkqtZaFZyejVzn42bRKTRVdyRCRN3n9Nbuwn",
+          "finishedAt": "2027-01-01T13:18:53.237+01:00",
+          "params": "fault=\"fail-once\" helper=\"/Users/jiperna/Projects/rfp-responder/PoC/repeat_status_step.py\" item_id=\"Q2\" state_dir=\"/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/fault\"",
+          "startedAt": "2027-01-01T13:18:46.143+01:00",
+          "status": 2,
+          "statusLabel": "failed"
+        },
+        {
+          "iteration_id": "FqpurNBiNG3eTqewWb4kinkyPhJfof7F6CqMLSnhQL4y",
+          "dagName": "poc-status-item",
+          "dagRunId": "GEMH9qHQr3j6eDJNUL8ykRouMUngNTorLzRQDLQfzuGd",
+          "finishedAt": "2027-01-01T13:18:44.917+01:00",
+          "params": "fault=\"fail-once\" helper=\"/Users/jiperna/Projects/rfp-responder/PoC/repeat_status_step.py\" item_id=\"Q1\" state_dir=\"/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/fault\"",
+          "startedAt": "2027-01-01T13:18:42.819+01:00",
+          "status": 4,
+          "statusLabel": "succeeded"
+        }
+      ]
+    },
+    "retry_live": {
+      "iterations": [
+        {
+          "dagName": "poc-status-iteration",
+          "dagRunId": "7SuKe4UVLsFENm4gF3FXqJHKEV1Yoc6creXYucT6Kfbs",
+          "finishedAt": "",
+          "params": "fault=\"fail-once\" helper=\"/Users/jiperna/Projects/rfp-responder/PoC/repeat_status_step.py\" state_dir=\"/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/fault\"",
+          "startedAt": "2027-01-01T13:18:54.564+01:00",
+          "status": 1,
+          "statusLabel": "running"
+        },
+        {
+          "dagName": "poc-status-iteration",
+          "dagRunId": "FqpurNBiNG3eTqewWb4kinkyPhJfof7F6CqMLSnhQL4y",
+          "finishedAt": "2027-01-01T13:18:53.499+01:00",
+          "params": "fault=\"fail-once\" helper=\"/Users/jiperna/Projects/rfp-responder/PoC/repeat_status_step.py\" state_dir=\"/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/fault\"",
+          "startedAt": "2027-01-01T13:18:53.471+01:00",
+          "status": 4,
+          "statusLabel": "succeeded"
+        }
+      ],
+      "items": [
+        {
+          "iteration_id": "7SuKe4UVLsFENm4gF3FXqJHKEV1Yoc6creXYucT6Kfbs",
+          "dagName": "poc-status-item",
+          "dagRunId": "GFUQuipifshNnNvGYLBoqeEWdcNwJuvugbazyM7LmAwF",
+          "finishedAt": "",
+          "params": "fault=\"fail-once\" helper=\"/Users/jiperna/Projects/rfp-responder/PoC/repeat_status_step.py\" item_id=\"Q2\" state_dir=\"/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/fault\"",
+          "startedAt": "2027-01-01T13:18:54.698+01:00",
+          "status": 1,
+          "statusLabel": "running"
+        },
+        {
+          "iteration_id": "FqpurNBiNG3eTqewWb4kinkyPhJfof7F6CqMLSnhQL4y",
+          "dagName": "poc-status-item",
+          "dagRunId": "GEMH9qHQr3j6eDJNUL8ykRouMUngNTorLzRQDLQfzuGd",
+          "finishedAt": "2027-01-01T13:18:44.917+01:00",
+          "params": "fault=\"fail-once\" helper=\"/Users/jiperna/Projects/rfp-responder/PoC/repeat_status_step.py\" item_id=\"Q1\" state_dir=\"/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/fault\"",
+          "startedAt": "2027-01-01T13:18:42.819+01:00",
+          "status": 4,
+          "statusLabel": "succeeded"
+        }
+      ]
+    },
+    "retry_completed": {
+      "iterations": [
+        {
+          "dagName": "poc-status-iteration",
+          "dagRunId": "7SuKe4UVLsFENm4gF3FXqJHKEV1Yoc6creXYucT6Kfbs",
+          "finishedAt": "2027-01-01T13:19:01.814+01:00",
+          "params": "fault=\"fail-once\" helper=\"/Users/jiperna/Projects/rfp-responder/PoC/repeat_status_step.py\" state_dir=\"/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/fault\"",
+          "startedAt": "2027-01-01T13:18:54.564+01:00",
+          "status": 4,
+          "statusLabel": "succeeded"
+        },
+        {
+          "dagName": "poc-status-iteration",
+          "dagRunId": "FqpurNBiNG3eTqewWb4kinkyPhJfof7F6CqMLSnhQL4y",
+          "finishedAt": "2027-01-01T13:18:53.499+01:00",
+          "params": "fault=\"fail-once\" helper=\"/Users/jiperna/Projects/rfp-responder/PoC/repeat_status_step.py\" state_dir=\"/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/fault\"",
+          "startedAt": "2027-01-01T13:18:53.471+01:00",
+          "status": 4,
+          "statusLabel": "succeeded"
+        }
+      ],
+      "items": [
+        {
+          "iteration_id": "7SuKe4UVLsFENm4gF3FXqJHKEV1Yoc6creXYucT6Kfbs",
+          "dagName": "poc-status-item",
+          "dagRunId": "GFUQuipifshNnNvGYLBoqeEWdcNwJuvugbazyM7LmAwF",
+          "finishedAt": "2027-01-01T13:19:01.787+01:00",
+          "params": "fault=\"fail-once\" helper=\"/Users/jiperna/Projects/rfp-responder/PoC/repeat_status_step.py\" item_id=\"Q2\" state_dir=\"/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/fault\"",
+          "startedAt": "2027-01-01T13:18:54.698+01:00",
+          "status": 4,
+          "statusLabel": "succeeded"
+        },
+        {
+          "iteration_id": "FqpurNBiNG3eTqewWb4kinkyPhJfof7F6CqMLSnhQL4y",
+          "dagName": "poc-status-item",
+          "dagRunId": "GEMH9qHQr3j6eDJNUL8ykRouMUngNTorLzRQDLQfzuGd",
+          "finishedAt": "2027-01-01T13:18:44.917+01:00",
+          "params": "fault=\"fail-once\" helper=\"/Users/jiperna/Projects/rfp-responder/PoC/repeat_status_step.py\" item_id=\"Q1\" state_dir=\"/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/fault\"",
+          "startedAt": "2027-01-01T13:18:42.819+01:00",
+          "status": 4,
+          "statusLabel": "succeeded"
+        }
+      ]
+    }
+  },
+  "observations": [
+    {
+      "query": "normal-live-iterations",
+      "path": "/dag-runs/poc-repeat-status/normal/sub-dag-runs",
+      "http": 200,
+      "data": {
+        "subRuns": [
+          {
+            "dagName": "poc-status-iteration",
+            "dagRunId": "4WshQyPjBZkNkadvyn7DtZfugWjqTpGiqThHnX8D3z9j",
+            "finishedAt": "",
+            "params": "fault=\"none\" helper=\"/Users/jiperna/Projects/rfp-responder/PoC/repeat_status_step.py\" state_dir=\"/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/normal\"",
+            "startedAt": "2027-01-01T13:18:35.177+01:00",
+            "status": 1,
+            "statusLabel": "running"
+          },
+          {
+            "dagName": "poc-status-iteration",
+            "dagRunId": "4yjrsxxDgQmK5LiPmLXkgaaY9yyei25cw2s7uD7nbwXh",
+            "finishedAt": "2027-01-01T13:18:34.094+01:00",
+            "params": "fault=\"none\" helper=\"/Users/jiperna/Projects/rfp-responder/PoC/repeat_status_step.py\" state_dir=\"/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/normal\"",
+            "startedAt": "2027-01-01T13:18:31.865+01:00",
+            "status": 4,
+            "statusLabel": "succeeded"
+          }
+        ]
+      }
+    },
+    {
+      "query": "normal-live-item",
+      "path": "/dag-runs/poc-repeat-status/normal/sub-dag-runs?parentSubDAGRunId=4WshQyPjBZkNkadvyn7DtZfugWjqTpGiqThHnX8D3z9j",
+      "http": 200,
+      "data": {
+        "subRuns": [
+          {
+            "dagName": "poc-status-item",
+            "dagRunId": "7HWm2AcmEk6kqLukNUCSytCoi6xzo8kuKfPYdyiFKZXG",
+            "finishedAt": "",
+            "params": "fault=\"none\" helper=\"/Users/jiperna/Projects/rfp-responder/PoC/repeat_status_step.py\" item_id=\"Q2\" state_dir=\"/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/normal\"",
+            "startedAt": "2027-01-01T13:18:35.302+01:00",
+            "status": 1,
+            "statusLabel": "running"
+          }
+        ]
+      }
+    },
+    {
+      "query": "normal-live-item",
+      "path": "/dag-runs/poc-repeat-status/normal/sub-dag-runs?parentSubDAGRunId=4yjrsxxDgQmK5LiPmLXkgaaY9yyei25cw2s7uD7nbwXh",
+      "http": 200,
+      "data": {
+        "subRuns": [
+          {
+            "dagName": "poc-status-item",
+            "dagRunId": "3LjTFqW1f1xgV1zT3CJW6aSiRFptjhwaEirRXAdkzQHT",
+            "finishedAt": "2027-01-01T13:18:34.070+01:00",
+            "params": "fault=\"none\" helper=\"/Users/jiperna/Projects/rfp-responder/PoC/repeat_status_step.py\" item_id=\"Q1\" state_dir=\"/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/normal\"",
+            "startedAt": "2027-01-01T13:18:31.980+01:00",
+            "status": 4,
+            "statusLabel": "succeeded"
+          }
+        ]
+      }
+    },
+    {
+      "query": "normal-exit",
+      "exit": 0,
+      "stdout": "Succeeded - 2027-01-01T13:18:31.795+01:00\n\ndag: poc-repeat-status (10.7s)\n\u251c\u2500log: /Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/home/logs/poc-repeat-status/dag-run_20270101_121831Z_normal/dag-run_20270101.131831.794.normal.log\n\u2502\n\u251c\u2500iteration (10.6s) [succeeded] \u00d72\n\u2502 \u251c\u2500stdout: /Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/home/logs/poc-repeat-status/dag-run_20270101_121831Z_normal/run_20270101_121831Z_0b54b60fdd63/iteration.20270101.131831.832.normal.out\n\u2502 \u2502   {\n\u2502 \u2502   \"name\": \"poc-status-iteration\",\n\u2502 \u2502   \"dagRunId\": \"4yjrsxxDgQmK5LiPmLXkgaaY9yyei25cw2s7uD7nbwXh\",\n\u2502 \u2502   \"params\":\n\u2502 \u2502   \"state_dir=/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-chil\n\u2502 \u2502   d-status-0077f488b4a1490199b4c3b506a7c3cc/normal\n\u2502 \u2502   helper=/Users/jiperna/Projects/rfp-responder/PoC/repeat_status_step.py\n\u2502 \u2502   fault=none\",\n\u2502 \u2502   \"outputs\": {},\n\u2502 \u2502   \"outputValues\": {\n\u2502 \u2502   \"done\": \"false\"\n\u2502 \u2502   },\n\u2502 \u2502   \"status\": \"succeeded\"\n\u2502 \u2502   }\n\u2502 \u2502   {\n\u2502 \u2502   \"name\": \"poc-status-iteration\",\n\u2502 \u2502   \"dagRunId\": \"4WshQyPjBZkNkadvyn7DtZfugWjqTpGiqThHnX8D3z9j\",\n\u2502 \u2502   \"params\":\n\u2502 \u2502   \"state_dir=/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-chil\n\u2502 \u2502   d-status-0077f488b4a1490199b4c3b506a7c3cc/normal\n\u2502 \u2502   helper=/Users/jiperna/Projects/rfp-responder/PoC/repeat_status_step.py\n\u2502 \u2502   fault=none\",\n\u2502 \u2502   \"outputs\": {},\n\u2502 \u2502   \"outputValues\": {\n\u2502 \u2502   \"done\": \"true\"\n\u2502 \u2502   },\n\u2502 \u2502   \"status\": \"succeeded\"\n\u2502 \u2502   }\n\u2502 \u2502\n\u2502 \u2514\u2500subdag: 4WshQyPjBZkNkadvyn7DtZfugWjqTpGiqThHnX8D3z9j [fault=\"none\" helper=\"/Users/jiperna/Projects/rfp-responder/PoC/repeat_status_step.py\" state_dir=\"/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/normal\"]\n\u2502 \n\u2514\u2500guard (34ms) [succeeded]\n  \u2514\u2500test \"$CHILD_STATUS\" = succeeded && test \"$CHILD_DONE\" = true\n\nResult: Succeeded\n\n",
+      "stderr": "time=2027-01-01T13:18:31.732+01:00 level=INFO msg=\"Executing root dag-run\" dag=poc-repeat-status run-id=normal params=\"state_dir=/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/normal helper=/Users/jiperna/Projects/rfp-responder/PoC/repeat_status_step.py fault=none\"\ntime=2027-01-01T13:18:31.832+01:00 level=INFO msg=\"DAG run started\" dag=poc-repeat-status run-id=normal worker-id=local attempt-id=0b54b60fdd63 params=\"[state_dir=/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/normal helper=/Users/jiperna/Projects/rfp-responder/PoC/repeat_status_step.py fault=none]\"\ntime=2027-01-01T13:18:31.832+01:00 level=INFO msg=\"Step started\" dag=poc-repeat-status run-id=normal worker-id=local attempt-id=0b54b60fdd63 step=iteration\ntime=2027-01-01T13:18:31.854+01:00 level=INFO msg=\"Executing sub DAG via injected sub-workflow runner\" dag=poc-repeat-status run-id=normal worker-id=local attempt-id=0b54b60fdd63 step=iteration sub-dag=poc-status-iteration sub-run-id=4yjrsxxDgQmK5LiPmLXkgaaY9yyei25cw2s7uD7nbwXh\ntime=2027-01-01T13:18:31.893+01:00 level=INFO msg=\"DAG run started\" dag=poc-repeat-status run-id=normal worker-id=local attempt-id=0b54b60fdd63 step=iteration sub-dag=poc-status-iteration sub-run-id=4yjrsxxDgQmK5LiPmLXkgaaY9yyei25cw2s7uD7nbwXh dag=poc-status-iteration run-id=4yjrsxxDgQmK5LiPmLXkgaaY9yyei25cw2s7uD7nbwXh worker-id=local root=poc-repeat-status:normal parent=poc-repeat-status:normal attempt-id=78f67fa6e545 params=\"[state_dir=/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/normal helper=/Users/jiperna/Projects/rfp-responder/PoC/repeat_status_step.py fault=none]\"\ntime=2027-01-01T13:18:31.893+01:00 level=INFO msg=\"Step started\" dag=poc-repeat-status run-id=normal worker-id=local attempt-id=0b54b60fdd63 step=iteration sub-dag=poc-status-iteration sub-run-id=4yjrsxxDgQmK5LiPmLXkgaaY9yyei25cw2s7uD7nbwXh dag=poc-status-iteration run-id=4yjrsxxDgQmK5LiPmLXkgaaY9yyei25cw2s7uD7nbwXh worker-id=local root=poc-repeat-status:normal parent=poc-repeat-status:normal attempt-id=78f67fa6e545 step=select\ntime=2027-01-01T13:18:31.954+01:00 level=INFO msg=\"Step started\" dag=poc-repeat-status run-id=normal worker-id=local attempt-id=0b54b60fdd63 step=iteration sub-dag=poc-status-iteration sub-run-id=4yjrsxxDgQmK5LiPmLXkgaaY9yyei25cw2s7uD7nbwXh dag=poc-status-iteration run-id=4yjrsxxDgQmK5LiPmLXkgaaY9yyei25cw2s7uD7nbwXh worker-id=local root=poc-repeat-status:normal parent=poc-repeat-status:normal attempt-id=78f67fa6e545 step=item\ntime=2027-01-01T13:18:31.969+01:00 level=INFO msg=\"Executing sub DAG via injected sub-workflow runner\" dag=poc-repeat-status run-id=normal worker-id=local attempt-id=0b54b60fdd63 step=iteration sub-dag=poc-status-iteration sub-run-id=4yjrsxxDgQmK5LiPmLXkgaaY9yyei25cw2s7uD7nbwXh dag=poc-status-iteration run-id=4yjrsxxDgQmK5LiPmLXkgaaY9yyei25cw2s7uD7nbwXh worker-id=local root=poc-repeat-status:normal parent=poc-repeat-status:normal attempt-id=78f67fa6e545 step=item sub-dag=poc-status-item sub-run-id=3LjTFqW1f1xgV1zT3CJW6aSiRFptjhwaEirRXAdkzQHT\ntime=2027-01-01T13:18:32.011+01:00 level=INFO msg=\"DAG run started\" dag=poc-repeat-status run-id=normal worker-id=local attempt-id=0b54b60fdd63 step=iteration sub-dag=poc-status-iteration sub-run-id=4yjrsxxDgQmK5LiPmLXkgaaY9yyei25cw2s7uD7nbwXh dag=poc-status-iteration run-id=4yjrsxxDgQmK5LiPmLXkgaaY9yyei25cw2s7uD7nbwXh worker-id=local root=poc-repeat-status:normal parent=poc-repeat-status:normal attempt-id=78f67fa6e545 step=item sub-dag=poc-status-item sub-run-id=3LjTFqW1f1xgV1zT3CJW6aSiRFptjhwaEirRXAdkzQHT dag=poc-status-item run-id=3LjTFqW1f1xgV1zT3CJW6aSiRFptjhwaEirRXAdkzQHT worker-id=local root=poc-repeat-status:normal parent=poc-status-iteration:4yjrsxxDgQmK5LiPmLXkgaaY9yyei25cw2s7uD7nbwXh attempt-id=a7bb6111d4d0 params=\"[state_dir=/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/normal helper=/Users/jiperna/Projects/rfp-responder/PoC/repeat_status_step.py fault=none item_id=Q1]\"\ntime=2027-01-01T13:18:32.011+01:00 level=INFO msg=\"Step started\" dag=poc-repeat-status run-id=normal worker-id=local attempt-id=0b54b60fdd63 step=iteration sub-dag=poc-status-iteration sub-run-id=4yjrsxxDgQmK5LiPmLXkgaaY9yyei25cw2s7uD7nbwXh dag=poc-status-iteration run-id=4yjrsxxDgQmK5LiPmLXkgaaY9yyei25cw2s7uD7nbwXh worker-id=local root=poc-repeat-status:normal parent=poc-repeat-status:normal attempt-id=78f67fa6e545 step=item sub-dag=poc-status-item sub-run-id=3LjTFqW1f1xgV1zT3CJW6aSiRFptjhwaEirRXAdkzQHT dag=poc-status-item run-id=3LjTFqW1f1xgV1zT3CJW6aSiRFptjhwaEirRXAdkzQHT worker-id=local root=poc-repeat-status:normal parent=poc-status-iteration:4yjrsxxDgQmK5LiPmLXkgaaY9yyei25cw2s7uD7nbwXh attempt-id=a7bb6111d4d0 step=work\ntime=2027-01-01T13:18:34.070+01:00 level=INFO msg=\"DAG run finished\" dag=poc-repeat-status run-id=normal worker-id=local attempt-id=0b54b60fdd63 step=iteration sub-dag=poc-status-iteration sub-run-id=4yjrsxxDgQmK5LiPmLXkgaaY9yyei25cw2s7uD7nbwXh dag=poc-status-iteration run-id=4yjrsxxDgQmK5LiPmLXkgaaY9yyei25cw2s7uD7nbwXh worker-id=local root=poc-repeat-status:normal parent=poc-repeat-status:normal attempt-id=78f67fa6e545 step=item sub-dag=poc-status-item sub-run-id=3LjTFqW1f1xgV1zT3CJW6aSiRFptjhwaEirRXAdkzQHT dag=poc-status-item run-id=3LjTFqW1f1xgV1zT3CJW6aSiRFptjhwaEirRXAdkzQHT worker-id=local root=poc-repeat-status:normal parent=poc-status-iteration:4yjrsxxDgQmK5LiPmLXkgaaY9yyei25cw2s7uD7nbwXh attempt-id=a7bb6111d4d0 status=succeeded started-at=2027-01-01T13:18:31.980+01:00 finished-at=2027-01-01T13:18:34.070+01:00\ntime=2027-01-01T13:18:34.090+01:00 level=INFO msg=\"Cleaning up temporary DAG file\" dag=poc-repeat-status run-id=normal worker-id=local attempt-id=0b54b60fdd63 step=iteration sub-dag=poc-status-iteration sub-run-id=4yjrsxxDgQmK5LiPmLXkgaaY9yyei25cw2s7uD7nbwXh dag=poc-status-iteration run-id=4yjrsxxDgQmK5LiPmLXkgaaY9yyei25cw2s7uD7nbwXh worker-id=local root=poc-repeat-status:normal parent=poc-repeat-status:normal attempt-id=78f67fa6e545 step=item file=/var/folders/23/_8320z6x0_3bzb6yx47n21vr0000gn/T/dagu/local-dags/poc-status-item-2630968147.yaml\ntime=2027-01-01T13:18:34.094+01:00 level=INFO msg=\"DAG run finished\" dag=poc-repeat-status run-id=normal worker-id=local attempt-id=0b54b60fdd63 step=iteration sub-dag=poc-status-iteration sub-run-id=4yjrsxxDgQmK5LiPmLXkgaaY9yyei25cw2s7uD7nbwXh dag=poc-status-iteration run-id=4yjrsxxDgQmK5LiPmLXkgaaY9yyei25cw2s7uD7nbwXh worker-id=local root=poc-repeat-status:normal parent=poc-repeat-status:normal attempt-id=78f67fa6e545 status=succeeded started-at=2027-01-01T13:18:31.865+01:00 finished-at=2027-01-01T13:18:34.094+01:00\ntime=2027-01-01T13:18:34.119+01:00 level=INFO msg=\"Cleaning up temporary DAG file\" dag=poc-repeat-status run-id=normal worker-id=local attempt-id=0b54b60fdd63 step=iteration file=/var/folders/23/_8320z6x0_3bzb6yx47n21vr0000gn/T/dagu/local-dags/poc-status-iteration-1326320799.yaml\ntime=2027-01-01T13:18:34.120+01:00 level=INFO msg=\"Step will be repeated\" dag=poc-repeat-status run-id=normal worker-id=local attempt-id=0b54b60fdd63 step=iteration interval=1s\ntime=2027-01-01T13:18:35.121+01:00 level=INFO msg=\"Repeating step\" dag=poc-repeat-status run-id=normal worker-id=local attempt-id=0b54b60fdd63 step=iteration\ntime=2027-01-01T13:18:35.152+01:00 level=INFO msg=\"Executing sub DAG via injected sub-workflow runner\" dag=poc-repeat-status run-id=normal worker-id=local attempt-id=0b54b60fdd63 step=iteration sub-dag=poc-status-iteration sub-run-id=4WshQyPjBZkNkadvyn7DtZfugWjqTpGiqThHnX8D3z9j\ntime=2027-01-01T13:18:35.204+01:00 level=INFO msg=\"DAG run started\" dag=poc-repeat-status run-id=normal worker-id=local attempt-id=0b54b60fdd63 step=iteration sub-dag=poc-status-iteration sub-run-id=4WshQyPjBZkNkadvyn7DtZfugWjqTpGiqThHnX8D3z9j dag=poc-status-iteration run-id=4WshQyPjBZkNkadvyn7DtZfugWjqTpGiqThHnX8D3z9j worker-id=local root=poc-repeat-status:normal parent=poc-repeat-status:normal attempt-id=21bebd96c222 params=\"[state_dir=/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/normal helper=/Users/jiperna/Projects/rfp-responder/PoC/repeat_status_step.py fault=none]\"\ntime=2027-01-01T13:18:35.205+01:00 level=INFO msg=\"Step started\" dag=poc-repeat-status run-id=normal worker-id=local attempt-id=0b54b60fdd63 step=iteration sub-dag=poc-status-iteration sub-run-id=4WshQyPjBZkNkadvyn7DtZfugWjqTpGiqThHnX8D3z9j dag=poc-status-iteration run-id=4WshQyPjBZkNkadvyn7DtZfugWjqTpGiqThHnX8D3z9j worker-id=local root=poc-repeat-status:normal parent=poc-repeat-status:normal attempt-id=21bebd96c222 step=select\ntime=2027-01-01T13:18:35.276+01:00 level=INFO msg=\"Step started\" dag=poc-repeat-status run-id=normal worker-id=local attempt-id=0b54b60fdd63 step=iteration sub-dag=poc-status-iteration sub-run-id=4WshQyPjBZkNkadvyn7DtZfugWjqTpGiqThHnX8D3z9j dag=poc-status-iteration run-id=4WshQyPjBZkNkadvyn7DtZfugWjqTpGiqThHnX8D3z9j worker-id=local root=poc-repeat-status:normal parent=poc-repeat-status:normal attempt-id=21bebd96c222 step=item\ntime=2027-01-01T13:18:35.292+01:00 level=INFO msg=\"Executing sub DAG via injected sub-workflow runner\" dag=poc-repeat-status run-id=normal worker-id=local attempt-id=0b54b60fdd63 step=iteration sub-dag=poc-status-iteration sub-run-id=4WshQyPjBZkNkadvyn7DtZfugWjqTpGiqThHnX8D3z9j dag=poc-status-iteration run-id=4WshQyPjBZkNkadvyn7DtZfugWjqTpGiqThHnX8D3z9j worker-id=local root=poc-repeat-status:normal parent=poc-repeat-status:normal attempt-id=21bebd96c222 step=item sub-dag=poc-status-item sub-run-id=7HWm2AcmEk6kqLukNUCSytCoi6xzo8kuKfPYdyiFKZXG\ntime=2027-01-01T13:18:35.336+01:00 level=INFO msg=\"DAG run started\" dag=poc-repeat-status run-id=normal worker-id=local attempt-id=0b54b60fdd63 step=iteration sub-dag=poc-status-iteration sub-run-id=4WshQyPjBZkNkadvyn7DtZfugWjqTpGiqThHnX8D3z9j dag=poc-status-iteration run-id=4WshQyPjBZkNkadvyn7DtZfugWjqTpGiqThHnX8D3z9j worker-id=local root=poc-repeat-status:normal parent=poc-repeat-status:normal attempt-id=21bebd96c222 step=item sub-dag=poc-status-item sub-run-id=7HWm2AcmEk6kqLukNUCSytCoi6xzo8kuKfPYdyiFKZXG dag=poc-status-item run-id=7HWm2AcmEk6kqLukNUCSytCoi6xzo8kuKfPYdyiFKZXG worker-id=local root=poc-repeat-status:normal parent=poc-status-iteration:4WshQyPjBZkNkadvyn7DtZfugWjqTpGiqThHnX8D3z9j attempt-id=fc5445296371 params=\"[state_dir=/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/normal helper=/Users/jiperna/Projects/rfp-responder/PoC/repeat_status_step.py fault=none item_id=Q2]\"\ntime=2027-01-01T13:18:35.336+01:00 level=INFO msg=\"Step started\" dag=poc-repeat-status run-id=normal worker-id=local attempt-id=0b54b60fdd63 step=iteration sub-dag=poc-status-iteration sub-run-id=4WshQyPjBZkNkadvyn7DtZfugWjqTpGiqThHnX8D3z9j dag=poc-status-iteration run-id=4WshQyPjBZkNkadvyn7DtZfugWjqTpGiqThHnX8D3z9j worker-id=local root=poc-repeat-status:normal parent=poc-repeat-status:normal attempt-id=21bebd96c222 step=item sub-dag=poc-status-item sub-run-id=7HWm2AcmEk6kqLukNUCSytCoi6xzo8kuKfPYdyiFKZXG dag=poc-status-item run-id=7HWm2AcmEk6kqLukNUCSytCoi6xzo8kuKfPYdyiFKZXG worker-id=local root=poc-repeat-status:normal parent=poc-status-iteration:4WshQyPjBZkNkadvyn7DtZfugWjqTpGiqThHnX8D3z9j attempt-id=fc5445296371 step=work\ntime=2027-01-01T13:18:42.403+01:00 level=INFO msg=\"DAG run finished\" dag=poc-repeat-status run-id=normal worker-id=local attempt-id=0b54b60fdd63 step=iteration sub-dag=poc-status-iteration sub-run-id=4WshQyPjBZkNkadvyn7DtZfugWjqTpGiqThHnX8D3z9j dag=poc-status-iteration run-id=4WshQyPjBZkNkadvyn7DtZfugWjqTpGiqThHnX8D3z9j worker-id=local root=poc-repeat-status:normal parent=poc-repeat-status:normal attempt-id=21bebd96c222 step=item sub-dag=poc-status-item sub-run-id=7HWm2AcmEk6kqLukNUCSytCoi6xzo8kuKfPYdyiFKZXG dag=poc-status-item run-id=7HWm2AcmEk6kqLukNUCSytCoi6xzo8kuKfPYdyiFKZXG worker-id=local root=poc-repeat-status:normal parent=poc-status-iteration:4WshQyPjBZkNkadvyn7DtZfugWjqTpGiqThHnX8D3z9j attempt-id=fc5445296371 status=succeeded started-at=2027-01-01T13:18:35.302+01:00 finished-at=2027-01-01T13:18:42.403+01:00\ntime=2027-01-01T13:18:42.425+01:00 level=INFO msg=\"Cleaning up temporary DAG file\" dag=poc-repeat-status run-id=normal worker-id=local attempt-id=0b54b60fdd63 step=iteration sub-dag=poc-status-iteration sub-run-id=4WshQyPjBZkNkadvyn7DtZfugWjqTpGiqThHnX8D3z9j dag=poc-status-iteration run-id=4WshQyPjBZkNkadvyn7DtZfugWjqTpGiqThHnX8D3z9j worker-id=local root=poc-repeat-status:normal parent=poc-repeat-status:normal attempt-id=21bebd96c222 step=item file=/var/folders/23/_8320z6x0_3bzb6yx47n21vr0000gn/T/dagu/local-dags/poc-status-item-2460571801.yaml\ntime=2027-01-01T13:18:42.429+01:00 level=INFO msg=\"DAG run finished\" dag=poc-repeat-status run-id=normal worker-id=local attempt-id=0b54b60fdd63 step=iteration sub-dag=poc-status-iteration sub-run-id=4WshQyPjBZkNkadvyn7DtZfugWjqTpGiqThHnX8D3z9j dag=poc-status-iteration run-id=4WshQyPjBZkNkadvyn7DtZfugWjqTpGiqThHnX8D3z9j worker-id=local root=poc-repeat-status:normal parent=poc-repeat-status:normal attempt-id=21bebd96c222 status=succeeded started-at=2027-01-01T13:18:35.177+01:00 finished-at=2027-01-01T13:18:42.429+01:00\ntime=2027-01-01T13:18:42.462+01:00 level=INFO msg=\"Cleaning up temporary DAG file\" dag=poc-repeat-status run-id=normal worker-id=local attempt-id=0b54b60fdd63 step=iteration file=/var/folders/23/_8320z6x0_3bzb6yx47n21vr0000gn/T/dagu/local-dags/poc-status-iteration-1116893798.yaml\ntime=2027-01-01T13:18:42.476+01:00 level=INFO msg=\"Step started\" dag=poc-repeat-status run-id=normal worker-id=local attempt-id=0b54b60fdd63 step=guard\ntime=2027-01-01T13:18:42.511+01:00 level=INFO msg=\"DAG run finished\" dag=poc-repeat-status run-id=normal worker-id=local attempt-id=0b54b60fdd63 status=succeeded started-at=2027-01-01T13:18:31.795+01:00 finished-at=2027-01-01T13:18:42.511+01:00\n"
+    },
+    {
+      "query": "normal-completed-iterations",
+      "path": "/dag-runs/poc-repeat-status/normal/sub-dag-runs",
+      "http": 200,
+      "data": {
+        "subRuns": [
+          {
+            "dagName": "poc-status-iteration",
+            "dagRunId": "4WshQyPjBZkNkadvyn7DtZfugWjqTpGiqThHnX8D3z9j",
+            "finishedAt": "2027-01-01T13:18:42.429+01:00",
+            "params": "fault=\"none\" helper=\"/Users/jiperna/Projects/rfp-responder/PoC/repeat_status_step.py\" state_dir=\"/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/normal\"",
+            "startedAt": "2027-01-01T13:18:35.177+01:00",
+            "status": 4,
+            "statusLabel": "succeeded"
+          },
+          {
+            "dagName": "poc-status-iteration",
+            "dagRunId": "4yjrsxxDgQmK5LiPmLXkgaaY9yyei25cw2s7uD7nbwXh",
+            "finishedAt": "2027-01-01T13:18:34.094+01:00",
+            "params": "fault=\"none\" helper=\"/Users/jiperna/Projects/rfp-responder/PoC/repeat_status_step.py\" state_dir=\"/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/normal\"",
+            "startedAt": "2027-01-01T13:18:31.865+01:00",
+            "status": 4,
+            "statusLabel": "succeeded"
+          }
+        ]
+      }
+    },
+    {
+      "query": "normal-completed-item",
+      "path": "/dag-runs/poc-repeat-status/normal/sub-dag-runs?parentSubDAGRunId=4WshQyPjBZkNkadvyn7DtZfugWjqTpGiqThHnX8D3z9j",
+      "http": 200,
+      "data": {
+        "subRuns": [
+          {
+            "dagName": "poc-status-item",
+            "dagRunId": "7HWm2AcmEk6kqLukNUCSytCoi6xzo8kuKfPYdyiFKZXG",
+            "finishedAt": "2027-01-01T13:18:42.403+01:00",
+            "params": "fault=\"none\" helper=\"/Users/jiperna/Projects/rfp-responder/PoC/repeat_status_step.py\" item_id=\"Q2\" state_dir=\"/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/normal\"",
+            "startedAt": "2027-01-01T13:18:35.302+01:00",
+            "status": 4,
+            "statusLabel": "succeeded"
+          }
+        ]
+      }
+    },
+    {
+      "query": "normal-completed-item",
+      "path": "/dag-runs/poc-repeat-status/normal/sub-dag-runs?parentSubDAGRunId=4yjrsxxDgQmK5LiPmLXkgaaY9yyei25cw2s7uD7nbwXh",
+      "http": 200,
+      "data": {
+        "subRuns": [
+          {
+            "dagName": "poc-status-item",
+            "dagRunId": "3LjTFqW1f1xgV1zT3CJW6aSiRFptjhwaEirRXAdkzQHT",
+            "finishedAt": "2027-01-01T13:18:34.070+01:00",
+            "params": "fault=\"none\" helper=\"/Users/jiperna/Projects/rfp-responder/PoC/repeat_status_step.py\" item_id=\"Q1\" state_dir=\"/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/normal\"",
+            "startedAt": "2027-01-01T13:18:31.980+01:00",
+            "status": 4,
+            "statusLabel": "succeeded"
+          }
+        ]
+      }
+    },
+    {
+      "query": "fault-exit",
+      "exit": 1,
+      "stdout": "Failed - 2027-01-01T13:18:42.634+01:00\n\ndag: poc-repeat-status (10.7s)\n\u251c\u2500log: /Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/home/logs/poc-repeat-status/dag-run_20270101_121842Z_fault/dag-run_20270101.131842.633.fault.log\n\u2502\n\u251c\u2500iteration (10.6s) [failed] \u00d72\n\u2502 \u251c\u2500stdout: /Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/home/logs/poc-repeat-status/dag-run_20270101_121842Z_fault/run_20270101_121842Z_4a96d2320029/iteration.20270101.131842.669.fault.out\n\u2502 \u2502   {\n\u2502 \u2502   \"name\": \"poc-status-iteration\",\n\u2502 \u2502   \"dagRunId\": \"FqpurNBiNG3eTqewWb4kinkyPhJfof7F6CqMLSnhQL4y\",\n\u2502 \u2502   \"params\":\n\u2502 \u2502   \"state_dir=/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-chil\n\u2502 \u2502   d-status-0077f488b4a1490199b4c3b506a7c3cc/fault\n\u2502 \u2502   helper=/Users/jiperna/Projects/rfp-responder/PoC/repeat_status_step.py\n\u2502 \u2502   fault=fail-once\",\n\u2502 \u2502   \"outputs\": {},\n\u2502 \u2502   \"outputValues\": {\n\u2502 \u2502   \"done\": \"false\"\n\u2502 \u2502   },\n\u2502 \u2502   \"status\": \"succeeded\"\n\u2502 \u2502   }\n\u2502 \u2502   {\n\u2502 \u2502   \"name\": \"poc-status-iteration\",\n\u2502 \u2502   \"dagRunId\": \"4HfRmejQCsgMRpvixKaXaZn3yWQTN2QWUP575G1BDMhr\",\n\u2502 \u2502   \"params\":\n\u2502 \u2502   \"state_dir=/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-chil\n\u2502 \u2502   d-status-0077f488b4a1490199b4c3b506a7c3cc/fault\n\u2502 \u2502   helper=/Users/jiperna/Projects/rfp-responder/PoC/repeat_status_step.py\n\u2502 \u2502   fault=fail-once\",\n\u2502 \u2502   \"outputs\": {},\n\u2502 \u2502   \"status\": \"failed\"\n\u2502 \u2502   }\n\u2502 \u2502\n\u2502 \u251c\u2500subdag: 4HfRmejQCsgMRpvixKaXaZn3yWQTN2QWUP575G1BDMhr [fault=\"fail-once\" helper=\"/Users/jiperna/Projects/rfp-responder/PoC/repeat_status_step.py\" state_dir=\"/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/fault\"]\n\u2502 \u2502\n\u2502 \u2514\u2500error: exit status 42\n\u2502 \n\u2514\u2500guard [aborted]\n\nResult: Failed\n\n",
+      "stderr": "time=2027-01-01T13:18:42.621+01:00 level=INFO msg=\"Executing root dag-run\" dag=poc-repeat-status run-id=fault params=\"state_dir=/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/fault helper=/Users/jiperna/Projects/rfp-responder/PoC/repeat_status_step.py fault=fail-once\"\ntime=2027-01-01T13:18:42.668+01:00 level=INFO msg=\"DAG run started\" dag=poc-repeat-status run-id=fault worker-id=local attempt-id=4a96d2320029 params=\"[state_dir=/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/fault helper=/Users/jiperna/Projects/rfp-responder/PoC/repeat_status_step.py fault=fail-once]\"\ntime=2027-01-01T13:18:42.668+01:00 level=INFO msg=\"Step started\" dag=poc-repeat-status run-id=fault worker-id=local attempt-id=4a96d2320029 step=iteration\ntime=2027-01-01T13:18:42.685+01:00 level=INFO msg=\"Executing sub DAG via injected sub-workflow runner\" dag=poc-repeat-status run-id=fault worker-id=local attempt-id=4a96d2320029 step=iteration sub-dag=poc-status-iteration sub-run-id=FqpurNBiNG3eTqewWb4kinkyPhJfof7F6CqMLSnhQL4y\ntime=2027-01-01T13:18:42.729+01:00 level=INFO msg=\"DAG run started\" dag=poc-repeat-status run-id=fault worker-id=local attempt-id=4a96d2320029 step=iteration sub-dag=poc-status-iteration sub-run-id=FqpurNBiNG3eTqewWb4kinkyPhJfof7F6CqMLSnhQL4y dag=poc-status-iteration run-id=FqpurNBiNG3eTqewWb4kinkyPhJfof7F6CqMLSnhQL4y worker-id=local root=poc-repeat-status:fault parent=poc-repeat-status:fault attempt-id=35f5ebb2f093 params=\"[state_dir=/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/fault helper=/Users/jiperna/Projects/rfp-responder/PoC/repeat_status_step.py fault=fail-once]\"\ntime=2027-01-01T13:18:42.729+01:00 level=INFO msg=\"Step started\" dag=poc-repeat-status run-id=fault worker-id=local attempt-id=4a96d2320029 step=iteration sub-dag=poc-status-iteration sub-run-id=FqpurNBiNG3eTqewWb4kinkyPhJfof7F6CqMLSnhQL4y dag=poc-status-iteration run-id=FqpurNBiNG3eTqewWb4kinkyPhJfof7F6CqMLSnhQL4y worker-id=local root=poc-repeat-status:fault parent=poc-repeat-status:fault attempt-id=35f5ebb2f093 step=select\ntime=2027-01-01T13:18:42.790+01:00 level=INFO msg=\"Step started\" dag=poc-repeat-status run-id=fault worker-id=local attempt-id=4a96d2320029 step=iteration sub-dag=poc-status-iteration sub-run-id=FqpurNBiNG3eTqewWb4kinkyPhJfof7F6CqMLSnhQL4y dag=poc-status-iteration run-id=FqpurNBiNG3eTqewWb4kinkyPhJfof7F6CqMLSnhQL4y worker-id=local root=poc-repeat-status:fault parent=poc-repeat-status:fault attempt-id=35f5ebb2f093 step=item\ntime=2027-01-01T13:18:42.810+01:00 level=INFO msg=\"Executing sub DAG via injected sub-workflow runner\" dag=poc-repeat-status run-id=fault worker-id=local attempt-id=4a96d2320029 step=iteration sub-dag=poc-status-iteration sub-run-id=FqpurNBiNG3eTqewWb4kinkyPhJfof7F6CqMLSnhQL4y dag=poc-status-iteration run-id=FqpurNBiNG3eTqewWb4kinkyPhJfof7F6CqMLSnhQL4y worker-id=local root=poc-repeat-status:fault parent=poc-repeat-status:fault attempt-id=35f5ebb2f093 step=item sub-dag=poc-status-item sub-run-id=GEMH9qHQr3j6eDJNUL8ykRouMUngNTorLzRQDLQfzuGd\ntime=2027-01-01T13:18:42.850+01:00 level=INFO msg=\"DAG run started\" dag=poc-repeat-status run-id=fault worker-id=local attempt-id=4a96d2320029 step=iteration sub-dag=poc-status-iteration sub-run-id=FqpurNBiNG3eTqewWb4kinkyPhJfof7F6CqMLSnhQL4y dag=poc-status-iteration run-id=FqpurNBiNG3eTqewWb4kinkyPhJfof7F6CqMLSnhQL4y worker-id=local root=poc-repeat-status:fault parent=poc-repeat-status:fault attempt-id=35f5ebb2f093 step=item sub-dag=poc-status-item sub-run-id=GEMH9qHQr3j6eDJNUL8ykRouMUngNTorLzRQDLQfzuGd dag=poc-status-item run-id=GEMH9qHQr3j6eDJNUL8ykRouMUngNTorLzRQDLQfzuGd worker-id=local root=poc-repeat-status:fault parent=poc-status-iteration:FqpurNBiNG3eTqewWb4kinkyPhJfof7F6CqMLSnhQL4y attempt-id=46c90056432c params=\"[state_dir=/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/fault helper=/Users/jiperna/Projects/rfp-responder/PoC/repeat_status_step.py fault=fail-once item_id=Q1]\"\ntime=2027-01-01T13:18:42.850+01:00 level=INFO msg=\"Step started\" dag=poc-repeat-status run-id=fault worker-id=local attempt-id=4a96d2320029 step=iteration sub-dag=poc-status-iteration sub-run-id=FqpurNBiNG3eTqewWb4kinkyPhJfof7F6CqMLSnhQL4y dag=poc-status-iteration run-id=FqpurNBiNG3eTqewWb4kinkyPhJfof7F6CqMLSnhQL4y worker-id=local root=poc-repeat-status:fault parent=poc-repeat-status:fault attempt-id=35f5ebb2f093 step=item sub-dag=poc-status-item sub-run-id=GEMH9qHQr3j6eDJNUL8ykRouMUngNTorLzRQDLQfzuGd dag=poc-status-item run-id=GEMH9qHQr3j6eDJNUL8ykRouMUngNTorLzRQDLQfzuGd worker-id=local root=poc-repeat-status:fault parent=poc-status-iteration:FqpurNBiNG3eTqewWb4kinkyPhJfof7F6CqMLSnhQL4y attempt-id=46c90056432c step=work\ntime=2027-01-01T13:18:44.917+01:00 level=INFO msg=\"DAG run finished\" dag=poc-repeat-status run-id=fault worker-id=local attempt-id=4a96d2320029 step=iteration sub-dag=poc-status-iteration sub-run-id=FqpurNBiNG3eTqewWb4kinkyPhJfof7F6CqMLSnhQL4y dag=poc-status-iteration run-id=FqpurNBiNG3eTqewWb4kinkyPhJfof7F6CqMLSnhQL4y worker-id=local root=poc-repeat-status:fault parent=poc-repeat-status:fault attempt-id=35f5ebb2f093 step=item sub-dag=poc-status-item sub-run-id=GEMH9qHQr3j6eDJNUL8ykRouMUngNTorLzRQDLQfzuGd dag=poc-status-item run-id=GEMH9qHQr3j6eDJNUL8ykRouMUngNTorLzRQDLQfzuGd worker-id=local root=poc-repeat-status:fault parent=poc-status-iteration:FqpurNBiNG3eTqewWb4kinkyPhJfof7F6CqMLSnhQL4y attempt-id=46c90056432c status=succeeded started-at=2027-01-01T13:18:42.819+01:00 finished-at=2027-01-01T13:18:44.917+01:00\ntime=2027-01-01T13:18:44.934+01:00 level=INFO msg=\"Cleaning up temporary DAG file\" dag=poc-repeat-status run-id=fault worker-id=local attempt-id=4a96d2320029 step=iteration sub-dag=poc-status-iteration sub-run-id=FqpurNBiNG3eTqewWb4kinkyPhJfof7F6CqMLSnhQL4y dag=poc-status-iteration run-id=FqpurNBiNG3eTqewWb4kinkyPhJfof7F6CqMLSnhQL4y worker-id=local root=poc-repeat-status:fault parent=poc-repeat-status:fault attempt-id=35f5ebb2f093 step=item file=/var/folders/23/_8320z6x0_3bzb6yx47n21vr0000gn/T/dagu/local-dags/poc-status-item-3806842360.yaml\ntime=2027-01-01T13:18:44.937+01:00 level=INFO msg=\"DAG run finished\" dag=poc-repeat-status run-id=fault worker-id=local attempt-id=4a96d2320029 step=iteration sub-dag=poc-status-iteration sub-run-id=FqpurNBiNG3eTqewWb4kinkyPhJfof7F6CqMLSnhQL4y dag=poc-status-iteration run-id=FqpurNBiNG3eTqewWb4kinkyPhJfof7F6CqMLSnhQL4y worker-id=local root=poc-repeat-status:fault parent=poc-repeat-status:fault attempt-id=35f5ebb2f093 status=succeeded started-at=2027-01-01T13:18:42.700+01:00 finished-at=2027-01-01T13:18:44.937+01:00\ntime=2027-01-01T13:18:44.966+01:00 level=INFO msg=\"Cleaning up temporary DAG file\" dag=poc-repeat-status run-id=fault worker-id=local attempt-id=4a96d2320029 step=iteration file=/var/folders/23/_8320z6x0_3bzb6yx47n21vr0000gn/T/dagu/local-dags/poc-status-iteration-2775372500.yaml\ntime=2027-01-01T13:18:44.968+01:00 level=INFO msg=\"Step will be repeated\" dag=poc-repeat-status run-id=fault worker-id=local attempt-id=4a96d2320029 step=iteration interval=1s\ntime=2027-01-01T13:18:45.969+01:00 level=INFO msg=\"Repeating step\" dag=poc-repeat-status run-id=fault worker-id=local attempt-id=4a96d2320029 step=iteration\ntime=2027-01-01T13:18:45.995+01:00 level=INFO msg=\"Executing sub DAG via injected sub-workflow runner\" dag=poc-repeat-status run-id=fault worker-id=local attempt-id=4a96d2320029 step=iteration sub-dag=poc-status-iteration sub-run-id=4HfRmejQCsgMRpvixKaXaZn3yWQTN2QWUP575G1BDMhr\ntime=2027-01-01T13:18:46.043+01:00 level=INFO msg=\"DAG run started\" dag=poc-repeat-status run-id=fault worker-id=local attempt-id=4a96d2320029 step=iteration sub-dag=poc-status-iteration sub-run-id=4HfRmejQCsgMRpvixKaXaZn3yWQTN2QWUP575G1BDMhr dag=poc-status-iteration run-id=4HfRmejQCsgMRpvixKaXaZn3yWQTN2QWUP575G1BDMhr worker-id=local root=poc-repeat-status:fault parent=poc-repeat-status:fault attempt-id=706969ced463 params=\"[state_dir=/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/fault helper=/Users/jiperna/Projects/rfp-responder/PoC/repeat_status_step.py fault=fail-once]\"\ntime=2027-01-01T13:18:46.044+01:00 level=INFO msg=\"Step started\" dag=poc-repeat-status run-id=fault worker-id=local attempt-id=4a96d2320029 step=iteration sub-dag=poc-status-iteration sub-run-id=4HfRmejQCsgMRpvixKaXaZn3yWQTN2QWUP575G1BDMhr dag=poc-status-iteration run-id=4HfRmejQCsgMRpvixKaXaZn3yWQTN2QWUP575G1BDMhr worker-id=local root=poc-repeat-status:fault parent=poc-repeat-status:fault attempt-id=706969ced463 step=select\ntime=2027-01-01T13:18:46.117+01:00 level=INFO msg=\"Step started\" dag=poc-repeat-status run-id=fault worker-id=local attempt-id=4a96d2320029 step=iteration sub-dag=poc-status-iteration sub-run-id=4HfRmejQCsgMRpvixKaXaZn3yWQTN2QWUP575G1BDMhr dag=poc-status-iteration run-id=4HfRmejQCsgMRpvixKaXaZn3yWQTN2QWUP575G1BDMhr worker-id=local root=poc-repeat-status:fault parent=poc-repeat-status:fault attempt-id=706969ced463 step=item\ntime=2027-01-01T13:18:46.130+01:00 level=INFO msg=\"Executing sub DAG via injected sub-workflow runner\" dag=poc-repeat-status run-id=fault worker-id=local attempt-id=4a96d2320029 step=iteration sub-dag=poc-status-iteration sub-run-id=4HfRmejQCsgMRpvixKaXaZn3yWQTN2QWUP575G1BDMhr dag=poc-status-iteration run-id=4HfRmejQCsgMRpvixKaXaZn3yWQTN2QWUP575G1BDMhr worker-id=local root=poc-repeat-status:fault parent=poc-repeat-status:fault attempt-id=706969ced463 step=item sub-dag=poc-status-item sub-run-id=7zzcEYUPpkqtZaFZyejVzn42bRKTRVdyRCRN3n9Nbuwn\ntime=2027-01-01T13:18:46.178+01:00 level=INFO msg=\"DAG run started\" dag=poc-repeat-status run-id=fault worker-id=local attempt-id=4a96d2320029 step=iteration sub-dag=poc-status-iteration sub-run-id=4HfRmejQCsgMRpvixKaXaZn3yWQTN2QWUP575G1BDMhr dag=poc-status-iteration run-id=4HfRmejQCsgMRpvixKaXaZn3yWQTN2QWUP575G1BDMhr worker-id=local root=poc-repeat-status:fault parent=poc-repeat-status:fault attempt-id=706969ced463 step=item sub-dag=poc-status-item sub-run-id=7zzcEYUPpkqtZaFZyejVzn42bRKTRVdyRCRN3n9Nbuwn dag=poc-status-item run-id=7zzcEYUPpkqtZaFZyejVzn42bRKTRVdyRCRN3n9Nbuwn worker-id=local root=poc-repeat-status:fault parent=poc-status-iteration:4HfRmejQCsgMRpvixKaXaZn3yWQTN2QWUP575G1BDMhr attempt-id=6f0930c383ac params=\"[state_dir=/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/fault helper=/Users/jiperna/Projects/rfp-responder/PoC/repeat_status_step.py fault=fail-once item_id=Q2]\"\ntime=2027-01-01T13:18:46.179+01:00 level=INFO msg=\"Step started\" dag=poc-repeat-status run-id=fault worker-id=local attempt-id=4a96d2320029 step=iteration sub-dag=poc-status-iteration sub-run-id=4HfRmejQCsgMRpvixKaXaZn3yWQTN2QWUP575G1BDMhr dag=poc-status-iteration run-id=4HfRmejQCsgMRpvixKaXaZn3yWQTN2QWUP575G1BDMhr worker-id=local root=poc-repeat-status:fault parent=poc-repeat-status:fault attempt-id=706969ced463 step=item sub-dag=poc-status-item sub-run-id=7zzcEYUPpkqtZaFZyejVzn42bRKTRVdyRCRN3n9Nbuwn dag=poc-status-item run-id=7zzcEYUPpkqtZaFZyejVzn42bRKTRVdyRCRN3n9Nbuwn worker-id=local root=poc-repeat-status:fault parent=poc-status-iteration:4HfRmejQCsgMRpvixKaXaZn3yWQTN2QWUP575G1BDMhr attempt-id=6f0930c383ac step=work\ntime=2027-01-01T13:18:53.237+01:00 level=INFO msg=\"DAG run finished\" dag=poc-repeat-status run-id=fault worker-id=local attempt-id=4a96d2320029 step=iteration sub-dag=poc-status-iteration sub-run-id=4HfRmejQCsgMRpvixKaXaZn3yWQTN2QWUP575G1BDMhr dag=poc-status-iteration run-id=4HfRmejQCsgMRpvixKaXaZn3yWQTN2QWUP575G1BDMhr worker-id=local root=poc-repeat-status:fault parent=poc-repeat-status:fault attempt-id=706969ced463 step=item sub-dag=poc-status-item sub-run-id=7zzcEYUPpkqtZaFZyejVzn42bRKTRVdyRCRN3n9Nbuwn dag=poc-status-item run-id=7zzcEYUPpkqtZaFZyejVzn42bRKTRVdyRCRN3n9Nbuwn worker-id=local root=poc-repeat-status:fault parent=poc-status-iteration:4HfRmejQCsgMRpvixKaXaZn3yWQTN2QWUP575G1BDMhr attempt-id=6f0930c383ac status=failed started-at=2027-01-01T13:18:46.143+01:00 finished-at=2027-01-01T13:18:53.237+01:00\ntime=2027-01-01T13:18:53.259+01:00 level=INFO msg=\"Cleaning up temporary DAG file\" dag=poc-repeat-status run-id=fault worker-id=local attempt-id=4a96d2320029 step=iteration sub-dag=poc-status-iteration sub-run-id=4HfRmejQCsgMRpvixKaXaZn3yWQTN2QWUP575G1BDMhr dag=poc-status-iteration run-id=4HfRmejQCsgMRpvixKaXaZn3yWQTN2QWUP575G1BDMhr worker-id=local root=poc-repeat-status:fault parent=poc-repeat-status:fault attempt-id=706969ced463 step=item file=/var/folders/23/_8320z6x0_3bzb6yx47n21vr0000gn/T/dagu/local-dags/poc-status-item-1448883940.yaml\ntime=2027-01-01T13:18:53.261+01:00 level=INFO msg=\"DAG run finished\" dag=poc-repeat-status run-id=fault worker-id=local attempt-id=4a96d2320029 step=iteration sub-dag=poc-status-iteration sub-run-id=4HfRmejQCsgMRpvixKaXaZn3yWQTN2QWUP575G1BDMhr dag=poc-status-iteration run-id=4HfRmejQCsgMRpvixKaXaZn3yWQTN2QWUP575G1BDMhr worker-id=local root=poc-repeat-status:fault parent=poc-repeat-status:fault attempt-id=706969ced463 status=failed started-at=2027-01-01T13:18:46.013+01:00 finished-at=2027-01-01T13:18:53.261+01:00\ntime=2027-01-01T13:18:53.281+01:00 level=INFO msg=\"Cleaning up temporary DAG file\" dag=poc-repeat-status run-id=fault worker-id=local attempt-id=4a96d2320029 step=iteration file=/var/folders/23/_8320z6x0_3bzb6yx47n21vr0000gn/T/dagu/local-dags/poc-status-iteration-2099226940.yaml\ntime=2027-01-01T13:18:53.294+01:00 level=INFO msg=\"DAG run finished\" dag=poc-repeat-status run-id=fault worker-id=local attempt-id=4a96d2320029 status=failed started-at=2027-01-01T13:18:42.634+01:00 finished-at=2027-01-01T13:18:53.294+01:00\ntime=2027-01-01T13:18:53.320+01:00 level=ERROR msg=\"Failed to execute dag-run\" dag=poc-repeat-status run-id=fault err=\"exit status 42\"\nError: failed to execute the dag-run poc-repeat-status (dag-run ID: fault): exit status 42\n"
+    },
+    {
+      "query": "fault-completed-iterations",
+      "path": "/dag-runs/poc-repeat-status/fault/sub-dag-runs",
+      "http": 200,
+      "data": {
+        "subRuns": [
+          {
+            "dagName": "poc-status-iteration",
+            "dagRunId": "4HfRmejQCsgMRpvixKaXaZn3yWQTN2QWUP575G1BDMhr",
+            "finishedAt": "2027-01-01T13:18:53.261+01:00",
+            "params": "fault=\"fail-once\" helper=\"/Users/jiperna/Projects/rfp-responder/PoC/repeat_status_step.py\" state_dir=\"/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/fault\"",
+            "startedAt": "2027-01-01T13:18:46.013+01:00",
+            "status": 2,
+            "statusLabel": "failed"
+          },
+          {
+            "dagName": "poc-status-iteration",
+            "dagRunId": "FqpurNBiNG3eTqewWb4kinkyPhJfof7F6CqMLSnhQL4y",
+            "finishedAt": "2027-01-01T13:18:44.937+01:00",
+            "params": "fault=\"fail-once\" helper=\"/Users/jiperna/Projects/rfp-responder/PoC/repeat_status_step.py\" state_dir=\"/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/fault\"",
+            "startedAt": "2027-01-01T13:18:42.700+01:00",
+            "status": 4,
+            "statusLabel": "succeeded"
+          }
+        ]
+      }
+    },
+    {
+      "query": "fault-completed-item",
+      "path": "/dag-runs/poc-repeat-status/fault/sub-dag-runs?parentSubDAGRunId=4HfRmejQCsgMRpvixKaXaZn3yWQTN2QWUP575G1BDMhr",
+      "http": 200,
+      "data": {
+        "subRuns": [
+          {
+            "dagName": "poc-status-item",
+            "dagRunId": "7zzcEYUPpkqtZaFZyejVzn42bRKTRVdyRCRN3n9Nbuwn",
+            "finishedAt": "2027-01-01T13:18:53.237+01:00",
+            "params": "fault=\"fail-once\" helper=\"/Users/jiperna/Projects/rfp-responder/PoC/repeat_status_step.py\" item_id=\"Q2\" state_dir=\"/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/fault\"",
+            "startedAt": "2027-01-01T13:18:46.143+01:00",
+            "status": 2,
+            "statusLabel": "failed"
+          }
+        ]
+      }
+    },
+    {
+      "query": "fault-completed-item",
+      "path": "/dag-runs/poc-repeat-status/fault/sub-dag-runs?parentSubDAGRunId=FqpurNBiNG3eTqewWb4kinkyPhJfof7F6CqMLSnhQL4y",
+      "http": 200,
+      "data": {
+        "subRuns": [
+          {
+            "dagName": "poc-status-item",
+            "dagRunId": "GEMH9qHQr3j6eDJNUL8ykRouMUngNTorLzRQDLQfzuGd",
+            "finishedAt": "2027-01-01T13:18:44.917+01:00",
+            "params": "fault=\"fail-once\" helper=\"/Users/jiperna/Projects/rfp-responder/PoC/repeat_status_step.py\" item_id=\"Q1\" state_dir=\"/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/fault\"",
+            "startedAt": "2027-01-01T13:18:42.819+01:00",
+            "status": 4,
+            "statusLabel": "succeeded"
+          }
+        ]
+      }
+    },
+    {
+      "query": "retry-live-iterations",
+      "path": "/dag-runs/poc-repeat-status/fault/sub-dag-runs",
+      "http": 200,
+      "data": {
+        "subRuns": [
+          {
+            "dagName": "poc-status-iteration",
+            "dagRunId": "7SuKe4UVLsFENm4gF3FXqJHKEV1Yoc6creXYucT6Kfbs",
+            "finishedAt": "",
+            "params": "fault=\"fail-once\" helper=\"/Users/jiperna/Projects/rfp-responder/PoC/repeat_status_step.py\" state_dir=\"/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/fault\"",
+            "startedAt": "2027-01-01T13:18:54.564+01:00",
+            "status": 1,
+            "statusLabel": "running"
+          },
+          {
+            "dagName": "poc-status-iteration",
+            "dagRunId": "FqpurNBiNG3eTqewWb4kinkyPhJfof7F6CqMLSnhQL4y",
+            "finishedAt": "2027-01-01T13:18:53.499+01:00",
+            "params": "fault=\"fail-once\" helper=\"/Users/jiperna/Projects/rfp-responder/PoC/repeat_status_step.py\" state_dir=\"/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/fault\"",
+            "startedAt": "2027-01-01T13:18:53.471+01:00",
+            "status": 4,
+            "statusLabel": "succeeded"
+          }
+        ]
+      }
+    },
+    {
+      "query": "retry-live-item",
+      "path": "/dag-runs/poc-repeat-status/fault/sub-dag-runs?parentSubDAGRunId=7SuKe4UVLsFENm4gF3FXqJHKEV1Yoc6creXYucT6Kfbs",
+      "http": 200,
+      "data": {
+        "subRuns": [
+          {
+            "dagName": "poc-status-item",
+            "dagRunId": "GFUQuipifshNnNvGYLBoqeEWdcNwJuvugbazyM7LmAwF",
+            "finishedAt": "",
+            "params": "fault=\"fail-once\" helper=\"/Users/jiperna/Projects/rfp-responder/PoC/repeat_status_step.py\" item_id=\"Q2\" state_dir=\"/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/fault\"",
+            "startedAt": "2027-01-01T13:18:54.698+01:00",
+            "status": 1,
+            "statusLabel": "running"
+          }
+        ]
+      }
+    },
+    {
+      "query": "retry-live-item",
+      "path": "/dag-runs/poc-repeat-status/fault/sub-dag-runs?parentSubDAGRunId=FqpurNBiNG3eTqewWb4kinkyPhJfof7F6CqMLSnhQL4y",
+      "http": 200,
+      "data": {
+        "subRuns": [
+          {
+            "dagName": "poc-status-item",
+            "dagRunId": "GEMH9qHQr3j6eDJNUL8ykRouMUngNTorLzRQDLQfzuGd",
+            "finishedAt": "2027-01-01T13:18:44.917+01:00",
+            "params": "fault=\"fail-once\" helper=\"/Users/jiperna/Projects/rfp-responder/PoC/repeat_status_step.py\" item_id=\"Q1\" state_dir=\"/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/fault\"",
+            "startedAt": "2027-01-01T13:18:42.819+01:00",
+            "status": 4,
+            "statusLabel": "succeeded"
+          }
+        ]
+      }
+    },
+    {
+      "query": "failed-child-during-retry",
+      "path": "/dag-runs/poc-repeat-status/fault/sub-dag-runs/7zzcEYUPpkqtZaFZyejVzn42bRKTRVdyRCRN3n9Nbuwn",
+      "http": 200,
+      "data": {
+        "dagRunDetails": {
+          "artifactsAvailable": false,
+          "attemptId": "6f0930c383ac",
+          "autoRetryCount": 0,
+          "dagRunId": "7zzcEYUPpkqtZaFZyejVzn42bRKTRVdyRCRN3n9Nbuwn",
+          "finishedAt": "2027-01-01T13:18:53.237+01:00",
+          "labels": null,
+          "log": "/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/home/logs/7zzcEYUPpkqtZaFZyejVzn42bRKTRVdyRCRN3n9Nbuwn.log",
+          "modelUsage": {},
+          "name": "poc-status-item",
+          "nodes": [
+            {
+              "doneCount": 1,
+              "error": "exit status 42",
+              "failureId": "6f0930c383ac.1",
+              "finishedAt": "2027-01-01T13:18:53.237+01:00",
+              "retryCount": 0,
+              "retryRefusal": "A step of this child run cannot be changed on its own.",
+              "startedAt": "2027-01-01T13:18:46.179+01:00",
+              "status": 2,
+              "statusLabel": "failed",
+              "stderr": "/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/home/logs/run_20270101_121846Z_6f0930c383ac/work.20270101.131846.179.7zzcEYUP.err",
+              "stdout": "/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/home/logs/run_20270101_121846Z_6f0930c383ac/work.20270101.131846.179.7zzcEYUP.out",
+              "step": {
+                "commands": [
+                  {
+                    "args": [
+                      "/Users/jiperna/Projects/rfp-responder/PoC/repeat_status_step.py",
+                      "work",
+                      "/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/fault",
+                      "Q2",
+                      "fail-once",
+                      "fault",
+                      "7zzcEYUPpkqtZaFZyejVzn42bRKTRVdyRCRN3n9Nbuwn",
+                      "6f0930c383ac"
+                    ],
+                    "command": "python3"
+                  }
+                ],
+                "id": "work",
+                "name": "work",
+                "preconditions": []
+              },
+              "subRuns": [],
+              "subRunsRepeated": []
+            }
+          ],
+          "params": "state_dir=/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/fault helper=/Users/jiperna/Projects/rfp-responder/PoC/repeat_status_step.py fault=fail-once item_id=Q2",
+          "parentDAGRunId": "4HfRmejQCsgMRpvixKaXaZn3yWQTN2QWUP575G1BDMhr",
+          "parentDAGRunName": "poc-status-iteration",
+          "preconditions": [],
+          "rootDAGRunId": "fault",
+          "rootDAGRunName": "poc-repeat-status",
+          "startedAt": "2027-01-01T13:18:46.143+01:00",
+          "status": 2,
+          "statusLabel": "failed",
+          "tags": null,
+          "triggerType": "subdag",
+          "workerId": "local"
+        }
+      }
+    },
+    {
+      "query": "retry-exit",
+      "exit": 0,
+      "stdout": "Succeeded - 2027-01-01T13:18:53.406+01:00\n\ndag: poc-repeat-status (8.5s)\n\u251c\u2500log: /Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/home/logs/poc-repeat-status/dag-run_20270101_121842Z_fault/dag-run_20270101.131842.633.fault.log\n\u2502\n\u251c\u2500iteration (8.4s) [succeeded] \u00d72\n\u2502 \u251c\u2500stdout: /Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/home/logs/poc-repeat-status/dag-run_20270101_121842Z_fault/run_20270101_121853Z_5dc14c7b7aa1/iteration.20270101.131853.441.fault.out\n\u2502 \u2502   {\n\u2502 \u2502   \"name\": \"poc-status-iteration\",\n\u2502 \u2502   \"dagRunId\": \"FqpurNBiNG3eTqewWb4kinkyPhJfof7F6CqMLSnhQL4y\",\n\u2502 \u2502   \"params\":\n\u2502 \u2502   \"state_dir=/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-chil\n\u2502 \u2502   d-status-0077f488b4a1490199b4c3b506a7c3cc/fault\n\u2502 \u2502   helper=/Users/jiperna/Projects/rfp-responder/PoC/repeat_status_step.py\n\u2502 \u2502   fault=fail-once\",\n\u2502 \u2502   \"outputs\": {},\n\u2502 \u2502   \"outputValues\": {\n\u2502 \u2502   \"done\": \"false\"\n\u2502 \u2502   },\n\u2502 \u2502   \"status\": \"succeeded\"\n\u2502 \u2502   }\n\u2502 \u2502   {\n\u2502 \u2502   \"name\": \"poc-status-iteration\",\n\u2502 \u2502   \"dagRunId\": \"7SuKe4UVLsFENm4gF3FXqJHKEV1Yoc6creXYucT6Kfbs\",\n\u2502 \u2502   \"params\":\n\u2502 \u2502   \"state_dir=/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-chil\n\u2502 \u2502   d-status-0077f488b4a1490199b4c3b506a7c3cc/fault\n\u2502 \u2502   helper=/Users/jiperna/Projects/rfp-responder/PoC/repeat_status_step.py\n\u2502 \u2502   fault=fail-once\",\n\u2502 \u2502   \"outputs\": {},\n\u2502 \u2502   \"outputValues\": {\n\u2502 \u2502   \"done\": \"true\"\n\u2502 \u2502   },\n\u2502 \u2502   \"status\": \"succeeded\"\n\u2502 \u2502   }\n\u2502 \u2502\n\u2502 \u2514\u2500subdag: 7SuKe4UVLsFENm4gF3FXqJHKEV1Yoc6creXYucT6Kfbs [fault=\"fail-once\" helper=\"/Users/jiperna/Projects/rfp-responder/PoC/repeat_status_step.py\" state_dir=\"/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/fault\"]\n\u2502 \n\u2514\u2500guard (20ms) [succeeded]\n  \u2514\u2500test \"$CHILD_STATUS\" = succeeded && test \"$CHILD_DONE\" = true\n\nResult: Succeeded\n\n",
+      "stderr": "time=2027-01-01T13:18:53.405+01:00 level=INFO msg=\"Dag-run retry initiated\" dag=poc-repeat-status run-id=fault file=/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/home/logs/poc-repeat-status/dag-run_20270101_121842Z_fault/dag-run_20270101.131842.633.fault.log\ntime=2027-01-01T13:18:53.441+01:00 level=INFO msg=\"DAG run retry started\" dag=poc-repeat-status run-id=fault worker-id=local attempt-id=5dc14c7b7aa1 retry-target-attempt-id=4a96d2320029\ntime=2027-01-01T13:18:53.441+01:00 level=INFO msg=\"Step started\" dag=poc-repeat-status run-id=fault worker-id=local attempt-id=5dc14c7b7aa1 step=iteration\ntime=2027-01-01T13:18:53.462+01:00 level=INFO msg=\"Executing sub DAG via injected sub-workflow runner\" dag=poc-repeat-status run-id=fault worker-id=local attempt-id=5dc14c7b7aa1 step=iteration sub-dag=poc-status-iteration sub-run-id=FqpurNBiNG3eTqewWb4kinkyPhJfof7F6CqMLSnhQL4y\ntime=2027-01-01T13:18:53.499+01:00 level=INFO msg=\"DAG run retry started\" dag=poc-repeat-status run-id=fault worker-id=local attempt-id=5dc14c7b7aa1 step=iteration sub-dag=poc-status-iteration sub-run-id=FqpurNBiNG3eTqewWb4kinkyPhJfof7F6CqMLSnhQL4y dag=poc-status-iteration run-id=FqpurNBiNG3eTqewWb4kinkyPhJfof7F6CqMLSnhQL4y worker-id=local root=poc-repeat-status:fault parent=poc-repeat-status:fault attempt-id=89bb2863817b retry-target-attempt-id=35f5ebb2f093\ntime=2027-01-01T13:18:53.499+01:00 level=INFO msg=\"DAG run finished\" dag=poc-repeat-status run-id=fault worker-id=local attempt-id=5dc14c7b7aa1 step=iteration sub-dag=poc-status-iteration sub-run-id=FqpurNBiNG3eTqewWb4kinkyPhJfof7F6CqMLSnhQL4y dag=poc-status-iteration run-id=FqpurNBiNG3eTqewWb4kinkyPhJfof7F6CqMLSnhQL4y worker-id=local root=poc-repeat-status:fault parent=poc-repeat-status:fault attempt-id=89bb2863817b status=succeeded started-at=2027-01-01T13:18:53.471+01:00 finished-at=2027-01-01T13:18:53.499+01:00\ntime=2027-01-01T13:18:53.522+01:00 level=INFO msg=\"Cleaning up temporary DAG file\" dag=poc-repeat-status run-id=fault worker-id=local attempt-id=5dc14c7b7aa1 step=iteration file=/var/folders/23/_8320z6x0_3bzb6yx47n21vr0000gn/T/dagu/local-dags/poc-status-iteration-2996377287.yaml\ntime=2027-01-01T13:18:53.522+01:00 level=INFO msg=\"Step will be repeated\" dag=poc-repeat-status run-id=fault worker-id=local attempt-id=5dc14c7b7aa1 step=iteration interval=1s\ntime=2027-01-01T13:18:54.524+01:00 level=INFO msg=\"Repeating step\" dag=poc-repeat-status run-id=fault worker-id=local attempt-id=5dc14c7b7aa1 step=iteration\ntime=2027-01-01T13:18:54.547+01:00 level=INFO msg=\"Executing sub DAG via injected sub-workflow runner\" dag=poc-repeat-status run-id=fault worker-id=local attempt-id=5dc14c7b7aa1 step=iteration sub-dag=poc-status-iteration sub-run-id=7SuKe4UVLsFENm4gF3FXqJHKEV1Yoc6creXYucT6Kfbs\ntime=2027-01-01T13:18:54.593+01:00 level=INFO msg=\"DAG run started\" dag=poc-repeat-status run-id=fault worker-id=local attempt-id=5dc14c7b7aa1 step=iteration sub-dag=poc-status-iteration sub-run-id=7SuKe4UVLsFENm4gF3FXqJHKEV1Yoc6creXYucT6Kfbs dag=poc-status-iteration run-id=7SuKe4UVLsFENm4gF3FXqJHKEV1Yoc6creXYucT6Kfbs worker-id=local root=poc-repeat-status:fault parent=poc-repeat-status:fault attempt-id=eaede89ccfb3 params=\"[state_dir=/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/fault helper=/Users/jiperna/Projects/rfp-responder/PoC/repeat_status_step.py fault=fail-once]\"\ntime=2027-01-01T13:18:54.593+01:00 level=INFO msg=\"Step started\" dag=poc-repeat-status run-id=fault worker-id=local attempt-id=5dc14c7b7aa1 step=iteration sub-dag=poc-status-iteration sub-run-id=7SuKe4UVLsFENm4gF3FXqJHKEV1Yoc6creXYucT6Kfbs dag=poc-status-iteration run-id=7SuKe4UVLsFENm4gF3FXqJHKEV1Yoc6creXYucT6Kfbs worker-id=local root=poc-repeat-status:fault parent=poc-repeat-status:fault attempt-id=eaede89ccfb3 step=select\ntime=2027-01-01T13:18:54.666+01:00 level=INFO msg=\"Step started\" dag=poc-repeat-status run-id=fault worker-id=local attempt-id=5dc14c7b7aa1 step=iteration sub-dag=poc-status-iteration sub-run-id=7SuKe4UVLsFENm4gF3FXqJHKEV1Yoc6creXYucT6Kfbs dag=poc-status-iteration run-id=7SuKe4UVLsFENm4gF3FXqJHKEV1Yoc6creXYucT6Kfbs worker-id=local root=poc-repeat-status:fault parent=poc-repeat-status:fault attempt-id=eaede89ccfb3 step=item\ntime=2027-01-01T13:18:54.684+01:00 level=INFO msg=\"Executing sub DAG via injected sub-workflow runner\" dag=poc-repeat-status run-id=fault worker-id=local attempt-id=5dc14c7b7aa1 step=iteration sub-dag=poc-status-iteration sub-run-id=7SuKe4UVLsFENm4gF3FXqJHKEV1Yoc6creXYucT6Kfbs dag=poc-status-iteration run-id=7SuKe4UVLsFENm4gF3FXqJHKEV1Yoc6creXYucT6Kfbs worker-id=local root=poc-repeat-status:fault parent=poc-repeat-status:fault attempt-id=eaede89ccfb3 step=item sub-dag=poc-status-item sub-run-id=GFUQuipifshNnNvGYLBoqeEWdcNwJuvugbazyM7LmAwF\ntime=2027-01-01T13:18:54.726+01:00 level=INFO msg=\"DAG run started\" dag=poc-repeat-status run-id=fault worker-id=local attempt-id=5dc14c7b7aa1 step=iteration sub-dag=poc-status-iteration sub-run-id=7SuKe4UVLsFENm4gF3FXqJHKEV1Yoc6creXYucT6Kfbs dag=poc-status-iteration run-id=7SuKe4UVLsFENm4gF3FXqJHKEV1Yoc6creXYucT6Kfbs worker-id=local root=poc-repeat-status:fault parent=poc-repeat-status:fault attempt-id=eaede89ccfb3 step=item sub-dag=poc-status-item sub-run-id=GFUQuipifshNnNvGYLBoqeEWdcNwJuvugbazyM7LmAwF dag=poc-status-item run-id=GFUQuipifshNnNvGYLBoqeEWdcNwJuvugbazyM7LmAwF worker-id=local root=poc-repeat-status:fault parent=poc-status-iteration:7SuKe4UVLsFENm4gF3FXqJHKEV1Yoc6creXYucT6Kfbs attempt-id=1f1326bd0e39 params=\"[state_dir=/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/fault helper=/Users/jiperna/Projects/rfp-responder/PoC/repeat_status_step.py fault=fail-once item_id=Q2]\"\ntime=2027-01-01T13:18:54.727+01:00 level=INFO msg=\"Step started\" dag=poc-repeat-status run-id=fault worker-id=local attempt-id=5dc14c7b7aa1 step=iteration sub-dag=poc-status-iteration sub-run-id=7SuKe4UVLsFENm4gF3FXqJHKEV1Yoc6creXYucT6Kfbs dag=poc-status-iteration run-id=7SuKe4UVLsFENm4gF3FXqJHKEV1Yoc6creXYucT6Kfbs worker-id=local root=poc-repeat-status:fault parent=poc-repeat-status:fault attempt-id=eaede89ccfb3 step=item sub-dag=poc-status-item sub-run-id=GFUQuipifshNnNvGYLBoqeEWdcNwJuvugbazyM7LmAwF dag=poc-status-item run-id=GFUQuipifshNnNvGYLBoqeEWdcNwJuvugbazyM7LmAwF worker-id=local root=poc-repeat-status:fault parent=poc-status-iteration:7SuKe4UVLsFENm4gF3FXqJHKEV1Yoc6creXYucT6Kfbs attempt-id=1f1326bd0e39 step=work\ntime=2027-01-01T13:19:01.787+01:00 level=INFO msg=\"DAG run finished\" dag=poc-repeat-status run-id=fault worker-id=local attempt-id=5dc14c7b7aa1 step=iteration sub-dag=poc-status-iteration sub-run-id=7SuKe4UVLsFENm4gF3FXqJHKEV1Yoc6creXYucT6Kfbs dag=poc-status-iteration run-id=7SuKe4UVLsFENm4gF3FXqJHKEV1Yoc6creXYucT6Kfbs worker-id=local root=poc-repeat-status:fault parent=poc-repeat-status:fault attempt-id=eaede89ccfb3 step=item sub-dag=poc-status-item sub-run-id=GFUQuipifshNnNvGYLBoqeEWdcNwJuvugbazyM7LmAwF dag=poc-status-item run-id=GFUQuipifshNnNvGYLBoqeEWdcNwJuvugbazyM7LmAwF worker-id=local root=poc-repeat-status:fault parent=poc-status-iteration:7SuKe4UVLsFENm4gF3FXqJHKEV1Yoc6creXYucT6Kfbs attempt-id=1f1326bd0e39 status=succeeded started-at=2027-01-01T13:18:54.698+01:00 finished-at=2027-01-01T13:19:01.787+01:00\ntime=2027-01-01T13:19:01.811+01:00 level=INFO msg=\"Cleaning up temporary DAG file\" dag=poc-repeat-status run-id=fault worker-id=local attempt-id=5dc14c7b7aa1 step=iteration sub-dag=poc-status-iteration sub-run-id=7SuKe4UVLsFENm4gF3FXqJHKEV1Yoc6creXYucT6Kfbs dag=poc-status-iteration run-id=7SuKe4UVLsFENm4gF3FXqJHKEV1Yoc6creXYucT6Kfbs worker-id=local root=poc-repeat-status:fault parent=poc-repeat-status:fault attempt-id=eaede89ccfb3 step=item file=/var/folders/23/_8320z6x0_3bzb6yx47n21vr0000gn/T/dagu/local-dags/poc-status-item-3237918248.yaml\ntime=2027-01-01T13:19:01.814+01:00 level=INFO msg=\"DAG run finished\" dag=poc-repeat-status run-id=fault worker-id=local attempt-id=5dc14c7b7aa1 step=iteration sub-dag=poc-status-iteration sub-run-id=7SuKe4UVLsFENm4gF3FXqJHKEV1Yoc6creXYucT6Kfbs dag=poc-status-iteration run-id=7SuKe4UVLsFENm4gF3FXqJHKEV1Yoc6creXYucT6Kfbs worker-id=local root=poc-repeat-status:fault parent=poc-repeat-status:fault attempt-id=eaede89ccfb3 status=succeeded started-at=2027-01-01T13:18:54.564+01:00 finished-at=2027-01-01T13:19:01.814+01:00\ntime=2027-01-01T13:19:01.842+01:00 level=INFO msg=\"Cleaning up temporary DAG file\" dag=poc-repeat-status run-id=fault worker-id=local attempt-id=5dc14c7b7aa1 step=iteration file=/var/folders/23/_8320z6x0_3bzb6yx47n21vr0000gn/T/dagu/local-dags/poc-status-iteration-1618499717.yaml\ntime=2027-01-01T13:19:01.857+01:00 level=INFO msg=\"Step started\" dag=poc-repeat-status run-id=fault worker-id=local attempt-id=5dc14c7b7aa1 step=guard\ntime=2027-01-01T13:19:01.877+01:00 level=INFO msg=\"DAG run finished\" dag=poc-repeat-status run-id=fault worker-id=local attempt-id=5dc14c7b7aa1 status=succeeded started-at=2027-01-01T13:18:53.406+01:00 finished-at=2027-01-01T13:19:01.877+01:00\n"
+    },
+    {
+      "query": "retry-completed-iterations",
+      "path": "/dag-runs/poc-repeat-status/fault/sub-dag-runs",
+      "http": 200,
+      "data": {
+        "subRuns": [
+          {
+            "dagName": "poc-status-iteration",
+            "dagRunId": "7SuKe4UVLsFENm4gF3FXqJHKEV1Yoc6creXYucT6Kfbs",
+            "finishedAt": "2027-01-01T13:19:01.814+01:00",
+            "params": "fault=\"fail-once\" helper=\"/Users/jiperna/Projects/rfp-responder/PoC/repeat_status_step.py\" state_dir=\"/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/fault\"",
+            "startedAt": "2027-01-01T13:18:54.564+01:00",
+            "status": 4,
+            "statusLabel": "succeeded"
+          },
+          {
+            "dagName": "poc-status-iteration",
+            "dagRunId": "FqpurNBiNG3eTqewWb4kinkyPhJfof7F6CqMLSnhQL4y",
+            "finishedAt": "2027-01-01T13:18:53.499+01:00",
+            "params": "fault=\"fail-once\" helper=\"/Users/jiperna/Projects/rfp-responder/PoC/repeat_status_step.py\" state_dir=\"/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/fault\"",
+            "startedAt": "2027-01-01T13:18:53.471+01:00",
+            "status": 4,
+            "statusLabel": "succeeded"
+          }
+        ]
+      }
+    },
+    {
+      "query": "retry-completed-item",
+      "path": "/dag-runs/poc-repeat-status/fault/sub-dag-runs?parentSubDAGRunId=7SuKe4UVLsFENm4gF3FXqJHKEV1Yoc6creXYucT6Kfbs",
+      "http": 200,
+      "data": {
+        "subRuns": [
+          {
+            "dagName": "poc-status-item",
+            "dagRunId": "GFUQuipifshNnNvGYLBoqeEWdcNwJuvugbazyM7LmAwF",
+            "finishedAt": "2027-01-01T13:19:01.787+01:00",
+            "params": "fault=\"fail-once\" helper=\"/Users/jiperna/Projects/rfp-responder/PoC/repeat_status_step.py\" item_id=\"Q2\" state_dir=\"/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/fault\"",
+            "startedAt": "2027-01-01T13:18:54.698+01:00",
+            "status": 4,
+            "statusLabel": "succeeded"
+          }
+        ]
+      }
+    },
+    {
+      "query": "retry-completed-item",
+      "path": "/dag-runs/poc-repeat-status/fault/sub-dag-runs?parentSubDAGRunId=FqpurNBiNG3eTqewWb4kinkyPhJfof7F6CqMLSnhQL4y",
+      "http": 200,
+      "data": {
+        "subRuns": [
+          {
+            "dagName": "poc-status-item",
+            "dagRunId": "GEMH9qHQr3j6eDJNUL8ykRouMUngNTorLzRQDLQfzuGd",
+            "finishedAt": "2027-01-01T13:18:44.917+01:00",
+            "params": "fault=\"fail-once\" helper=\"/Users/jiperna/Projects/rfp-responder/PoC/repeat_status_step.py\" item_id=\"Q1\" state_dir=\"/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/fault\"",
+            "startedAt": "2027-01-01T13:18:42.819+01:00",
+            "status": 4,
+            "statusLabel": "succeeded"
+          }
+        ]
+      }
+    },
+    {
+      "query": "failed-child-after-retry",
+      "path": "/dag-runs/poc-repeat-status/fault/sub-dag-runs/7zzcEYUPpkqtZaFZyejVzn42bRKTRVdyRCRN3n9Nbuwn",
+      "http": 200,
+      "data": {
+        "dagRunDetails": {
+          "artifactsAvailable": false,
+          "attemptId": "6f0930c383ac",
+          "autoRetryCount": 0,
+          "dagRunId": "7zzcEYUPpkqtZaFZyejVzn42bRKTRVdyRCRN3n9Nbuwn",
+          "finishedAt": "2027-01-01T13:18:53.237+01:00",
+          "labels": null,
+          "log": "/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/home/logs/7zzcEYUPpkqtZaFZyejVzn42bRKTRVdyRCRN3n9Nbuwn.log",
+          "modelUsage": {},
+          "name": "poc-status-item",
+          "nodes": [
+            {
+              "doneCount": 1,
+              "error": "exit status 42",
+              "failureId": "6f0930c383ac.1",
+              "finishedAt": "2027-01-01T13:18:53.237+01:00",
+              "retryCount": 0,
+              "startedAt": "2027-01-01T13:18:46.179+01:00",
+              "status": 2,
+              "statusLabel": "failed",
+              "stderr": "/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/home/logs/run_20270101_121846Z_6f0930c383ac/work.20270101.131846.179.7zzcEYUP.err",
+              "stdout": "/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/home/logs/run_20270101_121846Z_6f0930c383ac/work.20270101.131846.179.7zzcEYUP.out",
+              "step": {
+                "commands": [
+                  {
+                    "args": [
+                      "/Users/jiperna/Projects/rfp-responder/PoC/repeat_status_step.py",
+                      "work",
+                      "/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/fault",
+                      "Q2",
+                      "fail-once",
+                      "fault",
+                      "7zzcEYUPpkqtZaFZyejVzn42bRKTRVdyRCRN3n9Nbuwn",
+                      "6f0930c383ac"
+                    ],
+                    "command": "python3"
+                  }
+                ],
+                "id": "work",
+                "name": "work",
+                "preconditions": []
+              },
+              "subRuns": [],
+              "subRunsRepeated": []
+            }
+          ],
+          "params": "state_dir=/Users/jiperna/Projects/rfp-responder/PoC/.runs/repeat-child-status-0077f488b4a1490199b4c3b506a7c3cc/fault helper=/Users/jiperna/Projects/rfp-responder/PoC/repeat_status_step.py fault=fail-once item_id=Q2",
+          "parentDAGRunId": "4HfRmejQCsgMRpvixKaXaZn3yWQTN2QWUP575G1BDMhr",
+          "parentDAGRunName": "poc-status-iteration",
+          "preconditions": [],
+          "rootDAGRunId": "fault",
+          "rootDAGRunName": "poc-repeat-status",
+          "startedAt": "2027-01-01T13:18:46.143+01:00",
+          "status": 2,
+          "statusLabel": "failed",
+          "tags": null,
+          "triggerType": "subdag",
+          "workerId": "local"
+        }
+      }
+    }
+  ]
+}
