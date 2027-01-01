@@ -32,6 +32,15 @@ These are the focused Dagu-specific checks identified for the current PoC. Use s
 
 A separate Dagu run held its own next step, entered `waiting` and resumed the same run after release. Releasing after the hold was set but before the run entered `waiting` also worked. See [hold/release evidence](evidence/2027-01-01-dagu-wake/hold.json).
 
-**Limits:** The webhook fixture uses a synthetic SQLite serialization mechanism and one-slot Dagu queue; it queues a successor during `stopping` and is a tested candidate, not an agreed production binding. The fixture's retry after connection refusal was performed by the test harness. An accepted webhook with a lost response, application or controller crash, repeated hold/sleep cycles, real review integration and bypass through direct starts were not proven safe by this test. Earlier tests show that direct Dagu starts can bypass the one-slot queue. Choosing the binding and implementing/recovering the coordination remain design and integration work.
+**Limits:** The webhook fixture uses a synthetic SQLite serialization mechanism and one-slot Dagu queue; it queues a successor during `stopping` and is a tested candidate, not an agreed production binding. The fixture's retry after connection refusal was performed by the test harness. Application or controller crash, repeated hold/sleep cycles, real review integration and bypass through direct starts were not proven safe by this test. Earlier tests show that direct Dagu starts can bypass the one-slot queue. A follow-up below tests a lost response and graceful service restarts. Choosing the binding and implementing/recovering the coordination remain design and integration work.
+
+## 4. Accepted wake recovery and lost response — COMPLETE for tested scope
+
+- [x] Test whether an accepted, queued wake remains available after Dagu server and scheduler restarts.
+- [x] Drop the accepted webhook response and reconcile/retry using the known Dagu run ID; check that it executes once.
+
+**Result:** A local proxy forwarded a webhook, observed Dagu accept it, and deliberately dropped the response to the caller. The queued run was visible by its supplied ID before and after a graceful Dagu server restart. Resubmitting the same ID returned 409, and the same queued run executed once after the scheduler restarted. A further same-ID submission after completion also returned 409. See [sanitized evidence](evidence/2027-01-01-dagu-wake-recovery/report.json).
+
+**Limits:** The test uses an isolated single-host Dagu, a controlled response-dropping proxy and graceful service stops. It does not cover sudden process or power loss, a wake never accepted by Dagu, application-side persistence and recovery, real review integration or distributed workers. A 409 must be reconciled with the intended run; it is not itself proof of business completion.
 
 Application identity/admission, human authority and failed-instance recovery questions are tracked in [R14–R16](../reviews/RFP-specification-review-v030.md).

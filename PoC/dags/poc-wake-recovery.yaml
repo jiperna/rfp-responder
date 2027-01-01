@@ -1,0 +1,10 @@
+queue: shared
+params:
+  - name: state_dir
+    required: true
+steps:
+  - id: process
+    env:
+      STATE_DIR: ${params.state_dir}
+      RUN_ID: ${context.run.id}
+    run: printf '%s\n' "$RUN_ID" >> "$STATE_DIR/processed"
