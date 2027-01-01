@@ -293,9 +293,13 @@ Final narrative and export reference the approved immutable baseline only. A com
 
 One active controller per RFP (MVP defaults to one active bid run), exact epoch/fencing and idempotency key, one controlled writer. Distinguish a valid pending business state from infrastructure failure. Bound retries, retrieval and iterations; limit exhaustion is explicit incomplete/failure, not success. No-bid fences late writes and cancels/yields safely; reopening requires an explicit authorised decision. On late clarification, explicitly re-enter Dagu, query actual current work and revise only affected content.
 
+Dagu 2.32.1 PoC traces show that a repeat driven only by a child output can mask failure and that partial success can permit downstream execution. The affected path must fail closed on non-success or invalid control, consistent with the functional specification. A status-aware repeat and post-repeat guard passed the tested cases; the production binding remains to be agreed and verified. Nested status can be inspected through a known root and child IDs, but the latest child listing after retry omitted the earlier failed child; its retained ID could still retrieve its details. Neither this status lookup nor a one-slot queue alone implements item admission or application-held review. See [PoC findings](../PoC/DAGU-ASSESSMENT.md).
+
 Capture run, step, attempt, task and configuration IDs; context selected/retrieved/used, candidate/committed refs; human decisions, failure and receipt IDs; latency, token/usage where exposed and human correction effort. Benchmark cost/quality against a comparable broad-context/manual baseline; unknown metrics remain unknown, not zero. Progress UI renders verified business projections, operator UI displays execution logs.
 
 Agent processes read authorised inputs and write staged candidate outputs only. Don't give them Dagu approval/launch credentials, ledger/approved repo write access or general unrelated source access. Enforce permissions outside prompts. Keep protected original and client-sensitive knowledge scoped; separate human business authority from operator capability. Validate actual Dagu auth, roles/licence, subscription automation and rate limits during Phase 0.
+
+One synthetic Codex task succeeded inside a separately signed-in Dagu sandbox as an owner-authorised PoC alternative; it does not change the intended Claude runtime or prove complete isolation. Dagu states that the sandbox sign-in is accessible to the agent and other sandbox programs while the command runs. Do not treat that sign-in as a credential hidden from those programs; verify the deployment's credential and access boundary before real use.
 
 ## 10. Implementation and validation
 
