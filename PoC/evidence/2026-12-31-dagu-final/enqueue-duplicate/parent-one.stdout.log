@@ -1,0 +1,29 @@
+Succeeded - 2026-12-31T16:31:30.743+01:00
+
+dag: poc-enqueue (4.3s)
+├─log: /private/tmp/rfp-dagu-evidence/enqueue-duplicate-85173c84247b4000b85f00c647f74128/home/logs/poc-enqueue/dag-run_20261231_153130Z_parent-one/dag-run_20261231.163130.741.parent-o.log
+│
+├─enqueue_review (148ms) [succeeded]
+│ ├─stdout: /private/tmp/rfp-dagu-evidence/enqueue-duplicate-85173c84247b4000b85f00c647f74128/home/logs/poc-enqueue/dag-run_20261231_153130Z_parent-one/run_20261231_153130Z_d2da9ea4f1a8/enqueue_review.20261231.163130.800.parent-o.out
+│ │   {
+│ │   "name": "poc-review",
+│ │   "dagRunId": "HJkYwAvhqj74FTctjnHQZKb5i7MEED9DGarMxLDQLMKf",
+│ │   "params": "request_id=\"AP-1\"",
+│ │   "queue": "poc-review",
+│ │   "status": "queued"
+│ │   }
+│ │
+│ └─subdag: HJkYwAvhqj74FTctjnHQZKb5i7MEED9DGarMxLDQLMKf [request_id="AP-1"]
+│ 
+├─record_enqueue (40ms) [succeeded]
+│ └─printf '%s\n' "$RUN_META" > "$METADATA.tmp" && mv "$METADATA.tmp"
+│     "$METADATA"
+│ 
+└─independent (4.0s) [succeeded]
+  └─sleep 4 && printf 'independent scope processed\n' > "$MARKER"
+
+Sub-runs not expanded: 1 not loaded
+Inspect one: dagu status poc-enqueue --run-id parent-one --sub-run-id <sub-run-id>
+
+Result: Succeeded
+

@@ -1,0 +1,279 @@
+{
+  "probe": "webhook-automatic-wake",
+  "dagu_version": "2.32.1",
+  "scope": "Isolated single-host Dagu server and scheduler, synthetic SQLite serialization fixture, one-slot Dagu queue and local authenticated webhook. The STOPPING signal queues the successor before the old run ends; the harness retries a definite pre-delivery connection failure. This is a PoC candidate, not an agreed production binding. No crash, ambiguous lost response, distributed workers, external effects or real review.",
+  "checks": {
+    "sleeping_work_triggered_webhook": true,
+    "starting_work_did_not_trigger_second_controller": true,
+    "running_work_did_not_trigger_second_controller": true,
+    "transition_work_triggered_queued_wake": true,
+    "duplicate_run_id_rejected": true,
+    "all_ready_work_completed_once": true,
+    "one_controller_at_a_time": true,
+    "transition_work_ran_in_new_controller": true,
+    "pre_delivery_failure_retained_ready_work": true,
+    "fixture_retry_delivered_retained_work": true
+  },
+  "observations": [
+    {
+      "item": "Q1",
+      "state_at_wake_check": "asleep",
+      "signal_sent": true,
+      "webhook_http": 200,
+      "returned_run_id": "wake-1",
+      "network_failure": false
+    },
+    {
+      "item": "Q0",
+      "state_at_wake_check": "starting",
+      "signal_sent": false,
+      "webhook_http": null,
+      "returned_run_id": null,
+      "network_failure": false
+    },
+    {
+      "item": "Q2",
+      "state_at_wake_check": "running",
+      "signal_sent": false,
+      "webhook_http": null,
+      "returned_run_id": null,
+      "network_failure": false
+    },
+    {
+      "item": "Q3",
+      "state_at_wake_check": "stopping",
+      "signal_sent": true,
+      "webhook_http": 200,
+      "returned_run_id": "wake-2",
+      "network_failure": false
+    },
+    {
+      "item": "Q4",
+      "state_at_wake_check": "asleep",
+      "signal_sent": true,
+      "webhook_http": null,
+      "returned_run_id": null,
+      "network_failure": true
+    }
+  ],
+  "duplicate_webhook_http": 409,
+  "queued_status": "queued",
+  "runs": [
+    {
+      "id": "wake-1",
+      "status": "succeeded",
+      "startedAt": "2027-01-01T14:30:02.327+01:00",
+      "finishedAt": "2027-01-01T14:30:12.986+01:00"
+    },
+    {
+      "id": "wake-2",
+      "status": "succeeded",
+      "startedAt": "2027-01-01T14:30:13.070+01:00",
+      "finishedAt": "2027-01-01T14:30:16.645+01:00"
+    },
+    {
+      "id": "wake-3",
+      "status": "succeeded",
+      "startedAt": "2027-01-01T14:30:19.759+01:00",
+      "finishedAt": "2027-01-01T14:30:23.342+01:00"
+    }
+  ],
+  "work": [
+    {
+      "id": "Q1",
+      "state": "done"
+    },
+    {
+      "id": "Q0",
+      "state": "done"
+    },
+    {
+      "id": "Q2",
+      "state": "done"
+    },
+    {
+      "id": "Q3",
+      "state": "done"
+    },
+    {
+      "id": "Q4",
+      "state": "done"
+    }
+  ],
+  "events": [
+    {
+      "kind": "wake-check-asleep",
+      "run_id": "wake-1",
+      "item": "Q1",
+      "time_ns": 1798810201843060000
+    },
+    {
+      "kind": "wake-check-starting",
+      "run_id": "unused-while-starting",
+      "item": "Q0",
+      "time_ns": 1798810202188770000
+    },
+    {
+      "kind": "begin",
+      "run_id": "wake-1",
+      "item": null,
+      "time_ns": 1798810202391894000
+    },
+    {
+      "kind": "selected",
+      "run_id": "wake-1",
+      "item": "Q1",
+      "time_ns": 1798810202509673000
+    },
+    {
+      "kind": "work-start",
+      "run_id": "wake-1",
+      "item": "Q1",
+      "time_ns": 1798810202565267000
+    },
+    {
+      "kind": "wake-check-running",
+      "run_id": "unused-while-running",
+      "item": "Q2",
+      "time_ns": 1798810202571581000
+    },
+    {
+      "kind": "work-done",
+      "run_id": "wake-1",
+      "item": "Q1",
+      "time_ns": 1798810204577145000
+    },
+    {
+      "kind": "selected",
+      "run_id": "wake-1",
+      "item": "Q0",
+      "time_ns": 1798810205742850000
+    },
+    {
+      "kind": "work-start",
+      "run_id": "wake-1",
+      "item": "Q0",
+      "time_ns": 1798810205795190000
+    },
+    {
+      "kind": "work-done",
+      "run_id": "wake-1",
+      "item": "Q0",
+      "time_ns": 1798810207800708000
+    },
+    {
+      "kind": "selected",
+      "run_id": "wake-1",
+      "item": "Q2",
+      "time_ns": 1798810208973791000
+    },
+    {
+      "kind": "work-start",
+      "run_id": "wake-1",
+      "item": "Q2",
+      "time_ns": 1798810209025204000
+    },
+    {
+      "kind": "work-done",
+      "run_id": "wake-1",
+      "item": "Q2",
+      "time_ns": 1798810211037134000
+    },
+    {
+      "kind": "stopping",
+      "run_id": "wake-1",
+      "item": null,
+      "time_ns": 1798810212217212000
+    },
+    {
+      "kind": "wake-check-stopping",
+      "run_id": "wake-2",
+      "item": "Q3",
+      "time_ns": 1798810212254839000
+    },
+    {
+      "kind": "finish",
+      "run_id": "wake-1",
+      "item": null,
+      "time_ns": 1798810212979255000
+    },
+    {
+      "kind": "begin",
+      "run_id": "wake-2",
+      "item": null,
+      "time_ns": 1798810213133334000
+    },
+    {
+      "kind": "selected",
+      "run_id": "wake-2",
+      "item": "Q3",
+      "time_ns": 1798810213253708000
+    },
+    {
+      "kind": "work-start",
+      "run_id": "wake-2",
+      "item": "Q3",
+      "time_ns": 1798810213307953000
+    },
+    {
+      "kind": "work-done",
+      "run_id": "wake-2",
+      "item": "Q3",
+      "time_ns": 1798810215319913000
+    },
+    {
+      "kind": "stopping",
+      "run_id": "wake-2",
+      "item": null,
+      "time_ns": 1798810216504741000
+    },
+    {
+      "kind": "finish",
+      "run_id": "wake-2",
+      "item": null,
+      "time_ns": 1798810216637551000
+    },
+    {
+      "kind": "wake-check-asleep",
+      "run_id": "wake-3",
+      "item": "Q4",
+      "time_ns": 1798810216703857000
+    },
+    {
+      "kind": "begin",
+      "run_id": "wake-3",
+      "item": null,
+      "time_ns": 1798810219835715000
+    },
+    {
+      "kind": "selected",
+      "run_id": "wake-3",
+      "item": "Q4",
+      "time_ns": 1798810219956165000
+    },
+    {
+      "kind": "work-start",
+      "run_id": "wake-3",
+      "item": "Q4",
+      "time_ns": 1798810220009052000
+    },
+    {
+      "kind": "work-done",
+      "run_id": "wake-3",
+      "item": "Q4",
+      "time_ns": 1798810222021286000
+    },
+    {
+      "kind": "stopping",
+      "run_id": "wake-3",
+      "item": null,
+      "time_ns": 1798810223196786000
+    },
+    {
+      "kind": "finish",
+      "run_id": "wake-3",
+      "item": null,
+      "time_ns": 1798810223334503000
+    }
+  ]
+}

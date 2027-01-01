@@ -1,0 +1,238 @@
+{
+  "probe": "child-status-rest",
+  "dagu_version": "2.32.1",
+  "scope": "Isolated unauthenticated loopback-only synthetic test server; read-only endpoint, known roots, one child and a two-level nested child. No real deployment auth, repeated children, consistency or pagination testing.",
+  "checks": {
+    "root_and_item_known": true,
+    "child_list_found_id": true,
+    "child_list_running": true,
+    "child_list_contains_item": true,
+    "child_detail_available": true,
+    "child_list_completed": true,
+    "parent_completed": true,
+    "deep_identity_bound": true,
+    "deep_scope_found": true,
+    "deep_item_found_running": true,
+    "deep_item_detail_available": true,
+    "deep_item_completed": true,
+    "deep_parent_completed": true
+  },
+  "observations": [
+    {
+      "query": "children-running",
+      "path": "/dag-runs/poc-child-status/root-run/sub-dag-runs",
+      "http": 200,
+      "data": {
+        "subRuns": [
+          {
+            "dagName": "poc-status-child",
+            "dagRunId": "H7waLBwtM4DZcSAih9ksopueye4gxnCjxCt5G8NXFNiq",
+            "finishedAt": "",
+            "params": "item_id=\"Q1\" state_dir=\"/Users/jiperna/Projects/rfp-responder/PoC/.runs/child-api-1bdfa8b3719e4b96978b5a58fde72ccb\"",
+            "startedAt": "2026-12-31T18:23:36.717+01:00",
+            "status": 1,
+            "statusLabel": "running"
+          }
+        ]
+      }
+    },
+    {
+      "query": "child-running",
+      "path": "/dag-runs/poc-child-status/root-run/sub-dag-runs/H7waLBwtM4DZcSAih9ksopueye4gxnCjxCt5G8NXFNiq",
+      "http": 200,
+      "data": {
+        "dagRunDetails": {
+          "artifactsAvailable": false,
+          "attemptId": "7120b8a4bde5",
+          "autoRetryCount": 0,
+          "dagRunId": "H7waLBwtM4DZcSAih9ksopueye4gxnCjxCt5G8NXFNiq",
+          "finishedAt": "",
+          "labels": [
+            "item=q1"
+          ],
+          "log": "/Users/jiperna/Projects/rfp-responder/PoC/.runs/child-api-1bdfa8b3719e4b96978b5a58fde72ccb/home/logs/H7waLBwtM4DZcSAih9ksopueye4gxnCjxCt5G8NXFNiq.log",
+          "modelUsage": {},
+          "name": "poc-status-child",
+          "nodes": [
+            {
+              "doneCount": 0,
+              "finishedAt": "",
+              "retryCount": 0,
+              "startedAt": "2026-12-31T18:23:36.739+01:00",
+              "status": 1,
+              "statusLabel": "running",
+              "stderr": "/Users/jiperna/Projects/rfp-responder/PoC/.runs/child-api-1bdfa8b3719e4b96978b5a58fde72ccb/home/logs/run_20261231_172336Z_7120b8a4bde5/synthetic_work.20261231.182336.739.H7waLBwt.err",
+              "stdout": "/Users/jiperna/Projects/rfp-responder/PoC/.runs/child-api-1bdfa8b3719e4b96978b5a58fde72ccb/home/logs/run_20261231_172336Z_7120b8a4bde5/synthetic_work.20261231.182336.739.H7waLBwt.out",
+              "step": {
+                "commands": [],
+                "id": "synthetic_work",
+                "name": "synthetic_work",
+                "preconditions": [],
+                "script": "printf '%s\\n%s\\n%s\\n' \"$ROOT_ID\" \"$CHILD_ID\" \"$ITEM_ID\" > \"$STATE_DIR/child-identity\"\nsleep 8"
+              },
+              "subRuns": [],
+              "subRunsRepeated": []
+            }
+          ],
+          "params": "state_dir=/Users/jiperna/Projects/rfp-responder/PoC/.runs/child-api-1bdfa8b3719e4b96978b5a58fde72ccb item_id=Q1",
+          "parentDAGRunId": "root-run",
+          "parentDAGRunName": "poc-child-status",
+          "preconditions": [],
+          "process": {
+            "pid": 4012,
+            "startedAtMs": 1798737816556
+          },
+          "rootDAGRunId": "root-run",
+          "rootDAGRunName": "poc-child-status",
+          "startedAt": "2026-12-31T18:23:36.717+01:00",
+          "status": 1,
+          "statusLabel": "running",
+          "tags": [
+            "item=q1"
+          ],
+          "triggerType": "subdag",
+          "workerId": "local"
+        }
+      }
+    },
+    {
+      "query": "parent-exit",
+      "exit": 0,
+      "stdout": "Succeeded - 2026-12-31T18:23:36.659+01:00\n\ndag: poc-child-status (8.1s)\n\u251c\u2500log: /Users/jiperna/Projects/rfp-responder/PoC/.runs/child-api-1bdfa8b3719e4b96978b5a58fde72ccb/home/logs/poc-child-status/dag-run_20261231_172336Z_root-run/dag-run_20261231.182336.656.root-run.log\n\u2502\n\u2514\u2500process_item (8.1s) [succeeded]\n  \u251c\u2500stdout: /Users/jiperna/Projects/rfp-responder/PoC/.runs/child-api-1bdfa8b3719e4b96978b5a58fde72ccb/home/logs/poc-child-status/dag-run_20261231_172336Z_root-run/run_20261231_172336Z_c1a2e3f875bf/process_item.20261231.182336.686.root-run.out\n  \u2502   {\n  \u2502   \"name\": \"poc-status-child\",\n  \u2502   \"dagRunId\": \"H7waLBwtM4DZcSAih9ksopueye4gxnCjxCt5G8NXFNiq\",\n  \u2502   \"params\":\n  \u2502   \"state_dir=/Users/jiperna/Projects/rfp-responder/PoC/.runs/child-api-1bd\n  \u2502   fa8b3719e4b96978b5a58fde72ccb item_id=Q1\",\n  \u2502   \"outputs\": {},\n  \u2502   \"status\": \"succeeded\"\n  \u2502   }\n  \u2502\n  \u2514\u2500subdag: H7waLBwtM4DZcSAih9ksopueye4gxnCjxCt5G8NXFNiq [item_id=\"Q1\" state_dir=\"/Users/jiperna/Projects/rfp-responder/PoC/.runs/child-api-1bdfa8b3719e4b96978b5a58fde72ccb\"]\n\nResult: Succeeded\n\n",
+      "stderr": "time=2026-12-31T18:23:36.602+01:00 level=INFO msg=\"Executing root dag-run\" dag=poc-child-status run-id=root-run params=\"state_dir=/Users/jiperna/Projects/rfp-responder/PoC/.runs/child-api-1bdfa8b3719e4b96978b5a58fde72ccb item_id=Q1\"\ntime=2026-12-31T18:23:36.686+01:00 level=INFO msg=\"DAG run started\" dag=poc-child-status run-id=root-run worker-id=local attempt-id=c1a2e3f875bf params=\"[state_dir=/Users/jiperna/Projects/rfp-responder/PoC/.runs/child-api-1bdfa8b3719e4b96978b5a58fde72ccb item_id=Q1]\"\ntime=2026-12-31T18:23:36.686+01:00 level=INFO msg=\"Step started\" dag=poc-child-status run-id=root-run worker-id=local attempt-id=c1a2e3f875bf step=process_item\ntime=2026-12-31T18:23:36.704+01:00 level=INFO msg=\"Executing sub DAG via injected sub-workflow runner\" dag=poc-child-status run-id=root-run worker-id=local attempt-id=c1a2e3f875bf step=process_item sub-dag=poc-status-child sub-run-id=H7waLBwtM4DZcSAih9ksopueye4gxnCjxCt5G8NXFNiq\ntime=2026-12-31T18:23:36.739+01:00 level=INFO msg=\"DAG run started\" dag=poc-child-status run-id=root-run worker-id=local attempt-id=c1a2e3f875bf step=process_item sub-dag=poc-status-child sub-run-id=H7waLBwtM4DZcSAih9ksopueye4gxnCjxCt5G8NXFNiq dag=poc-status-child run-id=H7waLBwtM4DZcSAih9ksopueye4gxnCjxCt5G8NXFNiq worker-id=local root=poc-child-status:root-run parent=poc-child-status:root-run attempt-id=7120b8a4bde5 params=\"[state_dir=/Users/jiperna/Projects/rfp-responder/PoC/.runs/child-api-1bdfa8b3719e4b96978b5a58fde72ccb item_id=Q1]\"\ntime=2026-12-31T18:23:36.739+01:00 level=INFO msg=\"Step started\" dag=poc-child-status run-id=root-run worker-id=local attempt-id=c1a2e3f875bf step=process_item sub-dag=poc-status-child sub-run-id=H7waLBwtM4DZcSAih9ksopueye4gxnCjxCt5G8NXFNiq dag=poc-status-child run-id=H7waLBwtM4DZcSAih9ksopueye4gxnCjxCt5G8NXFNiq worker-id=local root=poc-child-status:root-run parent=poc-child-status:root-run attempt-id=7120b8a4bde5 step=synthetic_work\ntime=2026-12-31T18:23:44.768+01:00 level=INFO msg=\"DAG run finished\" dag=poc-child-status run-id=root-run worker-id=local attempt-id=c1a2e3f875bf step=process_item sub-dag=poc-status-child sub-run-id=H7waLBwtM4DZcSAih9ksopueye4gxnCjxCt5G8NXFNiq dag=poc-status-child run-id=H7waLBwtM4DZcSAih9ksopueye4gxnCjxCt5G8NXFNiq worker-id=local root=poc-child-status:root-run parent=poc-child-status:root-run attempt-id=7120b8a4bde5 status=succeeded started-at=2026-12-31T18:23:36.717+01:00 finished-at=2026-12-31T18:23:44.768+01:00\ntime=2026-12-31T18:23:44.793+01:00 level=INFO msg=\"Cleaning up temporary DAG file\" dag=poc-child-status run-id=root-run worker-id=local attempt-id=c1a2e3f875bf step=process_item file=/var/folders/23/_8320z6x0_3bzb6yx47n21vr0000gn/T/dagu/local-dags/poc-status-child-984811581.yaml\ntime=2026-12-31T18:23:44.795+01:00 level=INFO msg=\"DAG run finished\" dag=poc-child-status run-id=root-run worker-id=local attempt-id=c1a2e3f875bf status=succeeded started-at=2026-12-31T18:23:36.659+01:00 finished-at=2026-12-31T18:23:44.795+01:00\n"
+    },
+    {
+      "query": "children-completed",
+      "path": "/dag-runs/poc-child-status/root-run/sub-dag-runs",
+      "http": 200,
+      "data": {
+        "subRuns": [
+          {
+            "dagName": "poc-status-child",
+            "dagRunId": "H7waLBwtM4DZcSAih9ksopueye4gxnCjxCt5G8NXFNiq",
+            "finishedAt": "2026-12-31T18:23:44.768+01:00",
+            "params": "item_id=\"Q1\" state_dir=\"/Users/jiperna/Projects/rfp-responder/PoC/.runs/child-api-1bdfa8b3719e4b96978b5a58fde72ccb\"",
+            "startedAt": "2026-12-31T18:23:36.717+01:00",
+            "status": 4,
+            "statusLabel": "succeeded"
+          }
+        ]
+      }
+    },
+    {
+      "query": "deep-root-children-running",
+      "path": "/dag-runs/poc-deep-status/root-deep/sub-dag-runs",
+      "http": 200,
+      "data": {
+        "subRuns": [
+          {
+            "dagName": "poc-status-scope",
+            "dagRunId": "B7hNv7wsXH3JH7C6ya7oCbMCdFvEgn4SCtGx1NLzXsj5",
+            "finishedAt": "",
+            "params": "item_id=\"Q1\" state_dir=\"/Users/jiperna/Projects/rfp-responder/PoC/.runs/child-api-1bdfa8b3719e4b96978b5a58fde72ccb\"",
+            "startedAt": "2026-12-31T18:23:44.973+01:00",
+            "status": 1,
+            "statusLabel": "running"
+          }
+        ]
+      }
+    },
+    {
+      "query": "deep-scope-children-running",
+      "path": "/dag-runs/poc-deep-status/root-deep/sub-dag-runs?parentSubDAGRunId=B7hNv7wsXH3JH7C6ya7oCbMCdFvEgn4SCtGx1NLzXsj5",
+      "http": 200,
+      "data": {
+        "subRuns": [
+          {
+            "dagName": "poc-status-deep-item",
+            "dagRunId": "43d5myfPZdPndJpz2myjeztYJXPQbsosC1MwUpgzErRs",
+            "finishedAt": "",
+            "params": "item_id=\"Q1\" state_dir=\"/Users/jiperna/Projects/rfp-responder/PoC/.runs/child-api-1bdfa8b3719e4b96978b5a58fde72ccb\"",
+            "startedAt": "2026-12-31T18:23:45.045+01:00",
+            "status": 1,
+            "statusLabel": "running"
+          }
+        ]
+      }
+    },
+    {
+      "query": "deep-item-running",
+      "path": "/dag-runs/poc-deep-status/root-deep/sub-dag-runs/43d5myfPZdPndJpz2myjeztYJXPQbsosC1MwUpgzErRs",
+      "http": 200,
+      "data": {
+        "dagRunDetails": {
+          "artifactsAvailable": false,
+          "attemptId": "ce3582077122",
+          "autoRetryCount": 0,
+          "dagRunId": "43d5myfPZdPndJpz2myjeztYJXPQbsosC1MwUpgzErRs",
+          "finishedAt": "",
+          "labels": null,
+          "log": "/Users/jiperna/Projects/rfp-responder/PoC/.runs/child-api-1bdfa8b3719e4b96978b5a58fde72ccb/home/logs/43d5myfPZdPndJpz2myjeztYJXPQbsosC1MwUpgzErRs.log",
+          "modelUsage": {},
+          "name": "poc-status-deep-item",
+          "nodes": [
+            {
+              "doneCount": 0,
+              "finishedAt": "",
+              "retryCount": 0,
+              "startedAt": "2026-12-31T18:23:45.076+01:00",
+              "status": 1,
+              "statusLabel": "running",
+              "stderr": "/Users/jiperna/Projects/rfp-responder/PoC/.runs/child-api-1bdfa8b3719e4b96978b5a58fde72ccb/home/logs/run_20261231_172345Z_ce3582077122/synthetic_work.20261231.182345.076.43d5myfP.err",
+              "stdout": "/Users/jiperna/Projects/rfp-responder/PoC/.runs/child-api-1bdfa8b3719e4b96978b5a58fde72ccb/home/logs/run_20261231_172345Z_ce3582077122/synthetic_work.20261231.182345.076.43d5myfP.out",
+              "step": {
+                "commands": [],
+                "id": "synthetic_work",
+                "name": "synthetic_work",
+                "preconditions": [],
+                "script": "printf '%s\\n%s\\n%s\\n' \"$ROOT_ID\" \"$CHILD_ID\" \"$ITEM_ID\" > \"$STATE_DIR/deep-child-identity\"\nsleep 8"
+              },
+              "subRuns": [],
+              "subRunsRepeated": []
+            }
+          ],
+          "params": "state_dir=/Users/jiperna/Projects/rfp-responder/PoC/.runs/child-api-1bdfa8b3719e4b96978b5a58fde72ccb item_id=Q1",
+          "parentDAGRunId": "B7hNv7wsXH3JH7C6ya7oCbMCdFvEgn4SCtGx1NLzXsj5",
+          "parentDAGRunName": "poc-status-scope",
+          "preconditions": [],
+          "process": {
+            "pid": 4016,
+            "startedAtMs": 1798737824818
+          },
+          "rootDAGRunId": "root-deep",
+          "rootDAGRunName": "poc-deep-status",
+          "startedAt": "2026-12-31T18:23:45.045+01:00",
+          "status": 1,
+          "statusLabel": "running",
+          "tags": null,
+          "triggerType": "subdag",
+          "workerId": "local"
+        }
+      }
+    },
+    {
+      "query": "deep-parent-exit",
+      "exit": 0,
+      "stdout": "Succeeded - 2026-12-31T18:23:44.913+01:00\n\ndag: poc-deep-status (8.2s)\n\u251c\u2500log: /Users/jiperna/Projects/rfp-responder/PoC/.runs/child-api-1bdfa8b3719e4b96978b5a58fde72ccb/home/logs/poc-deep-status/dag-run_20261231_172344Z_root-deep/dag-run_20261231.182344.912.root-dee.log\n\u2502\n\u2514\u2500scope (8.2s) [succeeded]\n  \u251c\u2500stdout: /Users/jiperna/Projects/rfp-responder/PoC/.runs/child-api-1bdfa8b3719e4b96978b5a58fde72ccb/home/logs/poc-deep-status/dag-run_20261231_172344Z_root-deep/run_20261231_172344Z_6943d831140d/scope.20261231.182344.944.root-dee.out\n  \u2502   {\n  \u2502   \"name\": \"poc-status-scope\",\n  \u2502   \"dagRunId\": \"B7hNv7wsXH3JH7C6ya7oCbMCdFvEgn4SCtGx1NLzXsj5\",\n  \u2502   \"params\":\n  \u2502   \"state_dir=/Users/jiperna/Projects/rfp-responder/PoC/.runs/child-api-1bd\n  \u2502   fa8b3719e4b96978b5a58fde72ccb item_id=Q1\",\n  \u2502   \"outputs\": {},\n  \u2502   \"status\": \"succeeded\"\n  \u2502   }\n  \u2502\n  \u2514\u2500subdag: B7hNv7wsXH3JH7C6ya7oCbMCdFvEgn4SCtGx1NLzXsj5 [item_id=\"Q1\" state_dir=\"/Users/jiperna/Projects/rfp-responder/PoC/.runs/child-api-1bdfa8b3719e4b96978b5a58fde72ccb\"]\n\nResult: Succeeded\n\n",
+      "stderr": "time=2026-12-31T18:23:44.871+01:00 level=INFO msg=\"Executing root dag-run\" dag=poc-deep-status run-id=root-deep params=\"state_dir=/Users/jiperna/Projects/rfp-responder/PoC/.runs/child-api-1bdfa8b3719e4b96978b5a58fde72ccb item_id=Q1\"\ntime=2026-12-31T18:23:44.944+01:00 level=INFO msg=\"DAG run started\" dag=poc-deep-status run-id=root-deep worker-id=local attempt-id=6943d831140d params=\"[state_dir=/Users/jiperna/Projects/rfp-responder/PoC/.runs/child-api-1bdfa8b3719e4b96978b5a58fde72ccb item_id=Q1]\"\ntime=2026-12-31T18:23:44.944+01:00 level=INFO msg=\"Step started\" dag=poc-deep-status run-id=root-deep worker-id=local attempt-id=6943d831140d step=scope\ntime=2026-12-31T18:23:44.961+01:00 level=INFO msg=\"Executing sub DAG via injected sub-workflow runner\" dag=poc-deep-status run-id=root-deep worker-id=local attempt-id=6943d831140d step=scope sub-dag=poc-status-scope sub-run-id=B7hNv7wsXH3JH7C6ya7oCbMCdFvEgn4SCtGx1NLzXsj5\ntime=2026-12-31T18:23:44.994+01:00 level=INFO msg=\"DAG run started\" dag=poc-deep-status run-id=root-deep worker-id=local attempt-id=6943d831140d step=scope sub-dag=poc-status-scope sub-run-id=B7hNv7wsXH3JH7C6ya7oCbMCdFvEgn4SCtGx1NLzXsj5 dag=poc-status-scope run-id=B7hNv7wsXH3JH7C6ya7oCbMCdFvEgn4SCtGx1NLzXsj5 worker-id=local root=poc-deep-status:root-deep parent=poc-deep-status:root-deep attempt-id=1dd79f311c67 params=\"[state_dir=/Users/jiperna/Projects/rfp-responder/PoC/.runs/child-api-1bdfa8b3719e4b96978b5a58fde72ccb item_id=Q1]\"\ntime=2026-12-31T18:23:44.994+01:00 level=INFO msg=\"Step started\" dag=poc-deep-status run-id=root-deep worker-id=local attempt-id=6943d831140d step=scope sub-dag=poc-status-scope sub-run-id=B7hNv7wsXH3JH7C6ya7oCbMCdFvEgn4SCtGx1NLzXsj5 dag=poc-status-scope run-id=B7hNv7wsXH3JH7C6ya7oCbMCdFvEgn4SCtGx1NLzXsj5 worker-id=local root=poc-deep-status:root-deep parent=poc-deep-status:root-deep attempt-id=1dd79f311c67 step=identify_scope\ntime=2026-12-31T18:23:45.020+01:00 level=INFO msg=\"Step started\" dag=poc-deep-status run-id=root-deep worker-id=local attempt-id=6943d831140d step=scope sub-dag=poc-status-scope sub-run-id=B7hNv7wsXH3JH7C6ya7oCbMCdFvEgn4SCtGx1NLzXsj5 dag=poc-status-scope run-id=B7hNv7wsXH3JH7C6ya7oCbMCdFvEgn4SCtGx1NLzXsj5 worker-id=local root=poc-deep-status:root-deep parent=poc-deep-status:root-deep attempt-id=1dd79f311c67 step=process_item\ntime=2026-12-31T18:23:45.035+01:00 level=INFO msg=\"Executing sub DAG via injected sub-workflow runner\" dag=poc-deep-status run-id=root-deep worker-id=local attempt-id=6943d831140d step=scope sub-dag=poc-status-scope sub-run-id=B7hNv7wsXH3JH7C6ya7oCbMCdFvEgn4SCtGx1NLzXsj5 dag=poc-status-scope run-id=B7hNv7wsXH3JH7C6ya7oCbMCdFvEgn4SCtGx1NLzXsj5 worker-id=local root=poc-deep-status:root-deep parent=poc-deep-status:root-deep attempt-id=1dd79f311c67 step=process_item sub-dag=poc-status-deep-item sub-run-id=43d5myfPZdPndJpz2myjeztYJXPQbsosC1MwUpgzErRs\ntime=2026-12-31T18:23:45.076+01:00 level=INFO msg=\"DAG run started\" dag=poc-deep-status run-id=root-deep worker-id=local attempt-id=6943d831140d step=scope sub-dag=poc-status-scope sub-run-id=B7hNv7wsXH3JH7C6ya7oCbMCdFvEgn4SCtGx1NLzXsj5 dag=poc-status-scope run-id=B7hNv7wsXH3JH7C6ya7oCbMCdFvEgn4SCtGx1NLzXsj5 worker-id=local root=poc-deep-status:root-deep parent=poc-deep-status:root-deep attempt-id=1dd79f311c67 step=process_item sub-dag=poc-status-deep-item sub-run-id=43d5myfPZdPndJpz2myjeztYJXPQbsosC1MwUpgzErRs dag=poc-status-deep-item run-id=43d5myfPZdPndJpz2myjeztYJXPQbsosC1MwUpgzErRs worker-id=local root=poc-deep-status:root-deep parent=poc-status-scope:B7hNv7wsXH3JH7C6ya7oCbMCdFvEgn4SCtGx1NLzXsj5 attempt-id=ce3582077122 params=\"[state_dir=/Users/jiperna/Projects/rfp-responder/PoC/.runs/child-api-1bdfa8b3719e4b96978b5a58fde72ccb item_id=Q1]\"\ntime=2026-12-31T18:23:45.076+01:00 level=INFO msg=\"Step started\" dag=poc-deep-status run-id=root-deep worker-id=local attempt-id=6943d831140d step=scope sub-dag=poc-status-scope sub-run-id=B7hNv7wsXH3JH7C6ya7oCbMCdFvEgn4SCtGx1NLzXsj5 dag=poc-status-scope run-id=B7hNv7wsXH3JH7C6ya7oCbMCdFvEgn4SCtGx1NLzXsj5 worker-id=local root=poc-deep-status:root-deep parent=poc-deep-status:root-deep attempt-id=1dd79f311c67 step=process_item sub-dag=poc-status-deep-item sub-run-id=43d5myfPZdPndJpz2myjeztYJXPQbsosC1MwUpgzErRs dag=poc-status-deep-item run-id=43d5myfPZdPndJpz2myjeztYJXPQbsosC1MwUpgzErRs worker-id=local root=poc-deep-status:root-deep parent=poc-status-scope:B7hNv7wsXH3JH7C6ya7oCbMCdFvEgn4SCtGx1NLzXsj5 attempt-id=ce3582077122 step=synthetic_work\ntime=2026-12-31T18:23:53.104+01:00 level=INFO msg=\"DAG run finished\" dag=poc-deep-status run-id=root-deep worker-id=local attempt-id=6943d831140d step=scope sub-dag=poc-status-scope sub-run-id=B7hNv7wsXH3JH7C6ya7oCbMCdFvEgn4SCtGx1NLzXsj5 dag=poc-status-scope run-id=B7hNv7wsXH3JH7C6ya7oCbMCdFvEgn4SCtGx1NLzXsj5 worker-id=local root=poc-deep-status:root-deep parent=poc-deep-status:root-deep attempt-id=1dd79f311c67 step=process_item sub-dag=poc-status-deep-item sub-run-id=43d5myfPZdPndJpz2myjeztYJXPQbsosC1MwUpgzErRs dag=poc-status-deep-item run-id=43d5myfPZdPndJpz2myjeztYJXPQbsosC1MwUpgzErRs worker-id=local root=poc-deep-status:root-deep parent=poc-status-scope:B7hNv7wsXH3JH7C6ya7oCbMCdFvEgn4SCtGx1NLzXsj5 attempt-id=ce3582077122 status=succeeded started-at=2026-12-31T18:23:45.045+01:00 finished-at=2026-12-31T18:23:53.104+01:00\ntime=2026-12-31T18:23:53.125+01:00 level=INFO msg=\"Cleaning up temporary DAG file\" dag=poc-deep-status run-id=root-deep worker-id=local attempt-id=6943d831140d step=scope sub-dag=poc-status-scope sub-run-id=B7hNv7wsXH3JH7C6ya7oCbMCdFvEgn4SCtGx1NLzXsj5 dag=poc-status-scope run-id=B7hNv7wsXH3JH7C6ya7oCbMCdFvEgn4SCtGx1NLzXsj5 worker-id=local root=poc-deep-status:root-deep parent=poc-deep-status:root-deep attempt-id=1dd79f311c67 step=process_item file=/var/folders/23/_8320z6x0_3bzb6yx47n21vr0000gn/T/dagu/local-dags/poc-status-deep-item-3114809771.yaml\ntime=2026-12-31T18:23:53.129+01:00 level=INFO msg=\"DAG run finished\" dag=poc-deep-status run-id=root-deep worker-id=local attempt-id=6943d831140d step=scope sub-dag=poc-status-scope sub-run-id=B7hNv7wsXH3JH7C6ya7oCbMCdFvEgn4SCtGx1NLzXsj5 dag=poc-status-scope run-id=B7hNv7wsXH3JH7C6ya7oCbMCdFvEgn4SCtGx1NLzXsj5 worker-id=local root=poc-deep-status:root-deep parent=poc-deep-status:root-deep attempt-id=1dd79f311c67 status=succeeded started-at=2026-12-31T18:23:44.973+01:00 finished-at=2026-12-31T18:23:53.129+01:00\ntime=2026-12-31T18:23:53.147+01:00 level=INFO msg=\"Cleaning up temporary DAG file\" dag=poc-deep-status run-id=root-deep worker-id=local attempt-id=6943d831140d step=scope file=/var/folders/23/_8320z6x0_3bzb6yx47n21vr0000gn/T/dagu/local-dags/poc-status-scope-139687843.yaml\ntime=2026-12-31T18:23:53.150+01:00 level=INFO msg=\"DAG run finished\" dag=poc-deep-status run-id=root-deep worker-id=local attempt-id=6943d831140d status=succeeded started-at=2026-12-31T18:23:44.913+01:00 finished-at=2026-12-31T18:23:53.150+01:00\n"
+    },
+    {
+      "query": "deep-scope-children-completed",
+      "path": "/dag-runs/poc-deep-status/root-deep/sub-dag-runs?parentSubDAGRunId=B7hNv7wsXH3JH7C6ya7oCbMCdFvEgn4SCtGx1NLzXsj5",
+      "http": 200,
+      "data": {
+        "subRuns": [
+          {
+            "dagName": "poc-status-deep-item",
+            "dagRunId": "43d5myfPZdPndJpz2myjeztYJXPQbsosC1MwUpgzErRs",
+            "finishedAt": "2026-12-31T18:23:53.104+01:00",
+            "params": "item_id=\"Q1\" state_dir=\"/Users/jiperna/Projects/rfp-responder/PoC/.runs/child-api-1bdfa8b3719e4b96978b5a58fde72ccb\"",
+            "startedAt": "2026-12-31T18:23:45.045+01:00",
+            "status": 4,
+            "statusLabel": "succeeded"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "probe": "stale-rebind",
+  "dagu_version": "2.32.1",
+  "command": [
+    "/private/tmp/dagu-poc-bin/dagu",
+    "start",
+    "--recursive-output",
+    "--run-id",
+    "rebind",
+    "/Users/jiperna/Projects/rfp-responder/PoC/dags/poc-rebind.yaml",
+    "--",
+    "poc_dir=/Users/jiperna/Projects/rfp-responder/PoC",
+    "state_dir=/private/tmp/rfp-dagu-evidence/rebind-cae9c3bdfcaf47ed95b35a12ed98c48c/state"
+  ],
+  "checks": {
+    "dagu_succeeded": true,
+    "stale_yielded_rebind": true,
+    "new_attempt_and_key": true,
+    "only_rebound_model_call": true,
+    "no_stale_receipt": true
+  },
+  "verdict": "PASS",
+  "scope": "partial POC-07: simulated model and single-writer fixture; no semantic correction or true concurrent stale race"
+}

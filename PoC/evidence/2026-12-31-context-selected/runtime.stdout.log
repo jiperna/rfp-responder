@@ -1,0 +1,31 @@
+Succeeded - 2026-12-31T10:09:47.603+01:00
+
+dag: poc-context (526ms)
+├─log: /private/tmp/rfp-dagu-evidence/context-98605368e0eb40aabd1d8902e391d524/home/logs/poc-context/dag-run_20261231_090947Z_context-probe/dag-run_20261231.100947.596.context-.log
+│
+├─primary (65ms) [succeeded]
+│ └─python3 "$POC_DIR/context_cli.py" primary
+│ 
+├─supporting (63ms) [succeeded]
+│ └─python3 "$POC_DIR/context_cli.py" supporting
+│ 
+├─synthesize (60ms) [succeeded]
+│ └─python3 "$POC_DIR/context_cli.py" synthesize
+│ 
+├─adversarial_check (62ms) [succeeded]
+│ └─python3 "$POC_DIR/context_cli.py" adversarial-check
+│ 
+├─synthetic_review (64ms) [succeeded]
+│ └─python3 "$POC_DIR/context_cli.py" synthetic-review
+│ 
+├─publish (61ms) [succeeded]
+│ └─python3 "$POC_DIR/context_cli.py" publish
+│ 
+├─Q1 (60ms) [succeeded]
+│ └─python3 "$POC_DIR/context_cli.py" Q1
+│ 
+└─Q2 (51ms) [succeeded]
+  └─python3 "$POC_DIR/context_cli.py" Q2
+
+Result: Succeeded
+

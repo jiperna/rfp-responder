@@ -1,0 +1,9 @@
+time=2026-12-31T09:31:03.864+01:00 level=INFO msg="Executing root dag-run" dag=poc-routes run-id=unknown params="poc_dir=/Users/jiperna/Projects/rfp-responder/PoC route=unknown marker=/private/tmp/rfp-dagu-evidence/routes-c94a37e0427940dc9ffcbe3ac8a8fc17/unknown.marker"
+time=2026-12-31T09:31:03.923+01:00 level=INFO msg="DAG run started" dag=poc-routes run-id=unknown worker-id=local attempt-id=63cbd0a2ee06 params="[poc_dir=/Users/jiperna/Projects/rfp-responder/PoC route=unknown marker=/private/tmp/rfp-dagu-evidence/routes-c94a37e0427940dc9ffcbe3ac8a8fc17/unknown.marker]"
+time=2026-12-31T09:31:03.923+01:00 level=INFO msg="Step started" dag=poc-routes run-id=unknown worker-id=local attempt-id=63cbd0a2ee06 step=validate_route
+time=2026-12-31T09:31:03.980+01:00 level=INFO msg="DAG run finished" dag=poc-routes run-id=unknown worker-id=local attempt-id=63cbd0a2ee06 status=failed started-at=2026-12-31T09:31:03.884+01:00 finished-at=2026-12-31T09:31:03.980+01:00
+time=2026-12-31T09:31:03.999+01:00 level=ERROR msg="Failed to execute dag-run" dag=poc-routes run-id=unknown err="exit status 2\nrecent stderr (tail):\nunknown route\n"
+Error: failed to execute the dag-run poc-routes (dag-run ID: unknown): exit status 2
+recent stderr (tail):
+unknown route
+

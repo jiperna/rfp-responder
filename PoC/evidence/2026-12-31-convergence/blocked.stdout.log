@@ -1,0 +1,29 @@
+Succeeded - 2026-12-31T10:13:42.303+01:00
+
+dag: poc-controller (208ms)
+├─log: /private/tmp/rfp-dagu-evidence/convergence-4dad8160d1824670aed705535e4910ff/home/logs/poc-controller/dag-run_20261231_091342Z_blocked/dag-run_20261231.101342.302.blocked.log
+│
+└─iteration (178ms) [succeeded]
+  ├─stdout: /private/tmp/rfp-dagu-evidence/convergence-4dad8160d1824670aed705535e4910ff/home/logs/poc-controller/dag-run_20261231_091342Z_blocked/run_20261231_091342Z_482446d0f32b/iteration.20261231.101342.333.blocked.out
+  │   {
+  │   "name": "poc-iteration",
+  │   "dagRunId": "G2PdsKsHmfZBrnfubY4iUrbRLMgriKSiNmgMyPAsnNM2",
+  │   "params":
+  │   "state_dir=/private/tmp/rfp-dagu-evidence/convergence-4dad8160d1824670ae
+  │   d705535e4910ff/blocked
+  │   poc_dir=/Users/jiperna/Projects/rfp-responder/PoC",
+  │   "outputs": {},
+  │   "outputValues": {
+  │   "done": "true"
+  │   },
+  │   "status": "succeeded"
+  │   }
+  │
+  └─subdag: G2PdsKsHmfZBrnfubY4iUrbRLMgriKSiNmgMyPAsnNM2 [poc_dir="/Users/jiperna/Projects/rfp-responder/PoC" state_dir="/private/tmp/rfp-dagu-evidence/convergence-4dad8160d1824670aed705535e4910ff/blocked"] (poc-iteration: succeeded)
+    ├─query (67ms) [succeeded]
+    │ └─python3 "$POC_DIR/operations.py" query-controller
+    │ 
+    └─scope [skipped]
+
+Result: Succeeded
+

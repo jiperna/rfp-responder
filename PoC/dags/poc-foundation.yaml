@@ -1,0 +1,38 @@
+type: chain
+params:
+  - name: poc_dir
+    required: true
+  - name: state_dir
+    required: true
+steps:
+  - id: initialize
+    run: python3 "$POC_DIR/foundation_cli.py" initialize
+    env: { POC_DIR: "${params.poc_dir}", POC_STATE_DIR: "${params.state_dir}" }
+  - id: bind_initial
+    run: python3 "$POC_DIR/foundation_cli.py" bind-consumer
+    env: { POC_DIR: "${params.poc_dir}", POC_STATE_DIR: "${params.state_dir}" }
+  - id: change_foundation
+    run: python3 "$POC_DIR/foundation_cli.py" change-foundation
+    env: { POC_DIR: "${params.poc_dir}", POC_STATE_DIR: "${params.state_dir}" }
+  - id: stale_publication
+    run: python3 "$POC_DIR/foundation_cli.py" publish-consumer
+    env: { POC_DIR: "${params.poc_dir}", POC_STATE_DIR: "${params.state_dir}" }
+    outputs:
+      - name: status
+  - id: guard_stale
+    run: test "$STATUS" = stale_input
+    env: { STATUS: "${steps.stale_publication.outputs.status}" }
+  - id: independent
+    run: python3 "$POC_DIR/foundation_cli.py" independent
+    env: { POC_DIR: "${params.poc_dir}", POC_STATE_DIR: "${params.state_dir}" }
+  - id: rebind
+    run: python3 "$POC_DIR/foundation_cli.py" bind-consumer
+    env: { POC_DIR: "${params.poc_dir}", POC_STATE_DIR: "${params.state_dir}" }
+  - id: publish_current
+    run: python3 "$POC_DIR/foundation_cli.py" publish-consumer
+    env: { POC_DIR: "${params.poc_dir}", POC_STATE_DIR: "${params.state_dir}" }
+    outputs:
+      - name: status
+  - id: guard_current
+    run: test "$STATUS" = success
+    env: { STATUS: "${steps.publish_current.outputs.status}" }

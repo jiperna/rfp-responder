@@ -1,0 +1,21 @@
+max_active_runs: 1
+params:
+  - name: item_id
+    required: true
+  - name: label
+    required: true
+  - name: events
+    required: true
+  - name: helper
+    required: true
+  - name: outcome
+    required: true
+steps:
+  - id: synthetic_work
+    env:
+      ITEM_ID: ${params.item_id}
+      LABEL: ${params.label}
+      EVENTS: ${params.events}
+      HELPER: ${params.helper}
+      OUTCOME: ${params.outcome}
+    run: python3 "$HELPER" "$EVENTS" "$ITEM_ID" "$LABEL" "$OUTCOME"

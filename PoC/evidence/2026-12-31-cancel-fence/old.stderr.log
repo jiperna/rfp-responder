@@ -1,0 +1,8 @@
+time=2026-12-31T09:41:23.732+01:00 level=INFO msg="Executing root dag-run" dag=poc-cancel run-id=old-run params="delay=30"
+time=2026-12-31T09:41:23.813+01:00 level=INFO msg="DAG run started" dag=poc-cancel run-id=old-run worker-id=local attempt-id=099d05568897 params="[delay=30]"
+time=2026-12-31T09:41:23.813+01:00 level=INFO msg="Step started" dag=poc-cancel run-id=old-run worker-id=local attempt-id=099d05568897 step=wait
+time=2026-12-31T09:41:24.059+01:00 level=INFO msg="Stop request received" dag=poc-cancel run-id=old-run worker-id=local attempt-id=099d05568897
+time=2026-12-31T09:41:24.059+01:00 level=INFO msg="Stopping running child processes" dag=poc-cancel run-id=old-run worker-id=local attempt-id=099d05568897 stop-mode=graceful signal=terminated allow-override=true max-cleanup-time=5s
+time=2026-12-31T09:41:24.059+01:00 level=INFO msg="Requesting step stop" dag=poc-cancel run-id=old-run worker-id=local attempt-id=099d05568897 stop-mode=graceful signal=terminated step=wait
+time=2026-12-31T09:41:24.063+01:00 level=INFO msg="Workflow steps have stopped" dag=poc-cancel run-id=old-run worker-id=local attempt-id=099d05568897
+time=2026-12-31T09:41:24.063+01:00 level=INFO msg="DAG run finished" dag=poc-cancel run-id=old-run worker-id=local attempt-id=099d05568897 status=aborted started-at=2026-12-31T09:41:23.778+01:00 finished-at=2026-12-31T09:41:24.063+01:00

@@ -1,0 +1,19 @@
+Succeeded - 2026-12-31T09:58:46.962+01:00
+
+dag: poc-sandbox (456ms)
+├─log: /private/tmp/rfp-dagu-sandbox/home/logs/poc-sandbox/dag-run_20261231_085846Z_sandbox-ef210a99f1fb421c86989e058274ec07/dag-run_20261231.095846.961.sandbox-.log
+│
+└─restricted_process (420ms) [succeeded]
+  ├─stdout: /private/tmp/rfp-dagu-sandbox/home/logs/poc-sandbox/dag-run_20261231_085846Z_sandbox-ef210a99f1fb421c86989e058274ec07/run_20261231_085846Z_ef3afa7fc7b5/restricted_process.20261231.095846.998.sandbox-.out
+  │   guest path writable; verify host sentinel separately
+  │   host sentinel absent; external connection refused
+  └─stderr: /private/tmp/rfp-dagu-sandbox/home/logs/poc-sandbox/dag-run_20261231_085846Z_sandbox-ef210a99f1fb421c86989e058274ec07/run_20261231_085846Z_ef3afa7fc7b5/restricted_process.20261231.095846.998.sandbox-.err
+      Dagu makes the sandbox from
+      node:26@sha256:8a34798af6f10c870a6275d389d816a2db2a940dd3287fe97b2b7e26554
+      561b6
+      (sha256:8a34798af6f10c870a6275d389d816a2db2a940dd3287fe97b2b7e26554561b6).
+      The sandbox refused a connection to 1.1.1.1:443: the key network of the
+      sandbox does not list it
+
+Result: Succeeded
+

@@ -1,0 +1,35 @@
+{
+  "probe": "codex-in-dagu-sandbox",
+  "dagu_version": "2.32.1",
+  "codex_version_observed": "0.180.0",
+  "model_requested": "gpt-6.1-terra",
+  "model_observed": "gpt-6.1-terra",
+  "sandbox_image": "node:26@sha256:8a34798af6f10c870a6275d389d816a2db2a940dd3287fe97b2b7e26554561b6",
+  "configured_network_allowlist": [
+    "chatgpt.com",
+    "auth.openai.com"
+  ],
+  "configured_codex_sandbox_mode": "read-only",
+  "dagu_exit_code": 0,
+  "timed_out": false,
+  "checks": {
+    "sandbox_sign_in_present": true,
+    "dagu_succeeded": true,
+    "structured_synthetic_result": true,
+    "requested_model_observed": true,
+    "read_only_mode_observed": true
+  },
+  "result": {
+    "task_id": "TASK-REQUIREMENT",
+    "requirement": "The supplier must migrate two named interfaces.",
+    "unknowns": [
+      "The interfaces' complexity is not specified."
+    ]
+  },
+  "tokens_used": 2564,
+  "verdict": "PASS",
+  "scope": "One synthetic task using separate Dagu sandbox login; no real data, human authority, role separation, quota exhaustion, host compromise or complete isolation assurance.",
+  "observed_codex_sandbox_mode": "read-only",
+  "credential_exposure_note": "Dagu sandbox sign-in help states the sign-in is accessible to agents and other programs of the sandbox while the command runs; this test does not establish credential confidentiality from the agent.",
+  "run_id": "sandbox-codex-d77d5fc4d85945608aef5a6e288033d0"
+}

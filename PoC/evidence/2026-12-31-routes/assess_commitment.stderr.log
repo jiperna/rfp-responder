@@ -1,0 +1,20 @@
+time=2026-12-31T09:31:02.280+01:00 level=INFO msg="Executing root dag-run" dag=poc-routes run-id=assess_commitment params="poc_dir=/Users/jiperna/Projects/rfp-responder/PoC route=assess_commitment marker=/private/tmp/rfp-dagu-evidence/routes-c94a37e0427940dc9ffcbe3ac8a8fc17/assess_commitment.marker"
+time=2026-12-31T09:31:02.334+01:00 level=INFO msg="DAG run started" dag=poc-routes run-id=assess_commitment worker-id=local attempt-id=670d4ca4e61b params="[poc_dir=/Users/jiperna/Projects/rfp-responder/PoC route=assess_commitment marker=/private/tmp/rfp-dagu-evidence/routes-c94a37e0427940dc9ffcbe3ac8a8fc17/assess_commitment.marker]"
+time=2026-12-31T09:31:02.334+01:00 level=INFO msg="Step started" dag=poc-routes run-id=assess_commitment worker-id=local attempt-id=670d4ca4e61b step=validate_route
+time=2026-12-31T09:31:02.384+01:00 level=INFO msg="Step started" dag=poc-routes run-id=assess_commitment worker-id=local attempt-id=670d4ca4e61b step=route
+time=2026-12-31T09:31:02.409+01:00 level=INFO msg="Step started" dag=poc-routes run-id=assess_commitment worker-id=local attempt-id=670d4ca4e61b step=handle_process_scope
+time=2026-12-31T09:31:02.409+01:00 level=INFO msg="Step started" dag=poc-routes run-id=assess_commitment worker-id=local attempt-id=670d4ca4e61b step=handle_calculate_scenario
+time=2026-12-31T09:31:02.409+01:00 level=INFO msg="Step started" dag=poc-routes run-id=assess_commitment worker-id=local attempt-id=670d4ca4e61b step=handle_activate_scope
+time=2026-12-31T09:31:02.409+01:00 level=INFO msg="Step started" dag=poc-routes run-id=assess_commitment worker-id=local attempt-id=670d4ca4e61b step=handle_assess_commitment
+time=2026-12-31T09:31:02.409+01:00 level=INFO msg="Step started" dag=poc-routes run-id=assess_commitment worker-id=local attempt-id=670d4ca4e61b step=handle_owner_decision
+time=2026-12-31T09:31:02.409+01:00 level=INFO msg="Step started" dag=poc-routes run-id=assess_commitment worker-id=local attempt-id=670d4ca4e61b step=handle_blocked
+time=2026-12-31T09:31:02.409+01:00 level=INFO msg="Step started" dag=poc-routes run-id=assess_commitment worker-id=local attempt-id=670d4ca4e61b step=handle_empty
+time=2026-12-31T09:31:02.409+01:00 level=INFO msg="Step started" dag=poc-routes run-id=assess_commitment worker-id=local attempt-id=670d4ca4e61b step=handle_terminal
+time=2026-12-31T09:31:02.418+01:00 level=INFO msg="Skipping \"handle_process_scope\": not routed by route" dag=poc-routes run-id=assess_commitment worker-id=local attempt-id=670d4ca4e61b step=handle_process_scope
+time=2026-12-31T09:31:02.429+01:00 level=INFO msg="Skipping \"handle_calculate_scenario\": not routed by route" dag=poc-routes run-id=assess_commitment worker-id=local attempt-id=670d4ca4e61b step=handle_calculate_scenario
+time=2026-12-31T09:31:02.441+01:00 level=INFO msg="Skipping \"handle_activate_scope\": not routed by route" dag=poc-routes run-id=assess_commitment worker-id=local attempt-id=670d4ca4e61b step=handle_activate_scope
+time=2026-12-31T09:31:02.451+01:00 level=INFO msg="Skipping \"handle_owner_decision\": not routed by route" dag=poc-routes run-id=assess_commitment worker-id=local attempt-id=670d4ca4e61b step=handle_owner_decision
+time=2026-12-31T09:31:02.475+01:00 level=INFO msg="Skipping \"handle_terminal\": not routed by route" dag=poc-routes run-id=assess_commitment worker-id=local attempt-id=670d4ca4e61b step=handle_terminal
+time=2026-12-31T09:31:02.484+01:00 level=INFO msg="Skipping \"handle_blocked\": not routed by route" dag=poc-routes run-id=assess_commitment worker-id=local attempt-id=670d4ca4e61b step=handle_blocked
+time=2026-12-31T09:31:02.502+01:00 level=INFO msg="Skipping \"handle_empty\": not routed by route" dag=poc-routes run-id=assess_commitment worker-id=local attempt-id=670d4ca4e61b step=handle_empty
+time=2026-12-31T09:31:02.516+01:00 level=INFO msg="DAG run finished" dag=poc-routes run-id=assess_commitment worker-id=local attempt-id=670d4ca4e61b status=succeeded started-at=2026-12-31T09:31:02.296+01:00 finished-at=2026-12-31T09:31:02.516+01:00

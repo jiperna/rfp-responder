@@ -1,0 +1,77 @@
+Failed - 2026-12-31T16:30:39.745+01:00
+
+dag: poc-controller (469ms)
+├─log: /private/tmp/rfp-dagu-evidence/guarded-nested-acea6d08e13b4e9d8fd30c4fe356cc51/home/logs/poc-controller/dag-run_20261231_153039Z_nested/dag-run_20261231.163039.739.nested.log
+│
+├─iteration (416ms) [failed]
+│ ├─stdout: /private/tmp/rfp-dagu-evidence/guarded-nested-acea6d08e13b4e9d8fd30c4fe356cc51/home/logs/poc-controller/dag-run_20261231_153039Z_nested/run_20261231_153039Z_e9169f8e752e/iteration.20261231.163039.798.nested.out
+│ │   {
+│ │   "name": "poc-iteration",
+│ │   "dagRunId": "5UhJu5JKX4SG6JLadzYkjXPimZEEwKPD11mhzwqNHquN",
+│ │   "params":
+│ │   "state_dir=/private/tmp/rfp-dagu-evidence/guarded-nested-acea6d08e13b4
+│ │   e9d8fd30c4fe356cc51/state
+│ │   poc_dir=/Users/jiperna/Projects/rfp-responder/PoC/fault_injector",
+│ │   "outputs": {},
+│ │   "status": "failed"
+│ │   }
+│ │
+│ ├─subdag: 5UhJu5JKX4SG6JLadzYkjXPimZEEwKPD11mhzwqNHquN [poc_dir="/Users/jiperna/Projects/rfp-responder/PoC/fault_injector" state_dir="/private/tmp/rfp-dagu-evidence/guarded-nested-acea6d08e13b4e9d8fd30c4fe356cc51/state"] (poc-iteration: failed)
+│ │ ├─query (73ms) [succeeded]
+│ │ │ └─python3 "$POC_DIR/operations.py" query-controller
+│ │ │ 
+│ │ └─scope (239ms) [failed]
+│ │   ├─stdout: /private/tmp/rfp-dagu-evidence/guarded-nested-acea6d08e13b4e9d8fd30c4fe356cc51/home/logs/run_20261231_153039Z_1da2ef7ea43f/scope.20261231.163039.942.5UhJu5JK.out
+│ │   │   {
+│ │   │   "name": "poc-scope",
+│ │   │   "dagRunId": "4CUjfTB2Qu8wUK2zChPadtT6wVgoJPwT47xpszQax37i",
+│ │   │   "params":
+│ │   │   "state_dir=/private/tmp/rfp-dagu-evidence/guarded-nested-acea6d0
+│ │   │   8e13b4e9d8fd30c4fe356cc51/state
+│ │   │   poc_dir=/Users/jiperna/Projects/rfp-responder/PoC/fault_injector
+│ │   │   scope=A",
+│ │   │   "outputs": {
+│ │   │   "MEMBER": "{\n \"name\": \"poc-member\",\n \"dagRunId\":
+│ │   │   \"2hYwzBaUjsGXXMCEyUqs88Y6BoCLYcujwPTXjgMjqHkG\",\n \"params\":
+│ │   │   \"state_dir=/private/tmp/rfp-dagu-evidence/guarded-nested-acea6d
+│ │   │   08e13b4e9d8fd30c4fe356cc51/state
+│ │   │   poc_dir=/Users/jiperna/Projects/rfp-responder/PoC/fault_injector
+│ │   │   scope=A\",\n \"outputs\": {},\n \"status\": \"failed\"\n}"
+│ │   │   },
+│ │   │   "status": "failed"
+│ │   │   }
+│ │   │
+│ │   ├─subdag: 4CUjfTB2Qu8wUK2zChPadtT6wVgoJPwT47xpszQax37i [poc_dir="/Users/jiperna/Projects/rfp-responder/PoC/fault_injector" scope="A" state_dir="/private/tmp/rfp-dagu-evidence/guarded-nested-acea6d08e13b4e9d8fd30c4fe356cc51/state"] (poc-scope: failed)
+│ │   │ ├─member (146ms) [failed]
+│ │   │ │ ├─stdout: /private/tmp/rfp-dagu-evidence/guarded-nested-acea6d08e13b4e9d8fd30c4fe356cc51/home/logs/run_20261231_153039Z_e7bb85003a2c/member.20261231.163040.010.4CUjfTB2.out
+│ │   │ │ │   {
+│ │   │ │ │   "name": "poc-member",
+│ │   │ │ │   "dagRunId":
+│ │   │ │ │   "2hYwzBaUjsGXXMCEyUqs88Y6BoCLYcujwPTXjgMjqHkG",
+│ │   │ │ │   "params":
+│ │   │ │ │   "state_dir=/private/tmp/rfp-dagu-evidence/guarded-nested
+│ │   │ │ │   -acea6d08e13b4e9d8fd30c4fe356cc51/state
+│ │   │ │ │   poc_dir=/Users/jiperna/Projects/rfp-responder/PoC/fault_
+│ │   │ │ │   injector scope=A",
+│ │   │ │ │   "outputs": {},
+│ │   │ │ │   "status": "failed"
+│ │   │ │ │   }
+│ │   │ │ │
+│ │   │ │ ├─subdag: 2hYwzBaUjsGXXMCEyUqs88Y6BoCLYcujwPTXjgMjqHkG [poc_dir="/Users/jiperna/Projects/rfp-responder/PoC/fault_injector" scope="A" state_dir="/private/tmp/rfp-dagu-evidence/guarded-nested-acea6d08e13b4e9d8fd30c4fe356cc51/state"] (poc-member: failed)
+│ │   │ │ │ └─work (55ms) [failed]
+│ │   │ │ │   ├─python3 "$POC_DIR/operations.py" member
+│ │   │ │ │   │
+│ │   │ │ │   └─error: exit status 42
+│ │   │ │ │
+│ │   │ │ └─error: exit status 42
+│ │   │ │ 
+│ │   │ └─assert_scope [aborted]
+│ │   │
+│ │   └─error: exit status 42
+│ │
+│ └─error: exit status 42
+│ 
+└─assert_controller [aborted]
+
+Result: Failed
+

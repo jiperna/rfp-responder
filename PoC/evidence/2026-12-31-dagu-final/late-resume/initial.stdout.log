@@ -1,0 +1,44 @@
+Waiting - 2026-12-31T16:35:03.934+01:00
+
+dag: poc-repeat-late-resume (1.3s)
+├─log: /private/tmp/rfp-dagu-evidence/late-resume-ac33e0ea17db47898649dd8fb69b7149/home/logs/poc-repeat-late-resume/dag-run_20261231_153503Z_late-resume/dag-run_20261231.163503.933.late-res.log
+│
+├─repeated_child [waiting] ×2
+│ ├─stdout: /private/tmp/rfp-dagu-evidence/late-resume-ac33e0ea17db47898649dd8fb69b7149/home/logs/poc-repeat-late-resume/dag-run_20261231_153503Z_late-resume/run_20261231_153503Z_4606acae9e01/repeated_child.20261231.163503.970.late-res.out
+│ │   {
+│ │   "name": "late-review-child",
+│ │   "dagRunId": "Ff3MHbDw7sEi2bc9voqEjStcjvx73n1r6aUQLsM75Jsb",
+│ │   "params":
+│ │   "state_dir=/private/tmp/rfp-dagu-evidence/late-resume-ac33e0ea17db4789
+│ │   8649dd8fb69b7149/state token=generation-7",
+│ │   "outputs": {},
+│ │   "outputValues": {
+│ │   "done": "false"
+│ │   },
+│ │   "status": "succeeded"
+│ │   }
+│ │   {
+│ │   "name": "late-review-child",
+│ │   "dagRunId": "B2MrBHXjZ4wyXbbAdd5HMeJUhcdyRGm4j5EpCnHX75VK",
+│ │   "params":
+│ │   "state_dir=/private/tmp/rfp-dagu-evidence/late-resume-ac33e0ea17db4789
+│ │   8649dd8fb69b7149/state token=generation-7",
+│ │   "outputs": {},
+│ │   "status": "waiting"
+│ │   }
+│ │
+│ └─subdag: B2MrBHXjZ4wyXbbAdd5HMeJUhcdyRGm4j5EpCnHX75VK [state_dir="/private/tmp/rfp-dagu-evidence/late-resume-ac33e0ea17db47898649dd8fb69b7149/state" token="generation-7"] (late-review-child: waiting)
+│   ├─review [waiting]
+│   │ ├─echo 'Synthetic second-iteration review'
+│   │ │
+│   │ └─stdout: /private/tmp/rfp-dagu-evidence/late-resume-ac33e0ea17db47898649dd8fb69b7149/home/logs/run_20261231_153505Z_b15fca1e9ce5/review.20261231.163505.196.B2MrBHXj.out
+│   │     Synthetic second-iteration review
+│   │ 
+│   └─report
+│ 
+├─assert_complete
+│ 
+└─finish
+
+Result: Waiting
+

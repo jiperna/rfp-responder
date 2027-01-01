@@ -1,0 +1,39 @@
+Succeeded - 2026-12-31T09:31:02.611+01:00
+
+dag: poc-routes (205ms)
+├─log: /private/tmp/rfp-dagu-evidence/routes-c94a37e0427940dc9ffcbe3ac8a8fc17/home/logs/poc-routes/dag-run_20261231_083102Z_owner_decision/dag-run_20261231.093102.610.owner_de.log
+│
+├─validate_route (51ms) [succeeded]
+│ └─python3 "$POC_DIR/route.py"
+│ 
+├─route (14ms) [succeeded]
+│ └─stdout: /private/tmp/rfp-dagu-evidence/routes-c94a37e0427940dc9ffcbe3ac8a8fc17/home/logs/poc-routes/dag-run_20261231_083102Z_owner_decision/run_20261231_083102Z_1c005037e239/route.20261231.093102.699.owner_de.out
+│     Router evaluating: owner_decision
+│     activate_scope -> [handle_activate_scope]
+│     assess_commitment -> [handle_assess_commitment]
+│     blocked -> [handle_blocked]
+│     calculate_scenario -> [handle_calculate_scenario]
+│     empty -> [handle_empty]
+│     owner_decision -> [handle_owner_decision]
+│     process_scope -> [handle_process_scope]
+│     terminal -> [handle_terminal]
+│ 
+├─handle_process_scope [skipped]
+│ 
+├─handle_calculate_scenario [skipped]
+│ 
+├─handle_activate_scope [skipped]
+│ 
+├─handle_assess_commitment [skipped]
+│ 
+├─handle_owner_decision (103ms) [succeeded]
+│ └─printf '%s\n' "$BRANCH" >> "$MARKER"
+│ 
+├─handle_blocked [skipped]
+│ 
+├─handle_empty [skipped]
+│ 
+└─handle_terminal [skipped]
+
+Result: Succeeded
+

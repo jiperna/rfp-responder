@@ -1,0 +1,23 @@
+{
+  "probe": "nested-loop-reopen",
+  "dagu_version": "2.32.1",
+  "command": [
+    "/private/tmp/dagu-poc-bin/dagu",
+    "start",
+    "--recursive-output",
+    "/Users/jiperna/Projects/rfp-responder/PoC/dags/controller.yaml",
+    "--",
+    "state_dir=/private/tmp/rfp-dagu-evidence/d16cfa68c6f64aeca8bf911bd013515c/state",
+    "poc_dir=/Users/jiperna/Projects/rfp-responder/PoC"
+  ],
+  "returncode": 0,
+  "checks": {
+    "dagu_succeeded": true,
+    "fresh_fifo_reopen_then_empty": true,
+    "members_revisited_on_new_generation": true,
+    "single_ack_per_scope_generation": true,
+    "distinct_child_run_ids": true
+  },
+  "verdict": "PASS",
+  "scope": "one partial POC-02 probe; not a POC-02 sign-off"
+}

@@ -1,0 +1,51 @@
+params:
+  - name: state_dir
+    required: true
+  - name: item_id
+    required: true
+steps:
+  - id: scope
+    action: dag.run
+    with:
+      dag: poc-status-scope
+      params:
+        state_dir: ${params.state_dir}
+        item_id: ${params.item_id}
+---
+name: poc-status-scope
+params:
+  - name: state_dir
+    required: true
+  - name: item_id
+    required: true
+steps:
+  - id: identify_scope
+    env:
+      STATE_DIR: ${params.state_dir}
+      SCOPE_ID: ${context.run.id}
+    run: printf '%s\n' "$SCOPE_ID" > "$STATE_DIR/scope-identity"
+  - id: process_item
+    depends: identify_scope
+    action: dag.run
+    with:
+      dag: poc-status-deep-item
+      params:
+        state_dir: ${params.state_dir}
+        item_id: ${params.item_id}
+---
+name: poc-status-deep-item
+params:
+  - name: state_dir
+    required: true
+  - name: item_id
+    required: true
+steps:
+  - id: synthetic_work
+    env:
+      STATE_DIR: ${params.state_dir}
+      ITEM_ID: ${params.item_id}
+      ROOT_ID: ${context.run.root_id}
+      CHILD_ID: ${context.run.id}
+    run: |
+      printf '%s\n%s\n%s\n' "$ROOT_ID" "$CHILD_ID" "$ITEM_ID" > "$STATE_DIR/deep-child-identity"
+      sleep 8

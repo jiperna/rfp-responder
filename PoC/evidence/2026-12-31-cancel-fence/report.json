@@ -1,0 +1,55 @@
+{
+  "probe": "cancel-and-fence",
+  "dagu_version": "2.32.1",
+  "commands": [
+    [
+      "/private/tmp/dagu-poc-bin/dagu",
+      "start",
+      "--run-id",
+      "old-run",
+      "/Users/jiperna/Projects/rfp-responder/PoC/dags/poc-cancel.yaml",
+      "--",
+      "delay=30"
+    ],
+    [
+      "/private/tmp/dagu-poc-bin/dagu",
+      "stop",
+      "--run-id",
+      "old-run",
+      "poc-cancel"
+    ],
+    [
+      "/private/tmp/dagu-poc-bin/dagu",
+      "start",
+      "--run-id",
+      "new-run",
+      "/Users/jiperna/Projects/rfp-responder/PoC/dags/poc-cancel.yaml",
+      "--",
+      "delay=0"
+    ]
+  ],
+  "cancel_status": {
+    "name": "poc-cancel",
+    "dagRunId": "old-run",
+    "status": "aborted",
+    "steps": [
+      {
+        "name": "wait",
+        "status": "aborted",
+        "error": "signal: terminated",
+        "stdout": "/private/tmp/rfp-dagu-evidence/fence-71dd7e1c7337463887319f2b1b1bf988/home/logs/poc-cancel/dag-run_20261231_084123Z_old-run/run_20261231_084123Z_099d05568897/wait.20261231.094123.813.old-run.out",
+        "stderr": "/private/tmp/rfp-dagu-evidence/fence-71dd7e1c7337463887319f2b1b1bf988/home/logs/poc-cancel/dag-run_20261231_084123Z_old-run/run_20261231_084123Z_099d05568897/wait.20261231.094123.813.old-run.err"
+      }
+    ]
+  },
+  "old_epoch": 1,
+  "new_epoch": 2,
+  "checks": {
+    "dagu_cancelled_old_run": true,
+    "new_run_succeeded": true,
+    "obsolete_epoch_refused": true,
+    "new_epoch_published": true
+  },
+  "verdict": "PASS",
+  "scope": "partial POC-08: Dagu cancellation and separate synthetic single-writer fence; no integrated admission or OS access enforcement"
+}

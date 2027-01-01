@@ -1,0 +1,27 @@
+Failed - 2026-12-31T10:17:22.386+01:00
+
+dag: poc-repeat-guard (169ms)
+├─log: /private/tmp/rfp-dagu-evidence/repeat-failure-bbd99e24a8b940589528a8d5235c2af0/home/logs/poc-repeat-guard/dag-run_20261231_091722Z_guarded/dag-run_20261231.101722.385.guarded.log
+│
+├─repeated_child (132ms) [failed]
+│ ├─stdout: /private/tmp/rfp-dagu-evidence/repeat-failure-bbd99e24a8b940589528a8d5235c2af0/home/logs/poc-repeat-guard/dag-run_20261231_091722Z_guarded/run_20261231_091722Z_498cda7c3f12/repeated_child.20261231.101722.423.guarded.out
+│ │   {
+│ │   "name": "fault-child",
+│ │   "dagRunId": "7KQ49qUW41sYVsZsMbQbzw6pCFLCXGKUU1XNHwJrH5Nj",
+│ │   "params":
+│ │   "state_dir=/private/tmp/rfp-dagu-evidence/repeat-failure-bbd99e24a8b94
+│ │   0589528a8d5235c2af0/guarded",
+│ │   "outputs": {},
+│ │   "status": "failed"
+│ │   }
+│ │
+│ ├─subdag: 7KQ49qUW41sYVsZsMbQbzw6pCFLCXGKUU1XNHwJrH5Nj [state_dir="/private/tmp/rfp-dagu-evidence/repeat-failure-bbd99e24a8b940589528a8d5235c2af0/guarded"] (fault-child: failed)
+│ │ └─fault (27ms) [failed]
+│ │   └─error: exit status 42
+│ │
+│ └─error: exit status 42
+│ 
+└─after_repeat [aborted]
+
+Result: Failed
+

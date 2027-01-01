@@ -1,0 +1,23 @@
+params:
+  - name: poc_dir
+    required: true
+  - name: state_dir
+    required: true
+  - name: codex
+    required: true
+steps:
+  - id: requirement
+    run: python3 "$POC_DIR/codex_adapter.py" --task requirement --output-dir "$STATE_DIR/requirement" --codex "$CODEX_BIN"
+    env:
+      POC_DIR: ${params.poc_dir}
+      STATE_DIR: ${params.state_dir}
+      CODEX_BIN: ${params.codex}
+    timeout_sec: 150
+  - id: boundary
+    depends: requirement
+    run: python3 "$POC_DIR/codex_adapter.py" --task boundary --output-dir "$STATE_DIR/boundary" --codex "$CODEX_BIN"
+    env:
+      POC_DIR: ${params.poc_dir}
+      STATE_DIR: ${params.state_dir}
+      CODEX_BIN: ${params.codex}
+    timeout_sec: 150

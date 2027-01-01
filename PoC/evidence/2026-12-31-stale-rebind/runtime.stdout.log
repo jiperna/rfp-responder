@@ -1,0 +1,25 @@
+Succeeded - 2026-12-31T10:02:21.999+01:00
+
+dag: poc-rebind (359ms)
+├─log: /private/tmp/rfp-dagu-evidence/rebind-cae9c3bdfcaf47ed95b35a12ed98c48c/home/logs/poc-rebind/dag-run_20261231_090221Z_rebind/dag-run_20261231.100221.998.rebind.log
+│
+├─initialize (77ms) [succeeded]
+│ └─python3 "$POC_DIR/rebind_cli.py" initialize
+│ 
+├─stale_attempt (64ms) [succeeded]
+│ └─python3 "$POC_DIR/rebind_cli.py" attempt-stale
+│ 
+├─guard_stale (25ms) [succeeded]
+│ └─test "$STATUS" = stale_input
+│ 
+├─rebind (59ms) [succeeded]
+│ └─python3 "$POC_DIR/rebind_cli.py" rebind
+│ 
+├─rebound_attempt (71ms) [succeeded]
+│ └─python3 "$POC_DIR/rebind_cli.py" attempt-rebound
+│ 
+└─guard_rebound (21ms) [succeeded]
+  └─test "$STATUS" = success
+
+Result: Succeeded
+

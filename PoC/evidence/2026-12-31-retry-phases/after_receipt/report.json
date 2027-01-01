@@ -1,0 +1,35 @@
+{
+  "probe": "retry-after-after_receipt",
+  "fault": "after_receipt",
+  "dagu_version": "2.32.1",
+  "command": [
+    "/private/tmp/dagu-poc-bin/dagu",
+    "start",
+    "--recursive-output",
+    "--run-id",
+    "retry-probe",
+    "/Users/jiperna/Projects/rfp-responder/PoC/dags/poc-retry.yaml",
+    "--",
+    "poc_dir=/Users/jiperna/Projects/rfp-responder/PoC",
+    "state_dir=/private/tmp/rfp-dagu-evidence/retry-7718e6faf41444338c3a802492f16bff/state",
+    "fault=after_receipt"
+  ],
+  "checks": {
+    "dagu_succeeded": true,
+    "fault_triggered": true,
+    "model_called_once": true,
+    "one_receipt": true,
+    "index_and_snapshot_visible": true,
+    "dagu_reports_retry": true
+  },
+  "pointer": "7ddadbba0111224670fccd94c858ecbb9aede41424c18f25317fe68bc8af4a63",
+  "receipts": [
+    [
+      "operation-1",
+      "94b7178a359e30d420961ab4c243b359f5b66e240bf58e23e34a52c4fb64c1b1",
+      "7ddadbba0111224670fccd94c858ecbb9aede41424c18f25317fe68bc8af4a63"
+    ]
+  ],
+  "verdict": "PASS",
+  "scope": "partial POC-07/14; single-writer fixture, simulated model, not production durability or access isolation"
+}

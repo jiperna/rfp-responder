@@ -1,0 +1,110 @@
+{
+  "change_applied": true,
+  "scopes": [
+    {
+      "generation": 2,
+      "id": "A",
+      "members": [
+        {
+          "id": "A1",
+          "reviewed": 2
+        },
+        {
+          "id": "A2",
+          "reviewed": 2
+        }
+      ],
+      "reviewed": 2
+    },
+    {
+      "generation": 1,
+      "id": "B",
+      "members": [
+        {
+          "id": "B1",
+          "reviewed": 1
+        }
+      ],
+      "reviewed": 1
+    }
+  ],
+  "trace": [
+    {
+      "operation": "query-controller",
+      "route": "process_scope",
+      "run": "4GJATABWtgBPptWHpX2pP5M5RgSPa8wtA9aN3dhtCjbm",
+      "scope": "A"
+    },
+    {
+      "generation": 1,
+      "member": "A1",
+      "operation": "member",
+      "run": "9befZ6mm4iyNdnXB4sopKyEMVEg1MVE3T1BUoo9ZtTPs",
+      "scope": "A"
+    },
+    {
+      "generation": 1,
+      "member": "A2",
+      "operation": "member",
+      "run": "6Ei9emcWnaGKpfpTgUn3MsFjvoD2UCfFdrhJtv1H5Y1i",
+      "scope": "A"
+    },
+    {
+      "generation": 1,
+      "operation": "ack",
+      "run": "CA4BVniV617Lr1U8KBxRE7hqPfUYuKBNTjBfYLZfY3w6",
+      "scope": "A"
+    },
+    {
+      "operation": "query-controller",
+      "route": "process_scope",
+      "run": "BvYh4vxXc5s7W2BqedKQVodZd4sk4fwFUUmTYEfsLZRr",
+      "scope": "B"
+    },
+    {
+      "generation": 1,
+      "member": "B1",
+      "operation": "member",
+      "run": "Aiz91PpqkMGTjrTodG8CziXp6buYqcLa6rfnTD7MBPeR",
+      "scope": "B"
+    },
+    {
+      "generation": 1,
+      "operation": "ack",
+      "run": "5vLLuKgph63nGq5wCpMm4GATcEf3XjguCK5LmJEvTsMM",
+      "scope": "B"
+    },
+    {
+      "operation": "query-controller",
+      "route": "process_scope",
+      "run": "2k3mNsBbKdNmWjpt9QEYHUzYQeKckU7GMeBfJNyGvRXf",
+      "scope": "A"
+    },
+    {
+      "generation": 2,
+      "member": "A1",
+      "operation": "member",
+      "run": "2fxaMDm2dzMHgheqst9iF6pJPvCPcbLxtcCuC8XRVs9b",
+      "scope": "A"
+    },
+    {
+      "generation": 2,
+      "member": "A2",
+      "operation": "member",
+      "run": "2fAr1P2AgmERKyLu9H4udB4Geb5iSbrzoV664E1RDiVu",
+      "scope": "A"
+    },
+    {
+      "generation": 2,
+      "operation": "ack",
+      "run": "5LGgqrtAcLRsq8duAvQ1YDZB4yp2sytYh8FP9RyKV2fv",
+      "scope": "A"
+    },
+    {
+      "operation": "query-controller",
+      "route": "empty",
+      "run": "4kbEYQExMHY1XnrTFKvLBKALai3sGHJn5dYSEfq9tHcz",
+      "scope": "none"
+    }
+  ]
+}

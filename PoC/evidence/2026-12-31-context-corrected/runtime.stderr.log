@@ -1,0 +1,11 @@
+time=2026-12-31T09:38:27.037+01:00 level=INFO msg="Executing root dag-run" dag=poc-context run-id=context-probe params="poc_dir=/Users/jiperna/Projects/rfp-responder/PoC state_dir=/private/tmp/rfp-dagu-evidence/context-eddac3b50b9a47ffb796fbd09d7f9012/state"
+time=2026-12-31T09:38:27.120+01:00 level=INFO msg="DAG run started" dag=poc-context run-id=context-probe worker-id=local attempt-id=fd5abbf1ffbf params="[poc_dir=/Users/jiperna/Projects/rfp-responder/PoC state_dir=/private/tmp/rfp-dagu-evidence/context-eddac3b50b9a47ffb796fbd09d7f9012/state]"
+time=2026-12-31T09:38:27.120+01:00 level=INFO msg="Step started" dag=poc-context run-id=context-probe worker-id=local attempt-id=fd5abbf1ffbf step=primary
+time=2026-12-31T09:38:27.184+01:00 level=INFO msg="Step started" dag=poc-context run-id=context-probe worker-id=local attempt-id=fd5abbf1ffbf step=supporting
+time=2026-12-31T09:38:27.245+01:00 level=INFO msg="Step started" dag=poc-context run-id=context-probe worker-id=local attempt-id=fd5abbf1ffbf step=synthesize
+time=2026-12-31T09:38:27.309+01:00 level=INFO msg="Step started" dag=poc-context run-id=context-probe worker-id=local attempt-id=fd5abbf1ffbf step=adversarial_check
+time=2026-12-31T09:38:27.372+01:00 level=INFO msg="Step started" dag=poc-context run-id=context-probe worker-id=local attempt-id=fd5abbf1ffbf step=synthetic_review
+time=2026-12-31T09:38:27.436+01:00 level=INFO msg="Step started" dag=poc-context run-id=context-probe worker-id=local attempt-id=fd5abbf1ffbf step=publish
+time=2026-12-31T09:38:27.499+01:00 level=INFO msg="Step started" dag=poc-context run-id=context-probe worker-id=local attempt-id=fd5abbf1ffbf step=Q1
+time=2026-12-31T09:38:27.564+01:00 level=INFO msg="Step started" dag=poc-context run-id=context-probe worker-id=local attempt-id=fd5abbf1ffbf step=Q2
+time=2026-12-31T09:38:27.617+01:00 level=INFO msg="DAG run finished" dag=poc-context run-id=context-probe worker-id=local attempt-id=fd5abbf1ffbf status=succeeded started-at=2026-12-31T09:38:27.085+01:00 finished-at=2026-12-31T09:38:27.617+01:00

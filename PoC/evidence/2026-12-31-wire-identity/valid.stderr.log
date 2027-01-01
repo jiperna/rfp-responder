@@ -1,0 +1,8 @@
+time=2026-12-31T09:32:26.563+01:00 level=INFO msg="Creating example DAGs for first-time users" dir=/private/tmp/rfp-dagu-evidence/wire-e2ce01b1de3440159389829f1e72b591/dagu-home/dags
+time=2026-12-31T09:32:26.611+01:00 level=INFO msg="Example DAGs created successfully. Check the web UI to explore them!"
+time=2026-12-31T09:32:26.625+01:00 level=INFO msg="Executing root dag-run" dag=poc-wire run-id=wire-valid params="poc_dir=/Users/jiperna/Projects/rfp-responder/PoC request=/private/tmp/rfp-dagu-evidence/wire-e2ce01b1de3440159389829f1e72b591/valid-request.json result=/private/tmp/rfp-dagu-evidence/wire-e2ce01b1de3440159389829f1e72b591/valid-result.json"
+time=2026-12-31T09:32:26.707+01:00 level=INFO msg="DAG run started" dag=poc-wire run-id=wire-valid worker-id=local attempt-id=2f4dbc45784c params="[poc_dir=/Users/jiperna/Projects/rfp-responder/PoC request=/private/tmp/rfp-dagu-evidence/wire-e2ce01b1de3440159389829f1e72b591/valid-request.json result=/private/tmp/rfp-dagu-evidence/wire-e2ce01b1de3440159389829f1e72b591/valid-result.json]"
+time=2026-12-31T09:32:26.708+01:00 level=INFO msg="Step started" dag=poc-wire run-id=wire-valid worker-id=local attempt-id=2f4dbc45784c step=invoke
+time=2026-12-31T09:32:26.778+01:00 level=INFO msg="Step started" dag=poc-wire run-id=wire-valid worker-id=local attempt-id=2f4dbc45784c step=guard
+time=2026-12-31T09:32:26.834+01:00 level=INFO msg="Step started" dag=poc-wire run-id=wire-valid worker-id=local attempt-id=2f4dbc45784c step=consume
+time=2026-12-31T09:32:26.850+01:00 level=INFO msg="DAG run finished" dag=poc-wire run-id=wire-valid worker-id=local attempt-id=2f4dbc45784c status=succeeded started-at=2026-12-31T09:32:26.668+01:00 finished-at=2026-12-31T09:32:26.850+01:00

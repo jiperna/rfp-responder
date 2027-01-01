@@ -1,0 +1,23 @@
+{
+  "probe": "context-baseline-reuse",
+  "dagu_version": "2.32.1",
+  "command": [
+    "/private/tmp/dagu-poc-bin/dagu",
+    "start",
+    "--run-id",
+    "context-probe",
+    "/Users/jiperna/Projects/rfp-responder/PoC/dags/poc-context.yaml",
+    "--",
+    "poc_dir=/Users/jiperna/Projects/rfp-responder/PoC",
+    "state_dir=/private/tmp/rfp-dagu-evidence/context-6e983e636ea744abb7b150e00c7c41a6/state"
+  ],
+  "checks": {
+    "dagu_succeeded": true,
+    "ordered_operations": true,
+    "one_check_two_members": true,
+    "same_baseline_different_manifests": true,
+    "exact_anchor_and_unclassified": true
+  },
+  "verdict": "PASS",
+  "scope": "partial POC-04: synthetic model and review; no real human gate, cache persistence, impact workflow or foundation-consumer flow"
+}

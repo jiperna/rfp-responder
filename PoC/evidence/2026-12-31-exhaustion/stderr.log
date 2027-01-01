@@ -1,0 +1,15 @@
+time=2026-12-31T09:23:58.080+01:00 level=INFO msg="Creating example DAGs for first-time users" dir=/private/tmp/rfp-exhaustion/home/dags
+time=2026-12-31T09:23:58.125+01:00 level=INFO msg="Example DAGs created successfully. Check the web UI to explore them!"
+time=2026-12-31T09:23:58.140+01:00 level=INFO msg="Executing root dag-run" dag=poc-exhaustion run-id=exhaustion params="marker=/private/tmp/rfp-exhaustion/state/continued"
+time=2026-12-31T09:23:58.219+01:00 level=INFO msg="DAG run started" dag=poc-exhaustion run-id=exhaustion worker-id=local attempt-id=545098cf0d18 params="[marker=/private/tmp/rfp-exhaustion/state/continued]"
+time=2026-12-31T09:23:58.220+01:00 level=INFO msg="Step started" dag=poc-exhaustion run-id=exhaustion worker-id=local attempt-id=545098cf0d18 step=bounded
+time=2026-12-31T09:23:58.242+01:00 level=WARN msg="${steps.bounded.outputs.done} was left unchanged because steps.bounded.outputs.done had no value when condition was evaluated. unknown steps.bounded.outputs.done binding." dag=poc-exhaustion run-id=exhaustion worker-id=local attempt-id=545098cf0d18 step=bounded
+time=2026-12-31T09:23:58.243+01:00 level=INFO msg="Step will be repeated" dag=poc-exhaustion run-id=exhaustion worker-id=local attempt-id=545098cf0d18 step=bounded interval=1s
+time=2026-12-31T09:23:59.244+01:00 level=INFO msg="Repeating step" dag=poc-exhaustion run-id=exhaustion worker-id=local attempt-id=545098cf0d18 step=bounded
+time=2026-12-31T09:23:59.262+01:00 level=WARN msg="${steps.bounded.outputs.done} was left unchanged because steps.bounded.outputs.done had no value when condition was evaluated. unknown steps.bounded.outputs.done binding." dag=poc-exhaustion run-id=exhaustion worker-id=local attempt-id=545098cf0d18 step=bounded
+time=2026-12-31T09:23:59.262+01:00 level=INFO msg="Step will be repeated" dag=poc-exhaustion run-id=exhaustion worker-id=local attempt-id=545098cf0d18 step=bounded interval=1s
+time=2026-12-31T09:24:00.264+01:00 level=INFO msg="Repeating step" dag=poc-exhaustion run-id=exhaustion worker-id=local attempt-id=545098cf0d18 step=bounded
+time=2026-12-31T09:24:00.297+01:00 level=WARN msg="${steps.bounded.outputs.done} was left unchanged because steps.bounded.outputs.done had no value when condition was evaluated. unknown steps.bounded.outputs.done binding." dag=poc-exhaustion run-id=exhaustion worker-id=local attempt-id=545098cf0d18 step=bounded
+time=2026-12-31T09:24:00.314+01:00 level=INFO msg="DAG run finished" dag=poc-exhaustion run-id=exhaustion worker-id=local attempt-id=545098cf0d18 status=failed started-at=2026-12-31T09:23:58.189+01:00 finished-at=2026-12-31T09:24:00.314+01:00
+time=2026-12-31T09:24:00.336+01:00 level=ERROR msg="Failed to execute dag-run" dag=poc-exhaustion run-id=exhaustion err="repeat limit 3 reached; condition not met"
+Error: failed to execute the dag-run poc-exhaustion (dag-run ID: exhaustion): repeat limit 3 reached; condition not met

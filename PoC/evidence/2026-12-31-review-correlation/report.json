@@ -1,0 +1,228 @@
+{
+  "dagu_version": "2.32.1",
+  "server": [
+    "/private/tmp/dagu-poc-bin/dagu",
+    "server",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "53816",
+    "--dags",
+    "/private/tmp/rfp-dagu-evidence/review-167e4ba5b03344a4969b136a4a329885/home/dags"
+  ],
+  "scheduler": [
+    "/private/tmp/dagu-poc-bin/dagu",
+    "scheduler",
+    "--dags",
+    "/private/tmp/rfp-dagu-evidence/review-167e4ba5b03344a4969b136a4a329885/home/dags"
+  ],
+  "runs": {
+    "approve-case": {
+      "candidate_digest": "9475e55d4f4fed30308712dd90fe6726d15de45d8996c0f9c801f37fed01800f",
+      "start_exit": 0,
+      "before": {
+        "name": "poc-review",
+        "dagRunId": "approve-case",
+        "status": "waiting",
+        "steps": [
+          {
+            "name": "review",
+            "status": "waiting",
+            "stdout": "/private/tmp/rfp-dagu-evidence/review-167e4ba5b03344a4969b136a4a329885/home/logs/poc-review/dag-run_20261231_083705Z_approve-case/run_20261231_083705Z_de9b1b94d13f/review.20261231.093705.978.approve-.out",
+            "stderr": "/private/tmp/rfp-dagu-evidence/review-167e4ba5b03344a4969b136a4a329885/home/logs/poc-review/dag-run_20261231_083705Z_approve-case/run_20261231_083705Z_de9b1b94d13f/review.20261231.093705.978.approve-.err"
+          },
+          {
+            "name": "after_approval",
+            "status": "not_started",
+            "stdout": "",
+            "stderr": ""
+          }
+        ]
+      },
+      "decision": {
+        "status": 200,
+        "body": {
+          "dagRunId": "approve-case",
+          "resumed": true,
+          "stepName": "review"
+        }
+      },
+      "after": {
+        "name": "poc-review",
+        "dagRunId": "approve-case",
+        "status": "succeeded",
+        "steps": [
+          {
+            "name": "review",
+            "status": "succeeded",
+            "stdout": "/private/tmp/rfp-dagu-evidence/review-167e4ba5b03344a4969b136a4a329885/home/logs/poc-review/dag-run_20261231_083705Z_approve-case/run_20261231_083705Z_de9b1b94d13f/review.20261231.093705.978.approve-.out",
+            "stderr": "/private/tmp/rfp-dagu-evidence/review-167e4ba5b03344a4969b136a4a329885/home/logs/poc-review/dag-run_20261231_083705Z_approve-case/run_20261231_083705Z_de9b1b94d13f/review.20261231.093705.978.approve-.err"
+          },
+          {
+            "name": "after_approval",
+            "status": "succeeded",
+            "stdout": "/private/tmp/rfp-dagu-evidence/review-167e4ba5b03344a4969b136a4a329885/home/logs/poc-review/dag-run_20261231_083705Z_approve-case/run_20261231_083706Z_3eecf6b9bb01/after_approval.20261231.093706.228.approve-.out",
+            "stderr": "/private/tmp/rfp-dagu-evidence/review-167e4ba5b03344a4969b136a4a329885/home/logs/poc-review/dag-run_20261231_083705Z_approve-case/run_20261231_083706Z_3eecf6b9bb01/after_approval.20261231.093706.228.approve-.err"
+          }
+        ]
+      }
+    },
+    "reject-case": {
+      "candidate_digest": "232796e900552b4e3a5b78055bc9c997ac0d01a03c5eac56923718e0ab12bdb5",
+      "start_exit": 0,
+      "before": {
+        "name": "poc-review",
+        "dagRunId": "reject-case",
+        "status": "waiting",
+        "steps": [
+          {
+            "name": "review",
+            "status": "waiting",
+            "stdout": "/private/tmp/rfp-dagu-evidence/review-167e4ba5b03344a4969b136a4a329885/home/logs/poc-review/dag-run_20261231_083706Z_reject-case/run_20261231_083706Z_f976df110e2f/review.20261231.093706.549.reject-c.out",
+            "stderr": "/private/tmp/rfp-dagu-evidence/review-167e4ba5b03344a4969b136a4a329885/home/logs/poc-review/dag-run_20261231_083706Z_reject-case/run_20261231_083706Z_f976df110e2f/review.20261231.093706.549.reject-c.err"
+          },
+          {
+            "name": "after_approval",
+            "status": "not_started",
+            "stdout": "",
+            "stderr": ""
+          }
+        ]
+      },
+      "decision": {
+        "status": 200,
+        "body": {
+          "dagRunId": "reject-case",
+          "stepName": "review"
+        }
+      },
+      "after": {
+        "name": "poc-review",
+        "dagRunId": "reject-case",
+        "status": "rejected",
+        "steps": [
+          {
+            "name": "review",
+            "status": "rejected",
+            "stdout": "/private/tmp/rfp-dagu-evidence/review-167e4ba5b03344a4969b136a4a329885/home/logs/poc-review/dag-run_20261231_083706Z_reject-case/run_20261231_083706Z_f976df110e2f/review.20261231.093706.549.reject-c.out",
+            "stderr": "/private/tmp/rfp-dagu-evidence/review-167e4ba5b03344a4969b136a4a329885/home/logs/poc-review/dag-run_20261231_083706Z_reject-case/run_20261231_083706Z_f976df110e2f/review.20261231.093706.549.reject-c.err"
+          },
+          {
+            "name": "after_approval",
+            "status": "not_started",
+            "stdout": "",
+            "stderr": ""
+          }
+        ]
+      }
+    },
+    "changes-case": {
+      "candidate_digest": "d1cf12aa4bd16f221f87a9c3388f2fce2e570bd88d26452dfc80f22ae9b7cd38",
+      "start_exit": 0,
+      "before": {
+        "name": "poc-review",
+        "dagRunId": "changes-case",
+        "status": "waiting",
+        "steps": [
+          {
+            "name": "review",
+            "status": "waiting",
+            "stdout": "/private/tmp/rfp-dagu-evidence/review-167e4ba5b03344a4969b136a4a329885/home/logs/poc-review/dag-run_20261231_083706Z_changes-case/run_20261231_083706Z_1ff3de4c694a/review.20261231.093706.804.changes-.out",
+            "stderr": "/private/tmp/rfp-dagu-evidence/review-167e4ba5b03344a4969b136a4a329885/home/logs/poc-review/dag-run_20261231_083706Z_changes-case/run_20261231_083706Z_1ff3de4c694a/review.20261231.093706.804.changes-.err"
+          },
+          {
+            "name": "after_approval",
+            "status": "not_started",
+            "stdout": "",
+            "stderr": ""
+          }
+        ]
+      },
+      "decision": {
+        "status": 200,
+        "body": {
+          "approvalIteration": 1,
+          "dagRunId": "changes-case",
+          "resumed": true,
+          "stepName": "review"
+        }
+      },
+      "after": {
+        "name": "poc-review",
+        "dagRunId": "changes-case",
+        "status": "waiting",
+        "steps": [
+          {
+            "name": "review",
+            "status": "waiting",
+            "stdout": "/private/tmp/rfp-dagu-evidence/review-167e4ba5b03344a4969b136a4a329885/home/logs/poc-review/dag-run_20261231_083706Z_changes-case/run_20261231_083707Z_eaba96526fd3/review.20261231.093707.027.changes-.out",
+            "stderr": "/private/tmp/rfp-dagu-evidence/review-167e4ba5b03344a4969b136a4a329885/home/logs/poc-review/dag-run_20261231_083706Z_changes-case/run_20261231_083707Z_eaba96526fd3/review.20261231.093707.027.changes-.err"
+          },
+          {
+            "name": "after_approval",
+            "status": "not_started",
+            "stdout": "",
+            "stderr": ""
+          }
+        ]
+      }
+    }
+  },
+  "requests": [
+    [
+      "AP-approve-case",
+      "approve-case",
+      1,
+      "SNAP1",
+      "9475e55d4f4fed30308712dd90fe6726d15de45d8996c0f9c801f37fed01800f",
+      "approve-case",
+      "approved"
+    ],
+    [
+      "AP-changes-case",
+      "changes-case",
+      1,
+      "SNAP1",
+      "d1cf12aa4bd16f221f87a9c3388f2fce2e570bd88d26452dfc80f22ae9b7cd38",
+      "changes-case",
+      "changes_requested"
+    ],
+    [
+      "AP-reject-case",
+      "reject-case",
+      1,
+      "SNAP1",
+      "232796e900552b4e3a5b78055bc9c997ac0d01a03c5eac56923718e0ab12bdb5",
+      "reject-case",
+      "rejected"
+    ]
+  ],
+  "decisions": [
+    [
+      "AP-approve-case",
+      "synthetic-reviewer",
+      "approved",
+      "succeeded"
+    ],
+    [
+      "AP-changes-case",
+      "synthetic-reviewer",
+      "changes_requested",
+      "waiting"
+    ],
+    [
+      "AP-reject-case",
+      "synthetic-reviewer",
+      "rejected",
+      "rejected"
+    ]
+  ],
+  "checks": {
+    "three_correlated_synthetic_decisions": true,
+    "approve_resumes": true,
+    "reject_stops_downstream": true,
+    "push_back_reexecutes": true
+  },
+  "verdict": "PASS",
+  "scope": "partial POC-06: synthetic identity and candidate binding; no authenticated human attribution, protected store, or crash reconciliation"
+}

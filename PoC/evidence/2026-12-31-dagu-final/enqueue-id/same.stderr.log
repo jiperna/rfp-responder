@@ -1,0 +1,2 @@
+time=2026-12-31T16:32:50.259+01:00 level=WARN msg="No auth.mode configured — defaulting to 'builtin'. Set auth.mode to 'none' to disable authentication, or complete /setup to create an admin account."
+Error: DAG "poc-review" with ID "AP-1" already exists

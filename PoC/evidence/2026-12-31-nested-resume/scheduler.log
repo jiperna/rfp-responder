@@ -1,0 +1,23 @@
+time=2026-12-31T09:43:59.846+01:00 level=INFO msg="Peer transport: h2c (from no TLS source)"
+time=2026-12-31T09:43:59.850+01:00 level=INFO msg="Scheduler initialization" dir=/private/tmp/rfp-dagu-evidence/resume-9d77c04b833941048d673d5a56a65e78/home/dags log-format=text
+time=2026-12-31T09:43:59.850+01:00 level=INFO msg="Starting service registry" service=scheduler service-id=Juans-MBP-91991-1798706639 host=Juans-MBP port=0 status=inactive
+time=2026-12-31T09:43:59.857+01:00 level=INFO msg="Registered with service registry as inactive" service-id=Juans-MBP-91991-1798706639 host=Juans-MBP port=0
+time=2026-12-31T09:43:59.857+01:00 level=INFO msg="Health check server disabled" service=scheduler port=0
+time=2026-12-31T09:43:59.857+01:00 level=INFO msg="Waiting to acquire scheduler lock"
+time=2026-12-31T09:43:59.864+01:00 level=INFO msg="Acquired scheduler lock"
+time=2026-12-31T09:43:59.870+01:00 level=INFO msg="Updated scheduler status to active"
+time=2026-12-31T09:43:59.889+01:00 level=INFO msg="Loading DAGs" dir=/private/tmp/rfp-dagu-evidence/resume-9d77c04b833941048d673d5a56a65e78/home/dags
+time=2026-12-31T09:43:59.891+01:00 level=INFO msg="Loaded scheduler watermark" lastTick=0001-01-01T00:00:00.000Z dagCount=1
+time=2026-12-31T09:43:59.919+01:00 level=INFO msg="Scheduler started"
+time=2026-12-31T09:43:59.919+01:00 level=INFO msg="Started zombie detector" interval=45s
+time=2026-12-31T09:43:59.919+01:00 level=INFO msg="Started restart scanner" interval=1s
+time=2026-12-31T09:43:59.919+01:00 level=INFO msg="Started retry scanner" interval=30s retry_failure_window=24h0m0s
+2026/12/31 09:43:59 INFO DAG run notification monitor started
+2026/12/31 09:43:59 INFO DAG run notification monitor started
+2026/12/31 09:43:59 INFO Acquired notification lock; DAG run notifications are active lock_dir=/private/tmp/rfp-dagu-evidence/resume-9d77c04b833941048d673d5a56a65e78/home/data/incidents/monitor-state.json.lock
+2026/12/31 09:43:59 INFO Acquired notification lock; DAG run notifications are active lock_dir=/private/tmp/rfp-dagu-evidence/resume-9d77c04b833941048d673d5a56a65e78/home/data/notifications/monitor-state.json.lock
+time=2026-12-31T09:44:00.744+01:00 level=INFO msg="Stopping zombie detector"
+2026/12/31 09:44:00 INFO DAG run notification monitor stopped
+2026/12/31 09:44:00 INFO DAG run notification monitor stopped
+time=2026-12-31T09:44:00.750+01:00 level=INFO msg="Stopping service registry" service=scheduler service-id=Juans-MBP-91991-1798706639 host=Juans-MBP port=0
+time=2026-12-31T09:44:00.750+01:00 level=INFO msg="Scheduler stopped"

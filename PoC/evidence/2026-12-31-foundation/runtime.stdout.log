@@ -1,0 +1,34 @@
+Succeeded - 2026-12-31T10:12:32.780+01:00
+
+dag: poc-foundation (505ms)
+├─log: /private/tmp/rfp-dagu-evidence/foundation-7dfae50e361d44fd8674f8396fcc9970/home/logs/poc-foundation/dag-run_20261231_091232Z_foundation/dag-run_20261231.101232.779.foundati.log
+│
+├─initialize (68ms) [succeeded]
+│ └─python3 "$POC_DIR/foundation_cli.py" initialize
+│ 
+├─bind_initial (60ms) [succeeded]
+│ └─python3 "$POC_DIR/foundation_cli.py" bind-consumer
+│ 
+├─change_foundation (62ms) [succeeded]
+│ └─python3 "$POC_DIR/foundation_cli.py" change-foundation
+│ 
+├─stale_publication (55ms) [succeeded]
+│ └─python3 "$POC_DIR/foundation_cli.py" publish-consumer
+│ 
+├─guard_stale (29ms) [succeeded]
+│ └─test "$STATUS" = stale_input
+│ 
+├─independent (56ms) [succeeded]
+│ └─python3 "$POC_DIR/foundation_cli.py" independent
+│ 
+├─rebind (59ms) [succeeded]
+│ └─python3 "$POC_DIR/foundation_cli.py" bind-consumer
+│ 
+├─publish_current (59ms) [succeeded]
+│ └─python3 "$POC_DIR/foundation_cli.py" publish-consumer
+│ 
+└─guard_current (17ms) [succeeded]
+  └─test "$STATUS" = success
+
+Result: Succeeded
+

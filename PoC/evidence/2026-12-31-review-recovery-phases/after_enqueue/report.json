@@ -1,0 +1,86 @@
+{
+  "probe": "review-request-recovery",
+  "dagu_version": "2.32.1",
+  "commands": [
+    [
+      "/private/tmp/dagu-poc-bin/dagu",
+      "scheduler",
+      "--dags",
+      "/private/tmp/rfp-dagu-evidence/review-recovery-4631d68fbeac4234abd34f8e8588119d/home/dags"
+    ],
+    [
+      "/private/tmp/dagu-poc-bin/dagu",
+      "start",
+      "--recursive-output",
+      "--run-id",
+      "crashed",
+      "/private/tmp/rfp-dagu-evidence/review-recovery-4631d68fbeac4234abd34f8e8588119d/home/dags/poc-review-recovery.yaml",
+      "--",
+      "poc_dir=/Users/jiperna/Projects/rfp-responder/PoC",
+      "state_dir=/private/tmp/rfp-dagu-evidence/review-recovery-4631d68fbeac4234abd34f8e8588119d/state",
+      "fault=after_enqueue"
+    ],
+    [
+      "/private/tmp/dagu-poc-bin/dagu",
+      "retry",
+      "--run-id",
+      "crashed",
+      "/private/tmp/rfp-dagu-evidence/review-recovery-4631d68fbeac4234abd34f8e8588119d/home/dags/poc-review-recovery.yaml"
+    ]
+  ],
+  "fault": "after_enqueue",
+  "after_crash": [
+    [
+      "AP1",
+      null,
+      "pending"
+    ]
+  ],
+  "after_reentry": [
+    [
+      "AP1",
+      "Dt6pF48DMopTdDwjzdbAAX5PFKqNH3rdvjeuf6sdSJZW",
+      "pending"
+    ]
+  ],
+  "history": [
+    {
+      "name": "poc-review",
+      "dagRunId": "Dt6pF48DMopTdDwjzdbAAX5PFKqNH3rdvjeuf6sdSJZW",
+      "status": "waiting",
+      "startedAt": "2026-12-31T10:06:05.506+01:00",
+      "finishedAt": "2026-12-31T10:06:05.555+01:00",
+      "duration": "< 1s",
+      "params": "request_id=AP1",
+      "workerId": "local"
+    }
+  ],
+  "child_status": {
+    "name": "poc-review",
+    "dagRunId": "Dt6pF48DMopTdDwjzdbAAX5PFKqNH3rdvjeuf6sdSJZW",
+    "status": "waiting",
+    "steps": [
+      {
+        "name": "review",
+        "status": "waiting",
+        "stdout": "/private/tmp/rfp-dagu-evidence/review-recovery-4631d68fbeac4234abd34f8e8588119d/home/logs/poc-review/dag-run_20261231_090602Z_Dt6pF48DMopTdDwjzdbAAX5PFKqNH3rdvjeuf6sdSJZW/run_20261231_090605Z_0e196a177526/review.20261231.100605.535.Dt6pF48D.out",
+        "stderr": "/private/tmp/rfp-dagu-evidence/review-recovery-4631d68fbeac4234abd34f8e8588119d/home/logs/poc-review/dag-run_20261231_090602Z_Dt6pF48DMopTdDwjzdbAAX5PFKqNH3rdvjeuf6sdSJZW/run_20261231_090605Z_0e196a177526/review.20261231.100605.535.Dt6pF48D.err"
+      },
+      {
+        "name": "after_approval",
+        "status": "not_started",
+        "stdout": "",
+        "stderr": ""
+      }
+    ]
+  },
+  "checks": {
+    "first_failed_after_save": true,
+    "reentry_succeeded": true,
+    "one_request_bound": true,
+    "bound_review_waiting": true,
+    "one_native_review_run": true
+  },
+  "verdict": "PASS",
+  "scope": "partial POC-06: same-run retry after enqueue or new re-entry before enqueue; real human decision and cross-run duplicate reconciliation remain untested"
+}

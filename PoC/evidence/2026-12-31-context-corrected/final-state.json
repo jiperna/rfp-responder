@@ -1,0 +1,130 @@
+{
+  "baseline": {
+    "check": {
+      "candidate": "33ae855506dcd9423a3281caf90e1f96c4940bea164f6ab3ac818745a9c876b1",
+      "evidence": "89f7aaa8579edce846ca83975000c9d480b91ee801da6282721e4e3e73d7890f",
+      "verdict": "pass"
+    },
+    "id": "BC-MIG",
+    "revision": 1,
+    "source_fingerprint": "89f7aaa8579edce846ca83975000c9d480b91ee801da6282721e4e3e73d7890f",
+    "state": "reviewed"
+  },
+  "candidate": {
+    "id": "BC-MIG",
+    "revision": 1,
+    "source_fingerprint": "89f7aaa8579edce846ca83975000c9d480b91ee801da6282721e4e3e73d7890f",
+    "state": "candidate"
+  },
+  "check": {
+    "candidate": "33ae855506dcd9423a3281caf90e1f96c4940bea164f6ab3ac818745a9c876b1",
+    "evidence": "89f7aaa8579edce846ca83975000c9d480b91ee801da6282721e4e3e73d7890f",
+    "verdict": "pass"
+  },
+  "decision": "synthetic_approve",
+  "fragments": [
+    {
+      "anchor": "rfp.md#scope",
+      "id": "F-RFP",
+      "kind": "primary",
+      "tags": [
+        "migration"
+      ],
+      "tokens": 4
+    },
+    {
+      "anchor": "annex.md#interfaces",
+      "id": "F-ANNEX",
+      "kind": "supporting",
+      "tags": [
+        "integration"
+      ],
+      "tokens": 5
+    },
+    {
+      "anchor": "annex.md#unknown",
+      "id": "F-UNKNOWN",
+      "kind": "supporting",
+      "tags": [],
+      "tokens": 3
+    }
+  ],
+  "manifests": [
+    {
+      "baseline_ref": {
+        "id": "BC-MIG",
+        "revision": 1
+      },
+      "fragments": [
+        {
+          "anchor": "annex.md#interfaces",
+          "id": "F-ANNEX"
+        },
+        {
+          "anchor": "rfp.md#scope",
+          "id": "F-RFP"
+        }
+      ],
+      "member": "Q1",
+      "required": [
+        "F-ANNEX"
+      ],
+      "retained_unclassified": [
+        "F-UNKNOWN"
+      ],
+      "unclassified": []
+    },
+    {
+      "baseline_ref": {
+        "id": "BC-MIG",
+        "revision": 1
+      },
+      "fragments": [
+        {
+          "anchor": "rfp.md#scope",
+          "id": "F-RFP"
+        }
+      ],
+      "member": "Q2",
+      "required": [],
+      "retained_unclassified": [
+        "F-UNKNOWN"
+      ],
+      "unclassified": []
+    }
+  ],
+  "trace": [
+    {
+      "dagu_run_id": "context-probe",
+      "operation": "primary"
+    },
+    {
+      "dagu_run_id": "context-probe",
+      "operation": "supporting"
+    },
+    {
+      "dagu_run_id": "context-probe",
+      "operation": "synthesize"
+    },
+    {
+      "dagu_run_id": "context-probe",
+      "operation": "adversarial-check"
+    },
+    {
+      "dagu_run_id": "context-probe",
+      "operation": "synthetic-review"
+    },
+    {
+      "dagu_run_id": "context-probe",
+      "operation": "publish"
+    },
+    {
+      "dagu_run_id": "context-probe",
+      "operation": "Q1"
+    },
+    {
+      "dagu_run_id": "context-probe",
+      "operation": "Q2"
+    }
+  ]
+}

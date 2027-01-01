@@ -1,0 +1,42 @@
+params:
+  - name: state_dir
+    required: true
+steps:
+  - id: repeated_child
+    action: dag.run
+    with:
+      dag: fault-child
+      params:
+        state_dir: ${params.state_dir}
+    output: CHILD
+    repeat_policy:
+      repeat: until
+      condition: "${CHILD.status}:${CHILD.outputValues.done}"
+      expected: "re:^(failed|aborted|rejected|partially_succeeded):.*$|^succeeded:true$"
+      interval_sec: 1
+      limit: 3
+      on_limit: fail
+  - id: after_repeat
+    depends: repeated_child
+    run: touch "$STATE_DIR/continued"
+    env:
+      STATE_DIR: ${params.state_dir}
+---
+name: fault-child
+params:
+  - name: state_dir
+    required: true
+outputs:
+  done: ${steps.fault.outputs.done}
+steps:
+  - id: fault
+    run: |
+      if [ ! -e "$STATE_DIR/failed-once" ]; then
+        touch "$STATE_DIR/failed-once"
+        exit 42
+      fi
+      printf 'done=true\n' >> "$DAGU_OUTPUT_FILE"
+    env:
+      STATE_DIR: ${params.state_dir}
+    outputs:
+      - name: done

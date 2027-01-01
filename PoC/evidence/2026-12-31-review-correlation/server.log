@@ -1,0 +1,22 @@
+time=2026-12-31T09:37:05.669+01:00 level=INFO msg="Peer transport: h2c (from no TLS source)"
+time=2026-12-31T09:37:05.672+01:00 level=INFO msg="Server initialization" host=127.0.0.1 port=53816
+time=2026-12-31T09:37:05.673+01:00 level=INFO msg="Resource monitoring service started"
+time=2026-12-31T09:37:05.766+01:00 level=INFO msg="SSE invalidation stream configured for multiplexed topics"
+time=2026-12-31T09:37:05.766+01:00 level=INFO msg="SSE routes configured" basePath=/api/v1
+time=2026-12-31T09:37:05.766+01:00 level=INFO msg="MCP route configured" path=/mcp
+time=2026-12-31T09:37:05.767+01:00 level=INFO msg="Server is starting" addr=127.0.0.1:53816 url=http://127.0.0.1:53816
+2026/12/31 09:37:05 INFO DAG run notification monitor started
+2026/12/31 09:37:05 INFO DAG run notification monitor started
+2026/12/31 09:37:05 INFO Notification lock is held by another process; DAG run notifications are on standby lock_dir=/private/tmp/rfp-dagu-evidence/review-167e4ba5b03344a4969b136a4a329885/home/data/notifications/monitor-state.json.lock
+2026/12/31 09:37:05 INFO Notification lock is held by another process; DAG run notifications are on standby lock_dir=/private/tmp/rfp-dagu-evidence/review-167e4ba5b03344a4969b136a4a329885/home/data/incidents/monitor-state.json.lock
+time=2026-12-31T09:37:05.772+01:00 level=INFO msg="Free monitoring: Dagu Console emails you when a workflow fails or this server stops" url=http://127.0.0.1:53816/license#monitoring
+time=2026-12-31T09:37:05.773+01:00 level=INFO msg="Rebuilding DAG definition index" dir=/private/tmp/rfp-dagu-evidence/review-167e4ba5b03344a4969b136a4a329885/home/dags
+time=2026-12-31T09:37:06.135+01:00 level=INFO msg="DAG-run resumed after the action" run-id=approve-case step=review action=dag_step_approve
+time=2026-12-31T09:37:06.948+01:00 level=INFO msg="DAG-run resumed after the action" run-id=changes-case step=review action=dag_step_push_back
+time=2026-12-31T09:37:07.273+01:00 level=INFO msg="Received shutdown signal" signal=terminated
+2026/12/31 09:37:07 INFO DAG run notification monitor stopped
+2026/12/31 09:37:07 INFO DAG run notification monitor stopped
+time=2026-12-31T09:37:07.274+01:00 level=INFO msg="App SSE stream shut down"
+time=2026-12-31T09:37:07.274+01:00 level=INFO msg="SSE multiplexer shut down"
+time=2026-12-31T09:37:07.274+01:00 level=INFO msg="Server is shutting down" addr=127.0.0.1:53816
+time=2026-12-31T09:37:07.274+01:00 level=INFO msg="Resource monitoring service stopped"

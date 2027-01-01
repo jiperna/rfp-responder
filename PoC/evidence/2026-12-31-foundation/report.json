@@ -1,0 +1,25 @@
+{
+  "probe": "foundation-consumer",
+  "dagu_version": "2.32.1",
+  "command": [
+    "/private/tmp/dagu-poc-bin/dagu",
+    "start",
+    "--recursive-output",
+    "--run-id",
+    "foundation",
+    "/Users/jiperna/Projects/rfp-responder/PoC/dags/poc-foundation.yaml",
+    "--",
+    "poc_dir=/Users/jiperna/Projects/rfp-responder/PoC",
+    "state_dir=/private/tmp/rfp-dagu-evidence/foundation-7dfae50e361d44fd8674f8396fcc9970/state"
+  ],
+  "checks": {
+    "dagu_succeeded": true,
+    "consumer_bound_while_producer_open": true,
+    "deduplicated_with_provenance": true,
+    "stale_publication_refused": true,
+    "independent_work_continued": true,
+    "rebound_to_current_revision": true
+  },
+  "verdict": "PASS",
+  "scope": "partial POC-04: synthetic baseline states, no actual human review or integrated impact worklist"
+}

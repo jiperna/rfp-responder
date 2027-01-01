@@ -1,0 +1,38 @@
+Failed - 2026-12-31T16:29:39.574+01:00
+
+dag: poc-repeat-partial-guard (226ms)
+├─log: /private/tmp/rfp-dagu-evidence/repeat-statuses-f1aabf403fbc450d8d00c2ab8fd4a7bf/home/logs/poc-repeat-partial-guard/dag-run_20261231_152939Z_partial-guard/dag-run_20261231.162939.573.partial-.log
+│
+├─repeated_child (158ms) [partially_succeeded]
+│ ├─stdout: /private/tmp/rfp-dagu-evidence/repeat-statuses-f1aabf403fbc450d8d00c2ab8fd4a7bf/home/logs/poc-repeat-partial-guard/dag-run_20261231_152939Z_partial-guard/run_20261231_152939Z_18a00491585a/repeated_child.20261231.162939.612.partial-.out
+│ │   {
+│ │   "name": "partial-child",
+│ │   "dagRunId": "Ft7rvVoZKH2JCLcHZx2k922azTRvpJQNrn7Tt25AoLAW",
+│ │   "params":
+│ │   "state_dir=/private/tmp/rfp-dagu-evidence/repeat-statuses-f1aabf403fbc
+│ │   450d8d00c2ab8fd4a7bf/partial-guard",
+│ │   "outputs": {},
+│ │   "outputValues": {
+│ │   "done": "true"
+│ │   },
+│ │   "status": "partially_succeeded"
+│ │   }
+│ │
+│ └─subdag: Ft7rvVoZKH2JCLcHZx2k922azTRvpJQNrn7Tt25AoLAW [state_dir="/private/tmp/rfp-dagu-evidence/repeat-statuses-f1aabf403fbc450d8d00c2ab8fd4a7bf/partial-guard"] (partial-child: partially_succeeded)
+│   ├─fail_but_continue (30ms) [failed]
+│   │ ├─exit 42
+│   │ │
+│   │ └─error: exit status 42
+│   │ 
+│   └─report (21ms) [succeeded]
+│     └─printf 'done=true\n' >> "$DAGU_OUTPUT_FILE"
+│ 
+├─assert_complete (29ms) [failed]
+│ ├─test "$CHILD_STATUS" = succeeded && test "$CHILD_DONE" = true
+│ │
+│ └─error: exit status 1
+│ 
+└─after_repeat [aborted]
+
+Result: Failed
+

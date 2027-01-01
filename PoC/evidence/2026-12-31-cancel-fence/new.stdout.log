@@ -1,0 +1,10 @@
+Succeeded - 2026-12-31T09:41:24.187+01:00
+
+dag: poc-cancel (44ms)
+├─log: /private/tmp/rfp-dagu-evidence/fence-71dd7e1c7337463887319f2b1b1bf988/home/logs/poc-cancel/dag-run_20261231_084124Z_new-run/dag-run_20261231.094124.186.new-run.log
+│
+└─wait (16ms) [succeeded]
+  └─sleep "$DELAY"
+
+Result: Succeeded
+

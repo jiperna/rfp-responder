@@ -1,0 +1,82 @@
+params:
+  - name: state_dir
+    required: true
+  - name: helper
+    required: true
+  - name: fault
+    required: true
+steps:
+  - id: iteration
+    action: dag.run
+    with:
+      dag: poc-status-iteration
+      params:
+        state_dir: ${params.state_dir}
+        helper: ${params.helper}
+        fault: ${params.fault}
+    output: ITERATION
+    repeat_policy:
+      repeat: until
+      condition: "${ITERATION.status}:${ITERATION.outputValues.done}"
+      expected: "re:^(failed|aborted|rejected|partially_succeeded):.*$|^succeeded:true$"
+      interval_sec: 1
+      limit: 3
+      on_limit: fail
+  - id: guard
+    depends: iteration
+    env:
+      CHILD_STATUS: ${ITERATION.status}
+      CHILD_DONE: ${ITERATION.outputValues.done}
+    run: test "$CHILD_STATUS" = succeeded && test "$CHILD_DONE" = true
+---
+name: poc-status-iteration
+params:
+  - name: state_dir
+    required: true
+  - name: helper
+    required: true
+  - name: fault
+    required: true
+outputs:
+  done: ${steps.select.outputs.done}
+steps:
+  - id: select
+    env:
+      STATE_DIR: ${params.state_dir}
+      HELPER: ${params.helper}
+    run: python3 "$HELPER" select "$STATE_DIR"
+    outputs:
+      - name: item_id
+      - name: done
+  - id: item
+    depends: select
+    action: dag.run
+    with:
+      dag: poc-status-item
+      params:
+        state_dir: ${params.state_dir}
+        helper: ${params.helper}
+        fault: ${params.fault}
+        item_id: ${steps.select.outputs.item_id}
+---
+name: poc-status-item
+params:
+  - name: state_dir
+    required: true
+  - name: helper
+    required: true
+  - name: fault
+    required: true
+  - name: item_id
+    required: true
+steps:
+  - id: work
+    env:
+      STATE_DIR: ${params.state_dir}
+      HELPER: ${params.helper}
+      FAULT: ${params.fault}
+      ITEM_ID: ${params.item_id}
+      ROOT_ID: ${context.run.root_id}
+      CHILD_ID: ${context.run.id}
+      ATTEMPT_ID: ${context.attempt.id}
+    run: python3 "$HELPER" work "$STATE_DIR" "$ITEM_ID" "$FAULT" "$ROOT_ID" "$CHILD_ID" "$ATTEMPT_ID"

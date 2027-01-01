@@ -1,0 +1,26 @@
+time=2026-12-31T10:04:42.927+01:00 level=INFO msg="Peer transport: h2c (from no TLS source)"
+time=2026-12-31T10:04:42.931+01:00 level=INFO msg="Scheduler initialization" dir=/private/tmp/rfp-dagu-evidence/review-recovery-2c49dd2778394b2db776f28722bdfa57/home/dags log-format=text
+time=2026-12-31T10:04:42.931+01:00 level=INFO msg="Starting service registry" service=scheduler service-id=Juans-MBP-93949-1798707882 host=Juans-MBP port=0 status=inactive
+time=2026-12-31T10:04:42.942+01:00 level=INFO msg="Registered with service registry as inactive" service-id=Juans-MBP-93949-1798707882 host=Juans-MBP port=0
+time=2026-12-31T10:04:42.942+01:00 level=INFO msg="Health check server disabled" service=scheduler port=0
+time=2026-12-31T10:04:42.942+01:00 level=INFO msg="Waiting to acquire scheduler lock"
+time=2026-12-31T10:04:42.959+01:00 level=INFO msg="Acquired scheduler lock"
+time=2026-12-31T10:04:42.971+01:00 level=INFO msg="Updated scheduler status to active"
+time=2026-12-31T10:04:43.008+01:00 level=INFO msg="Loading DAGs" dir=/private/tmp/rfp-dagu-evidence/review-recovery-2c49dd2778394b2db776f28722bdfa57/home/dags
+time=2026-12-31T10:04:43.011+01:00 level=INFO msg="Loaded scheduler watermark" lastTick=0001-01-01T00:00:00.000Z dagCount=2
+time=2026-12-31T10:04:43.052+01:00 level=INFO msg="Scheduler started"
+2026/12/31 10:04:43 INFO DAG run notification monitor started
+2026/12/31 10:04:43 INFO Acquired notification lock; DAG run notifications are active lock_dir=/private/tmp/rfp-dagu-evidence/review-recovery-2c49dd2778394b2db776f28722bdfa57/home/data/incidents/monitor-state.json.lock
+time=2026-12-31T10:04:43.052+01:00 level=INFO msg="Started retry scanner" interval=30s retry_failure_window=24h0m0s
+2026/12/31 10:04:43 INFO DAG run notification monitor started
+time=2026-12-31T10:04:43.052+01:00 level=INFO msg="Started restart scanner" interval=1s
+time=2026-12-31T10:04:43.052+01:00 level=INFO msg="Started zombie detector" interval=45s
+2026/12/31 10:04:43 INFO Acquired notification lock; DAG run notifications are active lock_dir=/private/tmp/rfp-dagu-evidence/review-recovery-2c49dd2778394b2db776f28722bdfa57/home/data/notifications/monitor-state.json.lock
+time=2026-12-31T10:04:46.011+01:00 level=INFO msg="Processing batch of items" queue=poc-review count=1 max-concurrency=1 alive=0
+time=2026-12-31T10:04:46.344+01:00 level=INFO msg="Stopping zombie detector"
+time=2026-12-31T10:04:46.344+01:00 level=WARN msg="Retry aborted during backoff wait" queue=poc-review run-id=9UT5s6FNRNn98P8HzUXYtHsPvkqrZRKaeHLy97tRRbD attempt=1 err="context canceled"
+time=2026-12-31T10:04:46.344+01:00 level=ERROR msg="Failed to execute DAG after retries" queue=poc-review run-id=9UT5s6FNRNn98P8HzUXYtHsPvkqrZRKaeHLy97tRRbD err="context canceled"
+2026/12/31 10:04:46 INFO DAG run notification monitor stopped
+2026/12/31 10:04:46 INFO DAG run notification monitor stopped
+time=2026-12-31T10:04:46.351+01:00 level=INFO msg="Stopping service registry" service=scheduler service-id=Juans-MBP-93949-1798707882 host=Juans-MBP port=0
+time=2026-12-31T10:04:46.351+01:00 level=INFO msg="Scheduler stopped"

@@ -1,0 +1,15 @@
+Waiting - 2026-12-31T09:27:31.473+01:00
+
+dag: poc-review (49ms)
+├─log: /private/tmp/rfp-dagu-evidence/review-3e36975e3a884defab12a95981fcea3d/home/logs/poc-review/dag-run_20261231_082731Z_changes-case/dag-run_20261231.092731.472.changes-.log
+│
+├─review [waiting]
+│ ├─printf 'Synthetic review request %s\n' "$REQUEST_ID"
+│ │
+│ └─stdout: /private/tmp/rfp-dagu-evidence/review-3e36975e3a884defab12a95981fcea3d/home/logs/poc-review/dag-run_20261231_082731Z_changes-case/run_20261231_082731Z_f5ec5271dd71/review.20261231.092731.504.changes-.out
+│     Synthetic review request AP-1
+│ 
+└─after_approval
+
+Result: Waiting
+

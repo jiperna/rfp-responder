@@ -1,0 +1,47 @@
+type: chain
+params:
+  - name: poc_dir
+    required: true
+  - name: state_dir
+    required: true
+steps:
+  - id: primary
+    run: python3 "$POC_DIR/context_cli.py" primary
+    env:
+      POC_DIR: ${params.poc_dir}
+      POC_STATE_DIR: ${params.state_dir}
+  - id: supporting
+    run: python3 "$POC_DIR/context_cli.py" supporting
+    env:
+      POC_DIR: ${params.poc_dir}
+      POC_STATE_DIR: ${params.state_dir}
+  - id: synthesize
+    run: python3 "$POC_DIR/context_cli.py" synthesize
+    env:
+      POC_DIR: ${params.poc_dir}
+      POC_STATE_DIR: ${params.state_dir}
+  - id: adversarial_check
+    run: python3 "$POC_DIR/context_cli.py" adversarial-check
+    env:
+      POC_DIR: ${params.poc_dir}
+      POC_STATE_DIR: ${params.state_dir}
+  - id: synthetic_review
+    run: python3 "$POC_DIR/context_cli.py" synthetic-review
+    env:
+      POC_DIR: ${params.poc_dir}
+      POC_STATE_DIR: ${params.state_dir}
+  - id: publish
+    run: python3 "$POC_DIR/context_cli.py" publish
+    env:
+      POC_DIR: ${params.poc_dir}
+      POC_STATE_DIR: ${params.state_dir}
+  - id: Q1
+    run: python3 "$POC_DIR/context_cli.py" Q1
+    env:
+      POC_DIR: ${params.poc_dir}
+      POC_STATE_DIR: ${params.state_dir}
+  - id: Q2
+    run: python3 "$POC_DIR/context_cli.py" Q2
+    env:
+      POC_DIR: ${params.poc_dir}
+      POC_STATE_DIR: ${params.state_dir}

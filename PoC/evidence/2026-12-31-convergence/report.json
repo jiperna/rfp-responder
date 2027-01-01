@@ -1,0 +1,109 @@
+{
+  "probe": "readiness-convergence",
+  "dagu_version": "2.32.1",
+  "outcomes": {
+    "mixed": {
+      "command": [
+        "/private/tmp/dagu-poc-bin/dagu",
+        "start",
+        "--recursive-output",
+        "--run-id",
+        "mixed",
+        "/Users/jiperna/Projects/rfp-responder/PoC/dags/controller.yaml",
+        "--",
+        "state_dir=/private/tmp/rfp-dagu-evidence/convergence-4dad8160d1824670aed705535e4910ff/mixed",
+        "poc_dir=/Users/jiperna/Projects/rfp-responder/PoC"
+      ],
+      "exit": 0,
+      "queries": [
+        [
+          "process_scope",
+          "B"
+        ],
+        [
+          "blocked",
+          "none"
+        ]
+      ],
+      "members": [
+        [
+          "B",
+          "B1"
+        ]
+      ],
+      "bid_complete": false,
+      "passed": true
+    },
+    "blocked": {
+      "command": [
+        "/private/tmp/dagu-poc-bin/dagu",
+        "start",
+        "--recursive-output",
+        "--run-id",
+        "blocked",
+        "/Users/jiperna/Projects/rfp-responder/PoC/dags/controller.yaml",
+        "--",
+        "state_dir=/private/tmp/rfp-dagu-evidence/convergence-4dad8160d1824670aed705535e4910ff/blocked",
+        "poc_dir=/Users/jiperna/Projects/rfp-responder/PoC"
+      ],
+      "exit": 0,
+      "queries": [
+        [
+          "blocked",
+          "none"
+        ]
+      ],
+      "members": [],
+      "bid_complete": false,
+      "passed": true
+    },
+    "empty": {
+      "command": [
+        "/private/tmp/dagu-poc-bin/dagu",
+        "start",
+        "--recursive-output",
+        "--run-id",
+        "empty",
+        "/Users/jiperna/Projects/rfp-responder/PoC/dags/controller.yaml",
+        "--",
+        "state_dir=/private/tmp/rfp-dagu-evidence/convergence-4dad8160d1824670aed705535e4910ff/empty",
+        "poc_dir=/Users/jiperna/Projects/rfp-responder/PoC"
+      ],
+      "exit": 0,
+      "queries": [
+        [
+          "empty",
+          "none"
+        ]
+      ],
+      "members": [],
+      "bid_complete": false,
+      "passed": true
+    },
+    "terminal": {
+      "command": [
+        "/private/tmp/dagu-poc-bin/dagu",
+        "start",
+        "--recursive-output",
+        "--run-id",
+        "terminal",
+        "/Users/jiperna/Projects/rfp-responder/PoC/dags/controller.yaml",
+        "--",
+        "state_dir=/private/tmp/rfp-dagu-evidence/convergence-4dad8160d1824670aed705535e4910ff/terminal",
+        "poc_dir=/Users/jiperna/Projects/rfp-responder/PoC"
+      ],
+      "exit": 0,
+      "queries": [
+        [
+          "terminal",
+          "none"
+        ]
+      ],
+      "members": [],
+      "bid_complete": false,
+      "passed": true
+    }
+  },
+  "verdict": "PASS",
+  "scope": "partial POC-03: synthetic blocked flags and terminal state; no authority, blocker ownership or deadline handling"
+}

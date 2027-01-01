@@ -1,0 +1,29 @@
+Failed - 2026-12-31T16:29:40.247+01:00
+
+dag: poc-repeat-concurrent (1.1s)
+├─log: /private/tmp/rfp-dagu-evidence/repeat-statuses-f1aabf403fbc450d8d00c2ab8fd4a7bf/home/logs/poc-repeat-concurrent/dag-run_20261231_152940Z_concurrent/dag-run_20261231.162940.246.concurre.log
+│
+├─repeated_child (124ms) [failed]
+│ ├─stdout: /private/tmp/rfp-dagu-evidence/repeat-statuses-f1aabf403fbc450d8d00c2ab8fd4a7bf/home/logs/poc-repeat-concurrent/dag-run_20261231_152940Z_concurrent/run_20261231_152940Z_d00c9cfb00b8/repeated_child.20261231.162940.279.concurre.out
+│ │   {
+│ │   "name": "failing-child",
+│ │   "dagRunId": "8TQ5NzEpRuDqqYC3dqfYCxEomdNLNkixsJ3mxHjkornp",
+│ │   "outputs": {},
+│ │   "status": "failed"
+│ │   }
+│ │
+│ ├─subdag: 8TQ5NzEpRuDqqYC3dqfYCxEomdNLNkixsJ3mxHjkornp (failing-child: failed)
+│ │ └─fail (20ms) [failed]
+│ │   ├─exit 42
+│ │   │
+│ │   └─error: exit status 42
+│ │
+│ └─error: exit status 42
+│ 
+├─independent (1.0s) [succeeded]
+│ └─sleep 1 && printf 'independent\n' > "$STATE_DIR/independent"
+│ 
+└─dependent [aborted]
+
+Result: Failed
+

@@ -1,0 +1,56 @@
+{
+  "probe": "wire-handoff",
+  "dagu_version": "2.32.1",
+  "checks": {
+    "valid": {
+      "command": [
+        "/private/tmp/dagu-poc-bin/dagu",
+        "start",
+        "--recursive-output",
+        "--run-id",
+        "wire-valid",
+        "/Users/jiperna/Projects/rfp-responder/PoC/dags/wire.yaml",
+        "--",
+        "poc_dir=/Users/jiperna/Projects/rfp-responder/PoC",
+        "request=/private/tmp/rfp-dagu-evidence/wire-e2ce01b1de3440159389829f1e72b591/valid-request.json",
+        "result=/private/tmp/rfp-dagu-evidence/wire-e2ce01b1de3440159389829f1e72b591/valid-result.json"
+      ],
+      "exit_code": 0,
+      "passed": true
+    },
+    "invalid": {
+      "command": [
+        "/private/tmp/dagu-poc-bin/dagu",
+        "start",
+        "--recursive-output",
+        "--run-id",
+        "wire-invalid",
+        "/Users/jiperna/Projects/rfp-responder/PoC/dags/wire.yaml",
+        "--",
+        "poc_dir=/Users/jiperna/Projects/rfp-responder/PoC",
+        "request=/private/tmp/rfp-dagu-evidence/wire-e2ce01b1de3440159389829f1e72b591/invalid-request.json",
+        "result=/private/tmp/rfp-dagu-evidence/wire-e2ce01b1de3440159389829f1e72b591/invalid-result.json"
+      ],
+      "exit_code": 1,
+      "passed": true
+    },
+    "actual_identity": {
+      "command": [
+        "/private/tmp/dagu-poc-bin/dagu",
+        "start",
+        "--recursive-output",
+        "--run-id",
+        "wire-child-root",
+        "/Users/jiperna/Projects/rfp-responder/PoC/dags/poc-wire-child.yaml",
+        "--",
+        "poc_dir=/Users/jiperna/Projects/rfp-responder/PoC",
+        "request=/private/tmp/rfp-dagu-evidence/wire-e2ce01b1de3440159389829f1e72b591/child-request.json",
+        "result=/private/tmp/rfp-dagu-evidence/wire-e2ce01b1de3440159389829f1e72b591/child-result.json"
+      ],
+      "exit_code": 0,
+      "passed": true
+    }
+  },
+  "verdict": "PASS",
+  "scope": "partial POC-01: actual root/child/attempt IDs bound; full operation schemas and failure paths remain"
+}

@@ -1,0 +1,279 @@
+{
+  "consumer_candidate": {
+    "provenance": {
+      "SRC-C": [
+        "local"
+      ],
+      "SRC-P-NEW": [
+        "upstream"
+      ],
+      "SRC-SHARED": [
+        "upstream",
+        "local"
+      ]
+    },
+    "sources": [
+      "SRC-P-NEW",
+      "SRC-SHARED",
+      "SRC-C"
+    ],
+    "upstream": {
+      "id": "BC-P",
+      "revision": 2
+    }
+  },
+  "consumer_published": {
+    "provenance": {
+      "SRC-C": [
+        "local"
+      ],
+      "SRC-P-NEW": [
+        "upstream"
+      ],
+      "SRC-SHARED": [
+        "upstream",
+        "local"
+      ]
+    },
+    "sources": [
+      "SRC-P-NEW",
+      "SRC-SHARED",
+      "SRC-C"
+    ],
+    "upstream": {
+      "id": "BC-P",
+      "revision": 2
+    }
+  },
+  "independent_done": true,
+  "local_sources": [
+    "SRC-SHARED",
+    "SRC-C"
+  ],
+  "producer": {
+    "baseline": {
+      "id": "BC-P",
+      "revision": 2,
+      "sources": [
+        "SRC-P-NEW",
+        "SRC-SHARED"
+      ],
+      "state": "reviewed"
+    },
+    "open_members": [
+      "P-Q1"
+    ]
+  },
+  "trace": [
+    {
+      "candidate": null,
+      "dagu_run_id": "foundation",
+      "operation": "initialize",
+      "producer_open": true,
+      "published": null,
+      "status": "success"
+    },
+    {
+      "candidate": {
+        "provenance": {
+          "SRC-C": [
+            "local"
+          ],
+          "SRC-P": [
+            "upstream"
+          ],
+          "SRC-SHARED": [
+            "upstream",
+            "local"
+          ]
+        },
+        "sources": [
+          "SRC-P",
+          "SRC-SHARED",
+          "SRC-C"
+        ],
+        "upstream": {
+          "id": "BC-P",
+          "revision": 1
+        }
+      },
+      "dagu_run_id": "foundation",
+      "operation": "bind-consumer",
+      "producer_open": true,
+      "published": null,
+      "status": "success"
+    },
+    {
+      "candidate": {
+        "provenance": {
+          "SRC-C": [
+            "local"
+          ],
+          "SRC-P": [
+            "upstream"
+          ],
+          "SRC-SHARED": [
+            "upstream",
+            "local"
+          ]
+        },
+        "sources": [
+          "SRC-P",
+          "SRC-SHARED",
+          "SRC-C"
+        ],
+        "upstream": {
+          "id": "BC-P",
+          "revision": 1
+        }
+      },
+      "dagu_run_id": "foundation",
+      "operation": "change-foundation",
+      "producer_open": true,
+      "published": null,
+      "status": "success"
+    },
+    {
+      "candidate": {
+        "provenance": {
+          "SRC-C": [
+            "local"
+          ],
+          "SRC-P": [
+            "upstream"
+          ],
+          "SRC-SHARED": [
+            "upstream",
+            "local"
+          ]
+        },
+        "sources": [
+          "SRC-P",
+          "SRC-SHARED",
+          "SRC-C"
+        ],
+        "upstream": {
+          "id": "BC-P",
+          "revision": 1
+        }
+      },
+      "dagu_run_id": "foundation",
+      "operation": "publish-consumer",
+      "producer_open": true,
+      "published": null,
+      "status": "stale_input"
+    },
+    {
+      "candidate": {
+        "provenance": {
+          "SRC-C": [
+            "local"
+          ],
+          "SRC-P": [
+            "upstream"
+          ],
+          "SRC-SHARED": [
+            "upstream",
+            "local"
+          ]
+        },
+        "sources": [
+          "SRC-P",
+          "SRC-SHARED",
+          "SRC-C"
+        ],
+        "upstream": {
+          "id": "BC-P",
+          "revision": 1
+        }
+      },
+      "dagu_run_id": "foundation",
+      "operation": "independent",
+      "producer_open": true,
+      "published": null,
+      "status": "success"
+    },
+    {
+      "candidate": {
+        "provenance": {
+          "SRC-C": [
+            "local"
+          ],
+          "SRC-P-NEW": [
+            "upstream"
+          ],
+          "SRC-SHARED": [
+            "upstream",
+            "local"
+          ]
+        },
+        "sources": [
+          "SRC-P-NEW",
+          "SRC-SHARED",
+          "SRC-C"
+        ],
+        "upstream": {
+          "id": "BC-P",
+          "revision": 2
+        }
+      },
+      "dagu_run_id": "foundation",
+      "operation": "bind-consumer",
+      "producer_open": true,
+      "published": null,
+      "status": "success"
+    },
+    {
+      "candidate": {
+        "provenance": {
+          "SRC-C": [
+            "local"
+          ],
+          "SRC-P-NEW": [
+            "upstream"
+          ],
+          "SRC-SHARED": [
+            "upstream",
+            "local"
+          ]
+        },
+        "sources": [
+          "SRC-P-NEW",
+          "SRC-SHARED",
+          "SRC-C"
+        ],
+        "upstream": {
+          "id": "BC-P",
+          "revision": 2
+        }
+      },
+      "dagu_run_id": "foundation",
+      "operation": "publish-consumer",
+      "producer_open": true,
+      "published": {
+        "provenance": {
+          "SRC-C": [
+            "local"
+          ],
+          "SRC-P-NEW": [
+            "upstream"
+          ],
+          "SRC-SHARED": [
+            "upstream",
+            "local"
+          ]
+        },
+        "sources": [
+          "SRC-P-NEW",
+          "SRC-SHARED",
+          "SRC-C"
+        ],
+        "upstream": {
+          "id": "BC-P",
+          "revision": 2
+        }
+      },
+      "status": "success"
+    }
+  ]
+}

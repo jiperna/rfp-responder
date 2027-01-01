@@ -1,0 +1,19 @@
+{
+  "name": "poc-review",
+  "dagRunId": "F4HnYQaaxStSmY5zjvTw2HezWVdqddQiXCQ3XMQ4Uqxy",
+  "status": "waiting",
+  "steps": [
+    {
+      "name": "review",
+      "status": "waiting",
+      "stdout": "/private/tmp/rfp-dagu-evidence/queue-41080efed2c94d44b6f2133376459c16/home/logs/poc-review/dag-run_20261231_082609Z_F4HnYQaaxStSmY5zjvTw2HezWVdqddQiXCQ3XMQ4Uqxy/run_20261231_082612Z_46188609032f/review.20261231.092612.239.F4HnYQaa.out",
+      "stderr": "/private/tmp/rfp-dagu-evidence/queue-41080efed2c94d44b6f2133376459c16/home/logs/poc-review/dag-run_20261231_082609Z_F4HnYQaaxStSmY5zjvTw2HezWVdqddQiXCQ3XMQ4Uqxy/run_20261231_082612Z_46188609032f/review.20261231.092612.239.F4HnYQaa.err"
+    },
+    {
+      "name": "after_approval",
+      "status": "not_started",
+      "stdout": "",
+      "stderr": ""
+    }
+  ]
+}

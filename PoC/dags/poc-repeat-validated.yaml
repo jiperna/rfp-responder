@@ -1,0 +1,54 @@
+params:
+  - name: state_dir
+    required: true
+steps:
+  - id: repeated_child
+    action: dag.run
+    with:
+      dag: validated-child
+      params:
+        state_dir: ${params.state_dir}
+    output: CHILD
+    repeat_policy:
+      repeat: until
+      condition: "${CHILD.status}:${CHILD.outputValues.done}"
+      expected: "re:^(failed|aborted|rejected|partially_succeeded):.*$|^succeeded:true$"
+      interval_sec: 1
+      limit: 3
+      on_limit: fail
+  - id: assert_complete
+    depends: repeated_child
+    run: test "$CHILD_STATUS" = succeeded && test "$CHILD_DONE" = true
+    env:
+      CHILD_STATUS: ${CHILD.status}
+      CHILD_DONE: ${CHILD.outputValues.done}
+  - id: after_repeat
+    depends: assert_complete
+    run: touch "$STATE_DIR/continued"
+    env:
+      STATE_DIR: ${params.state_dir}
+---
+name: validated-child
+params:
+  - name: state_dir
+    required: true
+outputs:
+  done: ${steps.validate.outputs.done}
+steps:
+  - id: produce
+    run: |
+      printf 'attempt\n' >> "$STATE_DIR/calls"
+      printf 'done=invalid\n' >> "$DAGU_OUTPUT_FILE"
+    env:
+      STATE_DIR: ${params.state_dir}
+    outputs:
+      - name: done
+  - id: validate
+    depends: produce
+    run: |
+      case "$DONE" in true|false) ;; *) exit 2 ;; esac
+      printf 'done=%s\n' "$DONE" >> "$DAGU_OUTPUT_FILE"
+    env:
+      DONE: ${steps.produce.outputs.done}
+    outputs:
+      - name: done

@@ -1,0 +1,28 @@
+Succeeded - 2026-12-31T10:06:12.463+01:00
+
+dag: poc-review-recovery (277ms)
+├─log: /private/tmp/rfp-dagu-evidence/review-recovery-fe42a67981014defbeedb9c75abc9f9f/home/logs/poc-review-recovery/dag-run_20261231_090612Z_reentered/dag-run_20261231.100612.463.reentere.log
+│
+├─save_request (54ms) [succeeded]
+│ └─python3 "$POC_DIR/review_recovery.py" ensure
+│ 
+├─enqueue_review (130ms) [succeeded]
+│ ├─stdout: /private/tmp/rfp-dagu-evidence/review-recovery-fe42a67981014defbeedb9c75abc9f9f/home/logs/poc-review-recovery/dag-run_20261231_090612Z_reentered/run_20261231_090612Z_9241ca48eb6f/enqueue_review.20261231.100612.550.reentere.out
+│ │   {
+│ │   "name": "poc-review",
+│ │   "dagRunId": "9UT5s6FNRNn98P8HzUXYtHsPvkqrZRKaeHLy97tRRbD",
+│ │   "params": "request_id=\"AP1\"",
+│ │   "queue": "poc-review",
+│ │   "status": "queued"
+│ │   }
+│ │
+│ └─subdag: 9UT5s6FNRNn98P8HzUXYtHsPvkqrZRKaeHLy97tRRbD [request_id="AP1"]
+│ 
+└─correlate (60ms) [succeeded]
+  └─python3 "$POC_DIR/review_recovery.py" bind
+
+Sub-runs not expanded: 1 not loaded
+Inspect one: dagu status poc-review-recovery --run-id reentered --sub-run-id <sub-run-id>
+
+Result: Succeeded
+

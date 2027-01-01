@@ -1,0 +1,12 @@
+{
+  "candidate_ref": "ANS-1@1", "base": "SNAP-1", "manifest": "CM-1",
+  "source": {"requirement": "REQ-1", "anchor": "rfp.md#scope"},
+  "coverage": "partial", "compliance": "conditional", "evidence": ["SRC-1@1"],
+  "components": [
+    {"kind": "narrative", "ref": "ANS-TEXT@1", "text": "Synthetic answer."},
+    {"kind": "assumption", "ref": "ASM-1@1", "necessity": "Interface count needed", "boundary": "two interfaces", "client_treatment": "unconfirmed"},
+    {"kind": "design", "ref": "DES-1@1", "description": "Synthetic integration design"},
+    {"kind": "wp_estimate", "ref": "WP-1@1", "activity": "integration", "deliverable": "two interfaces", "role_days": {"engineer": "12"}, "basis": "synthetic estimate basis"}
+  ],
+  "dependencies": ["DEC-1@1"], "findings": [], "ai_review": "synthetic pass"
+}

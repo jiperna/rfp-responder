@@ -1,0 +1,30 @@
+{
+  "probe": "detached-native-review",
+  "dagu_version": "2.32.1",
+  "commands": [
+    [
+      "/private/tmp/dagu-poc-bin/dagu",
+      "scheduler",
+      "--dags",
+      "/private/tmp/rfp-dagu-evidence/queue-41080efed2c94d44b6f2133376459c16/home/dags"
+    ],
+    [
+      "/private/tmp/dagu-poc-bin/dagu",
+      "start",
+      "--run-id",
+      "parent",
+      "/private/tmp/rfp-dagu-evidence/queue-41080efed2c94d44b6f2133376459c16/home/dags/poc-enqueue.yaml",
+      "--",
+      "metadata=/private/tmp/rfp-dagu-evidence/queue-41080efed2c94d44b6f2133376459c16/enqueue.json",
+      "marker=/private/tmp/rfp-dagu-evidence/queue-41080efed2c94d44b6f2133376459c16/independent.txt"
+    ]
+  ],
+  "checks": {
+    "review_waited_while_parent_running": true,
+    "parent_succeeded": true,
+    "independent_completed": true,
+    "review_downstream_not_started": true
+  },
+  "verdict": "PASS",
+  "scope": "partial POC-05; no candidate binding, decisions, identity, reconciliation or persistence checks"
+}

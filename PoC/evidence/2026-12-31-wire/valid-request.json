@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "operation_id": "OP-3.1",
+  "rfp_id": "RFP-001",
+  "execution_id": "EXEC-42",
+  "dagu_run_id": "RUN-10",
+  "child_run_id": "CHILD-3",
+  "attempt_id": "ATT-42",
+  "controller_epoch": 7,
+  "idempotency_key": "OP-3.1:RUN-10:ATT-42",
+  "snapshot_id": "SNAP-10",
+  "scope_id": "SCOPE-MIG",
+  "pass_id": "PASS-5",
+  "input_generation": 3,
+  "target_refs": [
+    {
+      "id": "Q-02",
+      "revision": 1
+    }
+  ],
+  "mode": "initial"
+}

@@ -1,0 +1,25 @@
+{
+  "probe": "sandbox-boundary",
+  "dagu_version": "2.32.1",
+  "command": [
+    "/private/tmp/dagu-poc-bin/dagu",
+    "start",
+    "--recursive-output",
+    "--run-id",
+    "sandbox-ef210a99f1fb421c86989e058274ec07",
+    "/Users/jiperna/Projects/rfp-responder/PoC/dags/poc-sandbox.yaml",
+    "--",
+    "workspace=/private/tmp/rfp-dagu-evidence/sandbox-a2872b2c3fa34717abd23841403066c7/workspace",
+    "sentinel=/private/tmp/rfp-dagu-evidence/sandbox-a2872b2c3fa34717abd23841403066c7/host-only.txt"
+  ],
+  "checks": {
+    "dagu_succeeded": true,
+    "host_sentinel_unchanged": true,
+    "sandbox_reported_denials": true,
+    "dagu_reports_network_policy": true,
+    "workspace_mounted": true
+  },
+  "image": "node:26@sha256:8a34798af6f10c870a6275d389d816a2db2a940dd3287fe97b2b7e26554561b6",
+  "verdict": "PASS",
+  "scope": "partial POC-11: synthetic process and sentinel only; not Codex login, role permissions, host compromise or complete security assurance"
+}

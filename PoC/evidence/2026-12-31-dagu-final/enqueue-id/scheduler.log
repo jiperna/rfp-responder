@@ -1,0 +1,26 @@
+time=2026-12-31T16:32:46.932+01:00 level=INFO msg="Peer transport: h2c (from no TLS source)"
+time=2026-12-31T16:32:46.933+01:00 level=INFO msg="Scheduler initialization" dir=/private/tmp/rfp-dagu-evidence/enqueue-id-2e1a3953edbb458fa6890955dd1ef8b0/home/dags log-format=text
+time=2026-12-31T16:32:46.933+01:00 level=INFO msg="Starting service registry" service=scheduler service-id=Juans-MacBook-Pro.local-96754-1798731166 host=Juans-MacBook-Pro.local port=0 status=inactive
+time=2026-12-31T16:32:46.944+01:00 level=INFO msg="Registered with service registry as inactive" service-id=Juans-MacBook-Pro.local-96754-1798731166 host=Juans-MacBook-Pro.local port=0
+time=2026-12-31T16:32:46.944+01:00 level=INFO msg="Health check server disabled" service=scheduler port=0
+time=2026-12-31T16:32:46.944+01:00 level=INFO msg="Waiting to acquire scheduler lock"
+time=2026-12-31T16:32:46.963+01:00 level=INFO msg="Acquired scheduler lock"
+time=2026-12-31T16:32:46.975+01:00 level=INFO msg="Updated scheduler status to active"
+time=2026-12-31T16:32:47.001+01:00 level=INFO msg="Loading DAGs" dir=/private/tmp/rfp-dagu-evidence/enqueue-id-2e1a3953edbb458fa6890955dd1ef8b0/home/dags
+time=2026-12-31T16:32:47.004+01:00 level=INFO msg="Loaded scheduler watermark" lastTick=0001-01-01T00:00:00.000Z dagCount=1
+time=2026-12-31T16:32:47.049+01:00 level=INFO msg="Scheduler started"
+time=2026-12-31T16:32:47.049+01:00 level=INFO msg="Started zombie detector" interval=45s
+time=2026-12-31T16:32:47.049+01:00 level=INFO msg="Started retry scanner" interval=30s retry_failure_window=24h0m0s
+time=2026-12-31T16:32:47.049+01:00 level=INFO msg="Started restart scanner" interval=1s
+2026/12/31 16:32:47 INFO DAG run notification monitor started
+2026/12/31 16:32:47 INFO DAG run notification monitor started
+2026/12/31 16:32:47 INFO Acquired notification lock; DAG run notifications are active lock_dir=/private/tmp/rfp-dagu-evidence/enqueue-id-2e1a3953edbb458fa6890955dd1ef8b0/home/data/notifications/monitor-state.json.lock
+2026/12/31 16:32:47 INFO Acquired notification lock; DAG run notifications are active lock_dir=/private/tmp/rfp-dagu-evidence/enqueue-id-2e1a3953edbb458fa6890955dd1ef8b0/home/data/incidents/monitor-state.json.lock
+time=2026-12-31T16:32:50.003+01:00 level=INFO msg="Processing batch of items" queue=poc-review count=1 max-concurrency=1 alive=0
+time=2026-12-31T16:32:50.354+01:00 level=INFO msg="Stopping zombie detector"
+time=2026-12-31T16:32:50.354+01:00 level=WARN msg="Retry aborted during backoff wait" queue=poc-review run-id=AP-1 attempt=1 err="context canceled"
+time=2026-12-31T16:32:50.354+01:00 level=ERROR msg="Failed to execute DAG after retries" queue=poc-review run-id=AP-1 err="context canceled"
+2026/12/31 16:32:50 INFO DAG run notification monitor stopped
+2026/12/31 16:32:50 INFO DAG run notification monitor stopped
+time=2026-12-31T16:32:50.360+01:00 level=INFO msg="Stopping service registry" service=scheduler service-id=Juans-MacBook-Pro.local-96754-1798731166 host=Juans-MacBook-Pro.local port=0
+time=2026-12-31T16:32:50.360+01:00 level=INFO msg="Scheduler stopped"

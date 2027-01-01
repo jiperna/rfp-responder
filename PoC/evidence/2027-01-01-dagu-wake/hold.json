@@ -1,0 +1,41 @@
+{
+  "probe": "self-hold-and-release",
+  "dagu_version": "2.32.1",
+  "scope": "Synthetic local Dagu step hold/release, no actual human approval or application review; not a selected production binding, crash or distributed recovery.",
+  "cases": [
+    {
+      "mode": "waiting",
+      "run_id": "waiting",
+      "before": "waiting",
+      "after": "succeeded",
+      "checks": {
+        "before_status_expected": true,
+        "release_succeeded": true,
+        "same_run_completed": true,
+        "initial_start_returned_success": true
+      },
+      "release_exit": 0,
+      "initial_stdout": "Waiting - 2027-01-01T14:27:50.441+01:00\n\ndag: poc-wake-hold (3.1s)\n\u251c\u2500log: /Users/jiperna/Projects/rfp-responder/PoC/.runs/wake-hold-60598abcef764221932f6e132380eaca/home/logs/poc-wake-hold/dag-run_20270101_132750Z_waiting/dag-run_20270101.142750.440.waiting.log\n\u2502\n\u251c\u2500hold_next (3.1s) [succeeded]\n\u2502 \u251c\u2500stdout: /Users/jiperna/Projects/rfp-responder/PoC/.runs/wake-hold-60598abcef764221932f6e132380eaca/home/logs/poc-wake-hold/dag-run_20270101_132750Z_waiting/run_20270101_132750Z_1bc531a8a0b2/hold_next.20270101.142750.471.waiting.out\n\u2502 \u2502   Put step wake on hold.\n\u2502 \u2514\u2500stderr: /Users/jiperna/Projects/rfp-responder/PoC/.runs/wake-hold-60598abcef764221932f6e132380eaca/home/logs/poc-wake-hold/dag-run_20270101_132750Z_waiting/run_20270101_132750Z_1bc531a8a0b2/hold_next.20270101.142750.471.waiting.err\n\u2502     time=2027-01-01T14:27:50.534+01:00 level=WARN msg=\"No auth.mode\n\u2502     configured \u2014 defaulting to 'builtin'. Set auth.mode to 'none' to\n\u2502     disable authentication, or complete /setup to create an admin account.\"\n\u2502 \n\u2514\u2500wake [on_hold by jiperna]\n  \u2514\u2500printf 'resumed\\n' >> \"$STATE_DIR/resumed\"\n\nResult: Waiting\n\n",
+      "initial_stderr": "time=2027-01-01T14:27:50.398+01:00 level=INFO msg=\"Executing root dag-run\" dag=poc-wake-hold run-id=waiting params=\"state_dir=/Users/jiperna/Projects/rfp-responder/PoC/.runs/wake-hold-60598abcef764221932f6e132380eaca/waiting dagu=/private/tmp/dagu-poc-bin/dagu\"\ntime=2027-01-01T14:27:50.471+01:00 level=INFO msg=\"DAG run started\" dag=poc-wake-hold run-id=waiting worker-id=local attempt-id=1bc531a8a0b2 params=\"[state_dir=/Users/jiperna/Projects/rfp-responder/PoC/.runs/wake-hold-60598abcef764221932f6e132380eaca/waiting dagu=/private/tmp/dagu-poc-bin/dagu]\"\ntime=2027-01-01T14:27:50.471+01:00 level=INFO msg=\"Step started\" dag=poc-wake-hold run-id=waiting worker-id=local attempt-id=1bc531a8a0b2 step=hold_next\ntime=2027-01-01T14:27:50.548+01:00 level=INFO msg=\"Command answered\" dag=poc-wake-hold run-id=waiting worker-id=local attempt-id=1bc531a8a0b2 step=wake verdict=applied reason=\"\"\ntime=2027-01-01T14:27:53.588+01:00 level=INFO msg=\"DAG waiting for human input\" dag=poc-wake-hold run-id=waiting worker-id=local attempt-id=1bc531a8a0b2\ntime=2027-01-01T14:27:53.588+01:00 level=INFO msg=\"DAG run finished\" dag=poc-wake-hold run-id=waiting worker-id=local attempt-id=1bc531a8a0b2 status=waiting started-at=2027-01-01T14:27:50.441+01:00 finished-at=2027-01-01T14:27:53.588+01:00\n",
+      "release_stdout": "Releasing step wake; the DAG-run resumes.\nReleased step wake.\n",
+      "release_stderr": "time=2027-01-01T14:27:53.733+01:00 level=WARN msg=\"No auth.mode configured \u2014 defaulting to 'builtin'. Set auth.mode to 'none' to disable authentication, or complete /setup to create an admin account.\"\ntime=2027-01-01T14:27:53.792+01:00 level=INFO msg=\"DAG-run resumed after the action\" run-id=waiting step=wake action=dag_step_release\n"
+    },
+    {
+      "mode": "early",
+      "run_id": "early",
+      "before": "running",
+      "after": "succeeded",
+      "checks": {
+        "before_status_expected": true,
+        "release_succeeded": true,
+        "same_run_completed": true,
+        "initial_start_returned_success": true
+      },
+      "release_exit": 0,
+      "initial_stdout": "Succeeded - 2027-01-01T14:27:54.032+01:00\n\ndag: poc-wake-hold (3.2s)\n\u251c\u2500log: /Users/jiperna/Projects/rfp-responder/PoC/.runs/wake-hold-60598abcef764221932f6e132380eaca/home/logs/poc-wake-hold/dag-run_20270101_132754Z_early/dag-run_20270101.142754.031.early.log\n\u2502\n\u251c\u2500hold_next (3.1s) [succeeded]\n\u2502 \u251c\u2500stdout: /Users/jiperna/Projects/rfp-responder/PoC/.runs/wake-hold-60598abcef764221932f6e132380eaca/home/logs/poc-wake-hold/dag-run_20270101_132754Z_early/run_20270101_132754Z_c41ed7dc2baa/hold_next.20270101.142754.065.early.out\n\u2502 \u2502   Put step wake on hold.\n\u2502 \u2514\u2500stderr: /Users/jiperna/Projects/rfp-responder/PoC/.runs/wake-hold-60598abcef764221932f6e132380eaca/home/logs/poc-wake-hold/dag-run_20270101_132754Z_early/run_20270101_132754Z_c41ed7dc2baa/hold_next.20270101.142754.065.early.err\n\u2502     time=2027-01-01T14:27:54.121+01:00 level=WARN msg=\"No auth.mode\n\u2502     configured \u2014 defaulting to 'builtin'. Set auth.mode to 'none' to\n\u2502     disable authentication, or complete /setup to create an admin account.\"\n\u2502 \n\u2514\u2500wake (31ms) [succeeded]\n  \u2514\u2500printf 'resumed\\n' >> \"$STATE_DIR/resumed\"\n\nResult: Succeeded\n\n",
+      "initial_stderr": "time=2027-01-01T14:27:54.020+01:00 level=INFO msg=\"Executing root dag-run\" dag=poc-wake-hold run-id=early params=\"state_dir=/Users/jiperna/Projects/rfp-responder/PoC/.runs/wake-hold-60598abcef764221932f6e132380eaca/early dagu=/private/tmp/dagu-poc-bin/dagu\"\ntime=2027-01-01T14:27:54.064+01:00 level=INFO msg=\"DAG run started\" dag=poc-wake-hold run-id=early worker-id=local attempt-id=c41ed7dc2baa params=\"[state_dir=/Users/jiperna/Projects/rfp-responder/PoC/.runs/wake-hold-60598abcef764221932f6e132380eaca/early dagu=/private/tmp/dagu-poc-bin/dagu]\"\ntime=2027-01-01T14:27:54.065+01:00 level=INFO msg=\"Step started\" dag=poc-wake-hold run-id=early worker-id=local attempt-id=c41ed7dc2baa step=hold_next\ntime=2027-01-01T14:27:54.136+01:00 level=INFO msg=\"Command answered\" dag=poc-wake-hold run-id=early worker-id=local attempt-id=c41ed7dc2baa step=wake verdict=applied reason=\"\"\ntime=2027-01-01T14:27:54.242+01:00 level=INFO msg=\"Command answered\" dag=poc-wake-hold run-id=early worker-id=local attempt-id=c41ed7dc2baa step=wake verdict=applied reason=\"\"\ntime=2027-01-01T14:27:57.180+01:00 level=INFO msg=\"Step started\" dag=poc-wake-hold run-id=early worker-id=local attempt-id=c41ed7dc2baa step=wake\ntime=2027-01-01T14:27:57.212+01:00 level=INFO msg=\"DAG run finished\" dag=poc-wake-hold run-id=early worker-id=local attempt-id=c41ed7dc2baa status=succeeded started-at=2027-01-01T14:27:54.032+01:00 finished-at=2027-01-01T14:27:57.212+01:00\n",
+      "release_stdout": "Released step wake.\n",
+      "release_stderr": "time=2027-01-01T14:27:54.236+01:00 level=WARN msg=\"No auth.mode configured \u2014 defaulting to 'builtin'. Set auth.mode to 'none' to disable authentication, or complete /setup to create an admin account.\"\n"
+    }
+  ]
+}

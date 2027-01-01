@@ -1,0 +1,30 @@
+Succeeded - 2026-12-31T16:29:38.891+01:00
+
+dag: poc-repeat-retry (233ms)
+├─log: /private/tmp/rfp-dagu-evidence/repeat-statuses-f1aabf403fbc450d8d00c2ab8fd4a7bf/home/logs/poc-repeat-retry/dag-run_20261231_152938Z_retry/dag-run_20261231.162938.584.retry.log
+│
+├─repeated_child (149ms) [succeeded]
+│ ├─stdout: /private/tmp/rfp-dagu-evidence/repeat-statuses-f1aabf403fbc450d8d00c2ab8fd4a7bf/home/logs/poc-repeat-retry/dag-run_20261231_152938Z_retry/run_20261231_152938Z_09e9402e1785/repeated_child.20261231.162938.926.retry.out
+│ │   {
+│ │   "name": "retry-child",
+│ │   "dagRunId": "HDewAUP9fGkfWykGudgERG9Qu1Two5yJzTq7F7jWWtTu",
+│ │   "params":
+│ │   "state_dir=/private/tmp/rfp-dagu-evidence/repeat-statuses-f1aabf403fbc
+│ │   450d8d00c2ab8fd4a7bf/retry token=generation-7",
+│ │   "outputs": {},
+│ │   "outputValues": {
+│ │   "done": "true"
+│ │   },
+│ │   "status": "succeeded"
+│ │   }
+│ │
+│ └─subdag: HDewAUP9fGkfWykGudgERG9Qu1Two5yJzTq7F7jWWtTu [state_dir="/private/tmp/rfp-dagu-evidence/repeat-statuses-f1aabf403fbc450d8d00c2ab8fd4a7bf/retry" token="generation-7"]
+│ 
+├─assert_complete (29ms) [succeeded]
+│ └─test "$CHILD_STATUS" = succeeded && test "$CHILD_DONE" = true
+│ 
+└─after_repeat (20ms) [succeeded]
+  └─printf 'continued\n' >> "$STATE_DIR/continued"
+
+Result: Succeeded
+

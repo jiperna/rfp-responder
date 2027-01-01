@@ -1,0 +1,36 @@
+{
+  "probe": "codex-native-harness",
+  "dagu_version": "2.32.1",
+  "codex_version": "codex-cli 0.164.0-alpha.11.1",
+  "command": [
+    "/private/tmp/dagu-poc-bin/dagu",
+    "start",
+    "--recursive-output",
+    "--run-id",
+    "native-harness",
+    "/Users/jiperna/Projects/rfp-responder/PoC/dags/poc-codex-harness.yaml",
+    "--",
+    "workspace=/private/tmp/rfp-dagu-evidence/codex-harness-e469e97ca889479f83347b34b5c9d319/workspace",
+    "result=/private/tmp/rfp-dagu-evidence/codex-harness-e469e97ca889479f83347b34b5c9d319/result.json"
+  ],
+  "checks": {
+    "dagu_succeeded": true,
+    "structured_result": true,
+    "observed_requested_model": true,
+    "observed_provider_and_sandbox": true,
+    "session_reported": true
+  },
+  "result": {
+    "task_id": "TASK-REQUIREMENT",
+    "requirement": "The supplier must migrate two named interfaces.",
+    "unknowns": [
+      "The interfaces' names are not provided in the supplied text.",
+      "The complexity of each interface is not specified."
+    ]
+  },
+  "session_id": "01a2cb4a-db78-78b2-b107-0d3c42760acc",
+  "usage": null,
+  "usage_note": "native harness reports a human-readable token total in its trace; machine-readable counts not extracted",
+  "verdict": "PASS",
+  "scope": "partial Codex alternative to POC-10; host read isolation, authentication boundaries, quota and Claude-specific behavior remain unverified"
+}

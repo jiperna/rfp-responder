@@ -1,0 +1,217 @@
+{
+  "accepted_boundary_control": {
+    "cost": "18000",
+    "eligibility": "qualified_candidate",
+    "links": {
+      "WP-INTEGRATION": [
+        "A",
+        "C"
+      ],
+      "WP-RELEASE": [
+        "B",
+        "C"
+      ]
+    },
+    "role_days": {
+      "engineer": "18"
+    },
+    "unconditional_offer": false,
+    "wp_ids": [
+      "WP-INTEGRATION",
+      "WP-RELEASE"
+    ],
+    "wp_refs": [
+      "WP-INTEGRATION@2",
+      "WP-RELEASE@1"
+    ]
+  },
+  "amendment": {
+    "actor": "synthetic_operator",
+    "id": "CHANGE-C",
+    "scope": "C"
+  },
+  "before_reentry_trace_length": 15,
+  "bounds": [
+    {
+      "bounded": false,
+      "client_accepted": false,
+      "reviewed": true
+    }
+  ],
+  "narrative": {
+    "scenario_revision": 2,
+    "state": "conditional_draft"
+  },
+  "no_bid": {
+    "decision": "no_bid",
+    "reason": "synthetic unbounded exposure"
+  },
+  "packages": [
+    {
+      "approval": "synthetic_approved",
+      "id": "WP-INTEGRATION",
+      "revision": 2,
+      "role_days": {
+        "engineer": "15"
+      },
+      "sections": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "approval": "synthetic_approved",
+      "id": "WP-RELEASE",
+      "revision": 1,
+      "role_days": {
+        "engineer": "3"
+      },
+      "sections": [
+        "B",
+        "C"
+      ]
+    }
+  ],
+  "phase": 2,
+  "scenarios": [
+    {
+      "cost": "15000",
+      "eligibility": "conditional_only",
+      "links": {
+        "WP-INTEGRATION": [
+          "A",
+          "C"
+        ],
+        "WP-RELEASE": [
+          "B",
+          "C"
+        ]
+      },
+      "revision": 1,
+      "role_days": {
+        "engineer": "15"
+      },
+      "source_generation": 1,
+      "unconditional_offer": false,
+      "wp_ids": [
+        "WP-INTEGRATION",
+        "WP-RELEASE"
+      ],
+      "wp_refs": [
+        "WP-INTEGRATION@1",
+        "WP-RELEASE@1"
+      ]
+    },
+    {
+      "cost": "18000",
+      "eligibility": "conditional_only",
+      "links": {
+        "WP-INTEGRATION": [
+          "A",
+          "C"
+        ],
+        "WP-RELEASE": [
+          "B",
+          "C"
+        ]
+      },
+      "revision": 2,
+      "role_days": {
+        "engineer": "18"
+      },
+      "source_generation": 2,
+      "unconditional_offer": false,
+      "wp_ids": [
+        "WP-INTEGRATION",
+        "WP-RELEASE"
+      ],
+      "wp_refs": [
+        "WP-INTEGRATION@2",
+        "WP-RELEASE@1"
+      ]
+    }
+  ],
+  "trace": [
+    {
+      "dagu_run_id": "amendment",
+      "narrative": {
+        "scenario_revision": null,
+        "state": "blocked"
+      },
+      "operation": "initialize",
+      "phase": 1
+    },
+    {
+      "dagu_run_id": "amendment",
+      "narrative": {
+        "scenario_revision": null,
+        "state": "blocked"
+      },
+      "operation": "calculate",
+      "phase": 1
+    },
+    {
+      "dagu_run_id": "amendment",
+      "narrative": {
+        "scenario_revision": null,
+        "state": "blocked"
+      },
+      "operation": "publish",
+      "phase": 1
+    },
+    {
+      "dagu_run_id": "amendment",
+      "narrative": {
+        "scenario_revision": 1,
+        "state": "conditional_draft"
+      },
+      "operation": "activate",
+      "phase": 1
+    },
+    {
+      "dagu_run_id": "amendment",
+      "narrative": {
+        "scenario_revision": null,
+        "state": "blocked"
+      },
+      "operation": "amend",
+      "phase": 2
+    },
+    {
+      "dagu_run_id": "amendment",
+      "narrative": {
+        "scenario_revision": null,
+        "state": "blocked"
+      },
+      "operation": "calculate",
+      "phase": 2
+    },
+    {
+      "dagu_run_id": "amendment",
+      "narrative": {
+        "scenario_revision": null,
+        "state": "blocked"
+      },
+      "operation": "publish",
+      "phase": 2
+    },
+    {
+      "dagu_run_id": "amendment",
+      "narrative": {
+        "scenario_revision": 2,
+        "state": "conditional_draft"
+      },
+      "operation": "activate",
+      "phase": 2
+    },
+    {
+      "dagu_run_id": "amendment",
+      "narrative": {
+        "scenario_revision": 2,
+        "state": "conditional_draft"
+      },
+      "operation": "controls",
+      "phase": 2
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "probe": "wake-lost-response-and-service-restart",
+  "dagu_version": "2.32.1",
+  "scope": "Isolated single-host Dagu, synthetic webhook, local response-dropping proxy and graceful server/scheduler stops. Only Dagu accepted-queue recovery and same-ID retry; not abrupt process/power loss, an unaccepted application event, real review, distributed workers or end-to-end application recovery.",
+  "checks": {
+    "response_was_lost_after_acceptance": true,
+    "accepted_run_queued_before_restart": true,
+    "accepted_run_survived_server_restart": true,
+    "same_id_retry_rejected_without_new_run": true,
+    "scheduler_restart_completed_run": true,
+    "same_id_rejected_after_completion": true,
+    "one_run_and_one_effect": true
+  },
+  "observations": [
+    {
+      "event": "scheduler_stopped_before_wake",
+      "exit": 0
+    },
+    {
+      "event": "lost_response",
+      "client_error_type": "RemoteDisconnected",
+      "proxy_observed_upstream_http": 200
+    },
+    {
+      "event": "before_restart",
+      "http": 200,
+      "status": "queued"
+    },
+    {
+      "event": "after_server_restart",
+      "http": 200,
+      "status": "queued"
+    },
+    {
+      "event": "retry_same_run_id",
+      "http": 409
+    },
+    {
+      "event": "after_scheduler_restart",
+      "http": 200,
+      "status": "succeeded"
+    }
+  ],
+  "after_completion_retry_http": 409,
+  "history_run_ids": [
+    "wake-known"
+  ],
+  "synthetic_effects": [
+    "wake-known"
+  ]
+}

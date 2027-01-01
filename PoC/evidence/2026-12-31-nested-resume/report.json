@@ -1,0 +1,99 @@
+{
+  "probe": "nested-parameter-resume",
+  "dagu_version": "2.32.1",
+  "commands": [
+    [
+      "/private/tmp/dagu-poc-bin/dagu",
+      "scheduler",
+      "--dags",
+      "/private/tmp/rfp-dagu-evidence/resume-9d77c04b833941048d673d5a56a65e78/home/dags"
+    ],
+    [
+      "/private/tmp/dagu-poc-bin/dagu",
+      "server",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "53906",
+      "--dags",
+      "/private/tmp/rfp-dagu-evidence/resume-9d77c04b833941048d673d5a56a65e78/home/dags"
+    ],
+    [
+      "/private/tmp/dagu-poc-bin/dagu",
+      "start",
+      "--recursive-output",
+      "--run-id",
+      "resume-root",
+      "/private/tmp/rfp-dagu-evidence/resume-9d77c04b833941048d673d5a56a65e78/home/dags/poc-resume.yaml",
+      "--",
+      "marker=/private/tmp/rfp-dagu-evidence/resume-9d77c04b833941048d673d5a56a65e78/after.txt",
+      "token=scope-generation-7"
+    ],
+    [
+      "/private/tmp/dagu-poc-bin/dagu",
+      "status",
+      "--run-id",
+      "resume-root",
+      "--sub-run-id",
+      "CkWkjH5KR3pv2te66WeDkWD3C2Px2sh2qKTHKvR2eGkQ",
+      "-f",
+      "json",
+      "poc-resume"
+    ]
+  ],
+  "child_id": "CkWkjH5KR3pv2te66WeDkWD3C2Px2sh2qKTHKvR2eGkQ",
+  "before": {
+    "name": "resume-child",
+    "dagRunId": "CkWkjH5KR3pv2te66WeDkWD3C2Px2sh2qKTHKvR2eGkQ",
+    "status": "waiting",
+    "steps": [
+      {
+        "name": "review",
+        "status": "waiting",
+        "stdout": "/private/tmp/rfp-dagu-evidence/resume-9d77c04b833941048d673d5a56a65e78/home/logs/run_20261231_084400Z_85f3fbb1556a/review.20261231.094400.206.CkWkjH5K.out",
+        "stderr": "/private/tmp/rfp-dagu-evidence/resume-9d77c04b833941048d673d5a56a65e78/home/logs/run_20261231_084400Z_85f3fbb1556a/review.20261231.094400.206.CkWkjH5K.err"
+      },
+      {
+        "name": "after_review",
+        "status": "not_started",
+        "stdout": "",
+        "stderr": ""
+      }
+    ]
+  },
+  "decision": {
+    "status": 200,
+    "body": {
+      "dagRunId": "CkWkjH5KR3pv2te66WeDkWD3C2Px2sh2qKTHKvR2eGkQ",
+      "resumed": true,
+      "stepName": "review"
+    }
+  },
+  "after": {
+    "name": "resume-child",
+    "dagRunId": "CkWkjH5KR3pv2te66WeDkWD3C2Px2sh2qKTHKvR2eGkQ",
+    "status": "succeeded",
+    "steps": [
+      {
+        "name": "review",
+        "status": "succeeded",
+        "stdout": "/private/tmp/rfp-dagu-evidence/resume-9d77c04b833941048d673d5a56a65e78/home/logs/run_20261231_084400Z_85f3fbb1556a/review.20261231.094400.206.CkWkjH5K.out",
+        "stderr": "/private/tmp/rfp-dagu-evidence/resume-9d77c04b833941048d673d5a56a65e78/home/logs/run_20261231_084400Z_85f3fbb1556a/review.20261231.094400.206.CkWkjH5K.err"
+      },
+      {
+        "name": "after_review",
+        "status": "succeeded",
+        "stdout": "/private/tmp/rfp-dagu-evidence/resume-9d77c04b833941048d673d5a56a65e78/home/logs/run_20261231_084400Z_84e8303659a7/after_review.20261231.094400.564.CkWkjH5K.out",
+        "stderr": "/private/tmp/rfp-dagu-evidence/resume-9d77c04b833941048d673d5a56a65e78/home/logs/run_20261231_084400Z_84e8303659a7/after_review.20261231.094400.564.CkWkjH5K.err"
+      }
+    ]
+  },
+  "checks": {
+    "child_waited": true,
+    "approval_accepted": true,
+    "child_resumed": true,
+    "parameter_persisted": true
+  },
+  "verdict": "PASS",
+  "scope": "partial POC-02: synthetic approval and one child parameter; no human identity or complete nested resume coverage"
+}

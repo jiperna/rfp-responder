@@ -1,0 +1,140 @@
+{
+  "change_applied": true,
+  "scopes": [
+    {
+      "generation": 2,
+      "id": "A",
+      "members": [
+        {
+          "id": "A1",
+          "reviewed": 2
+        },
+        {
+          "id": "A2",
+          "reviewed": 2
+        }
+      ],
+      "reviewed": 2
+    },
+    {
+      "generation": 1,
+      "id": "B",
+      "members": [
+        {
+          "id": "B1",
+          "reviewed": 1
+        }
+      ],
+      "reviewed": 1
+    },
+    {
+      "generation": 2,
+      "id": "C",
+      "members": [
+        {
+          "id": "C1",
+          "reviewed": 2
+        }
+      ],
+      "reviewed": 2
+    }
+  ],
+  "trace": [
+    {
+      "operation": "query-controller",
+      "route": "process_scope",
+      "run": "5UhJu5JKX4SG6JLadzYkjXPimZEEwKPD11mhzwqNHquN",
+      "scope": "A"
+    },
+    {
+      "generation": 1,
+      "member": "A1",
+      "operation": "member",
+      "run": "2hYwzBaUjsGXXMCEyUqs88Y6BoCLYcujwPTXjgMjqHkG",
+      "scope": "A"
+    },
+    {
+      "generation": 1,
+      "member": "A2",
+      "operation": "member",
+      "run": "7LAHdPFMmPazMGB1AUfDtD5Z27FoyXWPKWr7UhFSdNdT",
+      "scope": "A"
+    },
+    {
+      "generation": 1,
+      "operation": "ack",
+      "run": "F6YoVu7aWcj6i5cQvXggGK4A9wfdpLVXSPnryRPAUZmo",
+      "scope": "A"
+    },
+    {
+      "operation": "query-controller",
+      "route": "process_scope",
+      "run": "7Tu3thBb4ZtD821VgVBrAqSxzQyEtKz2BABSSL2mLXcw",
+      "scope": "B"
+    },
+    {
+      "generation": 1,
+      "member": "B1",
+      "operation": "member",
+      "run": "DgmfRG4GwBk3htYJLptiGDX4buCfQ1wjybPvKtCcAtNB",
+      "scope": "B"
+    },
+    {
+      "generation": 1,
+      "operation": "ack",
+      "run": "BEbkhAjMWQkSZujSQ92JvsBV6xEyB528vtGeHWMJUh7o",
+      "scope": "B"
+    },
+    {
+      "operation": "query-controller",
+      "route": "process_scope",
+      "run": "8f1jzsgfeEw6FwPdTzCVW6PHBTrrVgzWQw2yNfcy949Y",
+      "scope": "A"
+    },
+    {
+      "generation": 2,
+      "member": "A1",
+      "operation": "member",
+      "run": "Cy6vw7DoXDQvzTYBZaXhHAsfZemQ1wnHLw7nh9b2D5Je",
+      "scope": "A"
+    },
+    {
+      "generation": 2,
+      "member": "A2",
+      "operation": "member",
+      "run": "88STk9fzJCqn6mCKo6qAmXjW3ojdUwFtgkzsgg6pBKcs",
+      "scope": "A"
+    },
+    {
+      "generation": 2,
+      "operation": "ack",
+      "run": "6dCicrj2fm7Rwc62sWvDTnWST9hbRT6CpqYW7pp5V8Uh",
+      "scope": "A"
+    },
+    {
+      "operation": "query-controller",
+      "route": "process_scope",
+      "run": "ETWzVnMyyqfgjN8VvEtoJDZAmYDxkk89NkX8YjUASSnv",
+      "scope": "C"
+    },
+    {
+      "generation": 2,
+      "member": "C1",
+      "operation": "member",
+      "run": "6xXCh3cte4MiVkpoY9ftomdftxuuKwNaEQKYJYwqyat4",
+      "scope": "C"
+    },
+    {
+      "generation": 2,
+      "operation": "ack",
+      "run": "Fn9b98nf24yfCynZk9U9c6pxSGB1zxdP5xqM3FtzP8Jb",
+      "scope": "C"
+    },
+    {
+      "operation": "query-controller",
+      "route": "empty",
+      "run": "61q9dBbU3juiTc6wmK2aGcWmEGkZ3RCLnRZ9LGfppo69",
+      "scope": "none"
+    }
+  ]
+}

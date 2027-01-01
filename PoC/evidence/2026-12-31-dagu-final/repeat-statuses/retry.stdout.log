@@ -1,0 +1,34 @@
+Failed - 2026-12-31T16:29:38.585+01:00
+
+dag: poc-repeat-retry (203ms)
+├─log: /private/tmp/rfp-dagu-evidence/repeat-statuses-f1aabf403fbc450d8d00c2ab8fd4a7bf/home/logs/poc-repeat-retry/dag-run_20261231_152938Z_retry/dag-run_20261231.162938.584.retry.log
+│
+├─repeated_child (169ms) [failed]
+│ ├─stdout: /private/tmp/rfp-dagu-evidence/repeat-statuses-f1aabf403fbc450d8d00c2ab8fd4a7bf/home/logs/poc-repeat-retry/dag-run_20261231_152938Z_retry/run_20261231_152938Z_3b883b27f350/repeated_child.20261231.162938.619.retry.out
+│ │   {
+│ │   "name": "retry-child",
+│ │   "dagRunId": "HDewAUP9fGkfWykGudgERG9Qu1Two5yJzTq7F7jWWtTu",
+│ │   "params":
+│ │   "state_dir=/private/tmp/rfp-dagu-evidence/repeat-statuses-f1aabf403fbc
+│ │   450d8d00c2ab8fd4a7bf/retry token=generation-7",
+│ │   "outputs": {},
+│ │   "status": "failed"
+│ │   }
+│ │
+│ ├─subdag: HDewAUP9fGkfWykGudgERG9Qu1Two5yJzTq7F7jWWtTu [state_dir="/private/tmp/rfp-dagu-evidence/repeat-statuses-f1aabf403fbc450d8d00c2ab8fd4a7bf/retry" token="generation-7"] (retry-child: failed)
+│ │ ├─once (32ms) [succeeded]
+│ │ │ └─printf 'once\n' >> "$STATE_DIR/prior"
+│ │ │ 
+│ │ ├─fail_once (39ms) [failed]
+│ │ │ └─error: exit status 42
+│ │ │ 
+│ │ └─report [aborted]
+│ │
+│ └─error: exit status 42
+│ 
+├─assert_complete [aborted]
+│ 
+└─after_repeat [aborted]
+
+Result: Failed
+

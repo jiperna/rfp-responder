@@ -1,0 +1,33 @@
+params:
+  - name: marker
+    required: true
+  - name: token
+    required: true
+steps:
+  - id: child
+    action: dag.run
+    with:
+      dag: resume-child
+      params:
+        marker: ${params.marker}
+        token: ${params.token}
+---
+name: resume-child
+params:
+  - name: marker
+    required: true
+  - name: token
+    required: true
+steps:
+  - id: review
+    run: printf 'Synthetic review of parameter %s\n' "$TOKEN"
+    env:
+      TOKEN: ${params.token}
+    approval:
+      prompt: Continue the synthetic resume probe?
+  - id: after_review
+    depends: review
+    run: printf '%s\n' "$TOKEN" > "$MARKER"
+    env:
+      TOKEN: ${params.token}
+      MARKER: ${params.marker}

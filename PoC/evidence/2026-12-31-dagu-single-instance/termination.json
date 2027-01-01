@@ -1,0 +1,81 @@
+{
+  "probe": "direct-start-termination",
+  "dagu_version": "2.32.1",
+  "scope": "Local synthetic process only; no application admission, detached subprocesses, in-flight external operations, crash or distributed fencing.",
+  "statuses": {
+    "cancelled": "aborted",
+    "timeout": "failed"
+  },
+  "checks": {
+    "stop_completed_and_aborted": true,
+    "stopped_work_did_not_finish": true,
+    "run_after_cancellation_succeeded": true,
+    "timeout_was_nonzero_and_work_incomplete": true,
+    "run_after_timeout_succeeded": true
+  },
+  "calls": [
+    {
+      "label": "stop",
+      "exit": 0,
+      "stderr": "time=2026-12-31T18:03:10.570+01:00 level=WARN msg=\"No auth.mode configured \u2014 defaulting to 'builtin'. Set auth.mode to 'none' to disable authentication, or complete /setup to create an admin account.\"\ntime=2026-12-31T18:03:10.570+01:00 level=INFO msg=\"Dag-run stop/cancel requested\" dag=poc-single-instance\ntime=2026-12-31T18:03:10.570+01:00 level=INFO msg=\"Stopping DAG\" dag=poc-single-instance\ntime=2026-12-31T18:03:10.584+01:00 level=INFO msg=\"Cancel request created for attempt\" dag=poc-single-instance run-id=cancelled attempt-id=3d2b0cd51013 file=/Users/jiperna/Projects/rfp-responder/PoC/.runs/single-termination-4b0223a7feeb45de8c719eab208c5976/home/data/dag-runs/poc-single-instance/dag-runs/2026/12/31/dag-run_20261231_170310Z_cancelled/a_20261231_170310_369Z_3d2b0cd51013/CANCEL_REQUESTED\ntime=2026-12-31T18:03:10.584+01:00 level=INFO msg=\"Abort flag created for DAG run\" dag=poc-single-instance run-id=cancelled\ntime=2026-12-31T18:03:10.586+01:00 level=INFO msg=\"Successfully stopped DAG via socket\" dag=poc-single-instance run-id=cancelled\ntime=2026-12-31T18:03:10.586+01:00 level=INFO msg=\"Dag-run stop/cancel completed\" dag=poc-single-instance\n"
+    },
+    {
+      "label": "cancelled",
+      "exit": 0,
+      "stderr": "time=2026-12-31T18:03:10.361+01:00 level=INFO msg=\"Executing root dag-run\" dag=poc-single-instance run-id=cancelled params=\"item_id=Q1 label=cancelled events=/Users/jiperna/Projects/rfp-responder/PoC/.runs/single-termination-4b0223a7feeb45de8c719eab208c5976/events.jsonl helper=/Users/jiperna/Projects/rfp-responder/PoC/instance_probe_step.py outcome=ok\"\ntime=2026-12-31T18:03:10.439+01:00 level=INFO msg=\"DAG run started\" dag=poc-single-instance run-id=cancelled worker-id=local attempt-id=3d2b0cd51013 params=\"[item_id=Q1 label=cancelled events=/Users/jiperna/Projects/rfp-responder/PoC/.runs/single-termination-4b0223a7feeb45de8c719eab208c5976/events.jsonl helper=/Users/jiperna/Projects/rfp-responder/PoC/instance_probe_step.py outcome=ok]\"\ntime=2026-12-31T18:03:10.439+01:00 level=INFO msg=\"Step started\" dag=poc-single-instance run-id=cancelled worker-id=local attempt-id=3d2b0cd51013 step=synthetic_work\ntime=2026-12-31T18:03:10.585+01:00 level=INFO msg=\"Stop request received\" dag=poc-single-instance run-id=cancelled worker-id=local attempt-id=3d2b0cd51013\ntime=2026-12-31T18:03:10.586+01:00 level=INFO msg=\"Stopping running child processes\" dag=poc-single-instance run-id=cancelled worker-id=local attempt-id=3d2b0cd51013 stop-mode=graceful signal=terminated allow-override=true max-cleanup-time=5s\ntime=2026-12-31T18:03:10.586+01:00 level=INFO msg=\"Requesting step stop\" dag=poc-single-instance run-id=cancelled worker-id=local attempt-id=3d2b0cd51013 stop-mode=graceful signal=terminated step=synthetic_work\ntime=2026-12-31T18:03:10.589+01:00 level=INFO msg=\"Workflow steps have stopped\" dag=poc-single-instance run-id=cancelled worker-id=local attempt-id=3d2b0cd51013\ntime=2026-12-31T18:03:10.589+01:00 level=INFO msg=\"DAG run finished\" dag=poc-single-instance run-id=cancelled worker-id=local attempt-id=3d2b0cd51013 status=aborted started-at=2026-12-31T18:03:10.407+01:00 finished-at=2026-12-31T18:03:10.589+01:00\n"
+    },
+    {
+      "label": "after-cancel",
+      "exit": 0,
+      "stderr": "time=2026-12-31T18:03:10.699+01:00 level=INFO msg=\"Executing root dag-run\" dag=poc-single-instance run-id=after-cancel params=\"item_id=Q1 label=after-cancel events=/Users/jiperna/Projects/rfp-responder/PoC/.runs/single-termination-4b0223a7feeb45de8c719eab208c5976/events.jsonl helper=/Users/jiperna/Projects/rfp-responder/PoC/instance_probe_step.py outcome=ok\"\ntime=2026-12-31T18:03:10.736+01:00 level=INFO msg=\"DAG run started\" dag=poc-single-instance run-id=after-cancel worker-id=local attempt-id=4c131b3680f9 params=\"[item_id=Q1 label=after-cancel events=/Users/jiperna/Projects/rfp-responder/PoC/.runs/single-termination-4b0223a7feeb45de8c719eab208c5976/events.jsonl helper=/Users/jiperna/Projects/rfp-responder/PoC/instance_probe_step.py outcome=ok]\"\ntime=2026-12-31T18:03:10.736+01:00 level=INFO msg=\"Step started\" dag=poc-single-instance run-id=after-cancel worker-id=local attempt-id=4c131b3680f9 step=synthetic_work\ntime=2026-12-31T18:03:12.786+01:00 level=INFO msg=\"DAG run finished\" dag=poc-single-instance run-id=after-cancel worker-id=local attempt-id=4c131b3680f9 status=succeeded started-at=2026-12-31T18:03:10.711+01:00 finished-at=2026-12-31T18:03:12.786+01:00\n"
+    },
+    {
+      "label": "timeout",
+      "exit": 1,
+      "stderr": "time=2026-12-31T18:03:12.876+01:00 level=INFO msg=\"Executing root dag-run\" dag=poc-single-timeout run-id=timeout params=\"item_id=Q1 label=timeout events=/Users/jiperna/Projects/rfp-responder/PoC/.runs/single-termination-4b0223a7feeb45de8c719eab208c5976/events.jsonl helper=/Users/jiperna/Projects/rfp-responder/PoC/instance_probe_step.py outcome=ok\"\ntime=2026-12-31T18:03:12.949+01:00 level=INFO msg=\"DAG run started\" dag=poc-single-timeout run-id=timeout worker-id=local attempt-id=023c48058973 params=\"[item_id=Q1 label=timeout events=/Users/jiperna/Projects/rfp-responder/PoC/.runs/single-termination-4b0223a7feeb45de8c719eab208c5976/events.jsonl helper=/Users/jiperna/Projects/rfp-responder/PoC/instance_probe_step.py outcome=ok]\"\ntime=2026-12-31T18:03:12.949+01:00 level=INFO msg=\"Step started\" dag=poc-single-timeout run-id=timeout worker-id=local attempt-id=023c48058973 step=synthetic_work\ntime=2026-12-31T18:03:13.954+01:00 level=INFO msg=\"Step deadline exceeded (DAG-level timeout)\" dag=poc-single-timeout run-id=timeout worker-id=local attempt-id=023c48058973 step=synthetic_work timeout=1s err=\"context deadline exceeded\"\ntime=2026-12-31T18:03:13.957+01:00 level=INFO msg=\"DAG run finished\" dag=poc-single-timeout run-id=timeout worker-id=local attempt-id=023c48058973 status=failed started-at=2026-12-31T18:03:12.916+01:00 finished-at=2026-12-31T18:03:13.957+01:00\ntime=2026-12-31T18:03:13.979+01:00 level=ERROR msg=\"Failed to execute dag-run\" dag=poc-single-timeout run-id=timeout err=\"context deadline exceeded\"\nError: failed to execute the dag-run poc-single-timeout (dag-run ID: timeout): context deadline exceeded\n"
+    },
+    {
+      "label": "after-timeout",
+      "exit": 0,
+      "stderr": "time=2026-12-31T18:03:14.098+01:00 level=INFO msg=\"Executing root dag-run\" dag=poc-single-instance run-id=after-timeout params=\"item_id=Q1 label=after-timeout events=/Users/jiperna/Projects/rfp-responder/PoC/.runs/single-termination-4b0223a7feeb45de8c719eab208c5976/events.jsonl helper=/Users/jiperna/Projects/rfp-responder/PoC/instance_probe_step.py outcome=ok\"\ntime=2026-12-31T18:03:14.140+01:00 level=INFO msg=\"DAG run started\" dag=poc-single-instance run-id=after-timeout worker-id=local attempt-id=dcc4c068d6e3 params=\"[item_id=Q1 label=after-timeout events=/Users/jiperna/Projects/rfp-responder/PoC/.runs/single-termination-4b0223a7feeb45de8c719eab208c5976/events.jsonl helper=/Users/jiperna/Projects/rfp-responder/PoC/instance_probe_step.py outcome=ok]\"\ntime=2026-12-31T18:03:14.140+01:00 level=INFO msg=\"Step started\" dag=poc-single-instance run-id=after-timeout worker-id=local attempt-id=dcc4c068d6e3 step=synthetic_work\ntime=2026-12-31T18:03:16.195+01:00 level=INFO msg=\"DAG run finished\" dag=poc-single-instance run-id=after-timeout worker-id=local attempt-id=dcc4c068d6e3 status=succeeded started-at=2026-12-31T18:03:14.111+01:00 finished-at=2026-12-31T18:03:16.195+01:00\n"
+    }
+  ],
+  "events": [
+    {
+      "item": "Q1",
+      "label": "cancelled",
+      "event": "start",
+      "time_ns": 1798736590477382000
+    },
+    {
+      "item": "Q1",
+      "label": "after-cancel",
+      "event": "start",
+      "time_ns": 1798736590765804000
+    },
+    {
+      "item": "Q1",
+      "label": "after-cancel",
+      "event": "end",
+      "time_ns": 1798736592770963000
+    },
+    {
+      "item": "Q1",
+      "label": "timeout",
+      "event": "start",
+      "time_ns": 1798736592985813000
+    },
+    {
+      "item": "Q1",
+      "label": "after-timeout",
+      "event": "start",
+      "time_ns": 1798736594173865000
+    },
+    {
+      "item": "Q1",
+      "label": "after-timeout",
+      "event": "end",
+      "time_ns": 1798736596179049000
+    }
+  ]
+}

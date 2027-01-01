@@ -1,0 +1,37 @@
+Succeeded - 2026-12-31T10:17:20.970+01:00
+
+dag: poc-repeat-failure (1.3s)
+├─log: /private/tmp/rfp-dagu-evidence/repeat-failure-bbd99e24a8b940589528a8d5235c2af0/home/logs/poc-repeat-failure/dag-run_20261231_091720Z_unguarded/dag-run_20261231.101720.969.unguarde.log
+│
+├─repeated_child (1.2s) [succeeded] ×2
+│ ├─stdout: /private/tmp/rfp-dagu-evidence/repeat-failure-bbd99e24a8b940589528a8d5235c2af0/home/logs/poc-repeat-failure/dag-run_20261231_091720Z_unguarded/run_20261231_091720Z_2639e1b70fbd/repeated_child.20261231.101721.003.unguarde.out
+│ │   {
+│ │   "name": "fault-child",
+│ │   "dagRunId": "DiSzqf572tTru4K6X5M49F9qYs9Aic3spTKATj7yZGN3",
+│ │   "params":
+│ │   "state_dir=/private/tmp/rfp-dagu-evidence/repeat-failure-bbd99e24a8b94
+│ │   0589528a8d5235c2af0/unguarded",
+│ │   "outputs": {},
+│ │   "status": "failed"
+│ │   }
+│ │   {
+│ │   "name": "fault-child",
+│ │   "dagRunId": "95hbEPGFn1yxy6QJ1kMiyRvambScPYM5pKHFz3PorHtk",
+│ │   "params":
+│ │   "state_dir=/private/tmp/rfp-dagu-evidence/repeat-failure-bbd99e24a8b94
+│ │   0589528a8d5235c2af0/unguarded",
+│ │   "outputs": {},
+│ │   "outputValues": {
+│ │   "done": "true"
+│ │   },
+│ │   "status": "succeeded"
+│ │   }
+│ │
+│ └─subdag: 95hbEPGFn1yxy6QJ1kMiyRvambScPYM5pKHFz3PorHtk [state_dir="/private/tmp/rfp-dagu-evidence/repeat-failure-bbd99e24a8b940589528a8d5235c2af0/unguarded"] (fault-child: succeeded)
+│   └─fault (22ms) [succeeded]
+│ 
+└─after_repeat (22ms) [succeeded]
+  └─touch "$STATE_DIR/continued"
+
+Result: Succeeded
+

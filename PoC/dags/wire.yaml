@@ -1,0 +1,31 @@
+name: poc-wire
+params:
+  - name: poc_dir
+    required: true
+  - name: request
+    required: true
+  - name: result
+    required: true
+steps:
+  - id: invoke
+    run: python3 "$POC_DIR/wire.py" invoke "$REQUEST" "$RESULT"
+    env:
+      POC_DIR: ${params.poc_dir}
+      REQUEST: ${params.request}
+      RESULT: ${params.result}
+  - id: guard
+    depends: invoke
+    run: python3 "$POC_DIR/wire.py" guard "$REQUEST" "$RESULT"
+    env:
+      POC_DIR: ${params.poc_dir}
+      REQUEST: ${params.request}
+      RESULT: ${params.result}
+    outputs:
+      - name: route
+      - name: artifact_ref
+  - id: consume
+    depends: guard
+    run: test "$ROUTE" = process_scope && test "$ARTIFACT" = ART-1
+    env:
+      ROUTE: ${steps.guard.outputs.route}
+      ARTIFACT: ${steps.guard.outputs.artifact_ref}

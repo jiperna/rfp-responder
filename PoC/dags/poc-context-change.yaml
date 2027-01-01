@@ -1,0 +1,59 @@
+type: chain
+params:
+  - name: poc_dir
+    required: true
+  - name: state_dir
+    required: true
+steps:
+  - id: initial_context
+    action: dag.run
+    with:
+      dag: poc-context.yaml
+      params:
+        poc_dir: ${params.poc_dir}
+        state_dir: ${params.state_dir}
+  - id: stage_correction
+    run: python3 "$POC_DIR/context_cli.py" stage-correction
+    env:
+      POC_DIR: ${params.poc_dir}
+      POC_STATE_DIR: ${params.state_dir}
+  - id: synthetic_approve_correction
+    run: python3 "$POC_DIR/context_cli.py" synthetic-approve-correction
+    env:
+      POC_DIR: ${params.poc_dir}
+      POC_STATE_DIR: ${params.state_dir}
+  - id: apply_correction
+    run: python3 "$POC_DIR/context_cli.py" apply-correction
+    env:
+      POC_DIR: ${params.poc_dir}
+      POC_STATE_DIR: ${params.state_dir}
+  - id: check_cache
+    run: python3 "$POC_DIR/context_cli.py" check-cache
+    env:
+      POC_DIR: ${params.poc_dir}
+      POC_STATE_DIR: ${params.state_dir}
+  - id: refresh_synthesis
+    run: python3 "$POC_DIR/context_cli.py" refresh-synthesis
+    env:
+      POC_DIR: ${params.poc_dir}
+      POC_STATE_DIR: ${params.state_dir}
+  - id: refresh_check
+    run: python3 "$POC_DIR/context_cli.py" refresh-check
+    env:
+      POC_DIR: ${params.poc_dir}
+      POC_STATE_DIR: ${params.state_dir}
+  - id: synthetic_review_refresh
+    run: python3 "$POC_DIR/context_cli.py" synthetic-review-refresh
+    env:
+      POC_DIR: ${params.poc_dir}
+      POC_STATE_DIR: ${params.state_dir}
+  - id: publish_refresh
+    run: python3 "$POC_DIR/context_cli.py" publish-refresh
+    env:
+      POC_DIR: ${params.poc_dir}
+      POC_STATE_DIR: ${params.state_dir}
+  - id: revisit_Q2
+    run: python3 "$POC_DIR/context_cli.py" revisit-Q2
+    env:
+      POC_DIR: ${params.poc_dir}
+      POC_STATE_DIR: ${params.state_dir}

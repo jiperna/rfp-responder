@@ -1,0 +1,25 @@
+{
+  "probe": "context-correction-refresh",
+  "dagu_version": "2.32.1",
+  "command": [
+    "/private/tmp/dagu-poc-bin/dagu",
+    "start",
+    "--recursive-output",
+    "--run-id",
+    "context-change",
+    "/private/tmp/rfp-dagu-evidence/context-change-b3474d4459364262a2235d685cb57c59/home/dags/poc-context-change.yaml",
+    "--",
+    "poc_dir=/Users/jiperna/Projects/rfp-responder/PoC",
+    "state_dir=/private/tmp/rfp-dagu-evidence/context-change-b3474d4459364262a2235d685cb57c59/state"
+  ],
+  "checks": {
+    "dagu_succeeded": true,
+    "staged_approved_applied_in_order": true,
+    "exact_check_hit_changed_evidence_miss": true,
+    "refresh_check_then_review_then_publish": true,
+    "exact_link_and_new_baseline_used": true,
+    "one_initial_and_one_refresh_check": true
+  },
+  "verdict": "PASS",
+  "scope": "partial POC-04: synthetic approvals and checks; cache is in fixture state, no real human gate or foundation-consumer flow"
+}

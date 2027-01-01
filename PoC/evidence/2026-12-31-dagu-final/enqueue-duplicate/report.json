@@ -1,0 +1,79 @@
+{
+  "probe": "cross-run-enqueue-duplication",
+  "dagu_version": "2.32.1",
+  "runs": [
+    {
+      "command": [
+        "/private/tmp/dagu-poc-bin/dagu",
+        "start",
+        "--recursive-output",
+        "--run-id",
+        "parent-one",
+        "/private/tmp/rfp-dagu-evidence/enqueue-duplicate-85173c84247b4000b85f00c647f74128/home/dags/poc-enqueue.yaml",
+        "--",
+        "metadata=/private/tmp/rfp-dagu-evidence/enqueue-duplicate-85173c84247b4000b85f00c647f74128/parent-one.json",
+        "marker=/private/tmp/rfp-dagu-evidence/enqueue-duplicate-85173c84247b4000b85f00c647f74128/parent-one.txt"
+      ],
+      "exit": 0,
+      "enqueue": {
+        "name": "poc-review",
+        "dagRunId": "HJkYwAvhqj74FTctjnHQZKb5i7MEED9DGarMxLDQLMKf",
+        "params": "request_id=\"AP-1\"",
+        "queue": "poc-review",
+        "status": "queued"
+      }
+    },
+    {
+      "command": [
+        "/private/tmp/dagu-poc-bin/dagu",
+        "start",
+        "--recursive-output",
+        "--run-id",
+        "parent-two",
+        "/private/tmp/rfp-dagu-evidence/enqueue-duplicate-85173c84247b4000b85f00c647f74128/home/dags/poc-enqueue.yaml",
+        "--",
+        "metadata=/private/tmp/rfp-dagu-evidence/enqueue-duplicate-85173c84247b4000b85f00c647f74128/parent-two.json",
+        "marker=/private/tmp/rfp-dagu-evidence/enqueue-duplicate-85173c84247b4000b85f00c647f74128/parent-two.txt"
+      ],
+      "exit": 0,
+      "enqueue": {
+        "name": "poc-review",
+        "dagRunId": "5zaEHDpb1BxNqeMyotqhXZDovgq3sSAuXZDLTRAZLPCL",
+        "params": "request_id=\"AP-1\"",
+        "queue": "poc-review",
+        "status": "queued"
+      }
+    }
+  ],
+  "history": [
+    {
+      "name": "poc-review",
+      "dagRunId": "5zaEHDpb1BxNqeMyotqhXZDovgq3sSAuXZDLTRAZLPCL",
+      "status": "waiting",
+      "startedAt": "2026-12-31T16:31:37.360+01:00",
+      "finishedAt": "2026-12-31T16:31:37.403+01:00",
+      "duration": "< 1s",
+      "params": "request_id=AP-1",
+      "workerId": "local"
+    },
+    {
+      "name": "poc-review",
+      "dagRunId": "HJkYwAvhqj74FTctjnHQZKb5i7MEED9DGarMxLDQLMKf",
+      "status": "waiting",
+      "startedAt": "2026-12-31T16:31:33.851+01:00",
+      "finishedAt": "2026-12-31T16:31:33.898+01:00",
+      "duration": "< 1s",
+      "params": "request_id=AP-1",
+      "workerId": "local"
+    }
+  ],
+  "checks": {
+    "parents_succeeded": true,
+    "same_request": true,
+    "distinct_review_runs": true,
+    "both_in_history": true
+  },
+  "verdict": "PASS",
+  "finding": "Different parent runs enqueued distinct native review runs for the same synthetic request.",
+  "scope": "Dagu behavior only; an application reconciliation strategy is not tested"
+}

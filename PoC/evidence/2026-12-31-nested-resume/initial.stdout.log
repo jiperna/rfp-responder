@@ -1,0 +1,28 @@
+Waiting - 2026-12-31T09:44:00.106+01:00
+
+dag: poc-resume (156ms)
+├─log: /private/tmp/rfp-dagu-evidence/resume-9d77c04b833941048d673d5a56a65e78/home/logs/poc-resume/dag-run_20261231_084400Z_resume-root/dag-run_20261231.094400.105.resume-r.log
+│
+└─child [waiting]
+  ├─stdout: /private/tmp/rfp-dagu-evidence/resume-9d77c04b833941048d673d5a56a65e78/home/logs/poc-resume/dag-run_20261231_084400Z_resume-root/run_20261231_084400Z_1939054e0f94/child.20261231.094400.144.resume-r.out
+  │   {
+  │   "name": "resume-child",
+  │   "dagRunId": "CkWkjH5KR3pv2te66WeDkWD3C2Px2sh2qKTHKvR2eGkQ",
+  │   "params":
+  │   "marker=/private/tmp/rfp-dagu-evidence/resume-9d77c04b833941048d673d5a56
+  │   a65e78/after.txt token=scope-generation-7",
+  │   "outputs": {},
+  │   "status": "waiting"
+  │   }
+  │
+  └─subdag: CkWkjH5KR3pv2te66WeDkWD3C2Px2sh2qKTHKvR2eGkQ [marker="/private/tmp/rfp-dagu-evidence/resume-9d77c04b833941048d673d5a56a65e78/after.txt" token="scope-generation-7"] (resume-child: waiting)
+    ├─review [waiting]
+    │ ├─printf 'Synthetic review of parameter %s\n' "$TOKEN"
+    │ │
+    │ └─stdout: /private/tmp/rfp-dagu-evidence/resume-9d77c04b833941048d673d5a56a65e78/home/logs/run_20261231_084400Z_85f3fbb1556a/review.20261231.094400.206.CkWkjH5K.out
+    │     Synthetic review of parameter scope-generation-7
+    │ 
+    └─after_review
+
+Result: Waiting
+

@@ -1,0 +1,22 @@
+{
+  "authority": "synthetic_only_no_business_approval",
+  "base": "SNAP-1",
+  "candidate_ref": "ANS-1@1",
+  "complete_review": false,
+  "component_dispositions": {
+    "ANS-TEXT@1": "accepted",
+    "ASM-1@1": "changes_requested",
+    "DES-1@1": "accepted",
+    "WP-1@1": "pending"
+  },
+  "dependent_accepted": false,
+  "finding": {
+    "target": "ASM-1@1",
+    "text": "Boundary is not confirmed"
+  },
+  "manifest": "CM-1",
+  "staged_edit": {
+    "target": "ASM-1@1",
+    "text": "Proposed revised boundary"
+  }
+}

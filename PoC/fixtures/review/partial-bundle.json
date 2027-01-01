@@ -1,0 +1,12 @@
+{
+  "candidate_ref": "ANS-1@1", "base": "SNAP-1", "manifest": "CM-1",
+  "items": [
+    {"target": "ANS-TEXT@1", "disposition": "accepted", "rationale": "Text is suitable as draft"},
+    {"target": "ASM-1@1", "disposition": "changes_requested", "rationale": "Clarify necessity and bounds"},
+    {"target": "DES-1@1", "disposition": "accepted", "rationale": "Design is independently suitable"},
+    {"target": "WP-1@1", "disposition": "pending", "rationale": "Estimate basis needs review"}
+  ],
+  "finding": {"target": "ASM-1@1", "text": "Boundary is not confirmed"},
+  "staged_edit": {"target": "ASM-1@1", "text": "Proposed revised boundary"},
+  "accept_dependent": false
+}

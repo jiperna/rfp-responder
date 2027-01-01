@@ -1,0 +1,65 @@
+{
+  "probe": "one-slot-global-queue",
+  "dagu_version": "2.32.1",
+  "scope": "One global queue, one local scheduler, direct CLI bypass; same synthetic business ID. No application admission or review enforcement.",
+  "checks": {
+    "both_queue_submissions_succeeded": true,
+    "queued_runs_did_not_overlap": true,
+    "direct_start_overlapped_queue": true
+  },
+  "calls": [
+    {
+      "label": "queued-A",
+      "exit": 0,
+      "stderr": "time=2026-12-31T18:01:07.348+01:00 level=WARN msg=\"No auth.mode configured \u2014 defaulting to 'builtin'. Set auth.mode to 'none' to disable authentication, or complete /setup to create an admin account.\"\ntime=2026-12-31T18:01:07.445+01:00 level=INFO msg=\"Enqueued dag-run\" dag=poc-single-instance run-id=queued-A params=\"[item_id=Q1 label=queued-A events=/Users/jiperna/Projects/rfp-responder/PoC/.runs/single-queue-cc7264744c77422d8ed76dbde67caca6/events.jsonl helper=/Users/jiperna/Projects/rfp-responder/PoC/instance_probe_step.py outcome=ok]\"\n"
+    },
+    {
+      "label": "queued-B",
+      "exit": 0,
+      "stderr": "time=2026-12-31T18:01:07.494+01:00 level=WARN msg=\"No auth.mode configured \u2014 defaulting to 'builtin'. Set auth.mode to 'none' to disable authentication, or complete /setup to create an admin account.\"\ntime=2026-12-31T18:01:07.547+01:00 level=INFO msg=\"Enqueued dag-run\" dag=poc-single-instance run-id=queued-B params=\"[item_id=Q1 label=queued-B events=/Users/jiperna/Projects/rfp-responder/PoC/.runs/single-queue-cc7264744c77422d8ed76dbde67caca6/events.jsonl helper=/Users/jiperna/Projects/rfp-responder/PoC/instance_probe_step.py outcome=ok]\"\n"
+    },
+    {
+      "label": "direct",
+      "exit": 0,
+      "stderr": "time=2026-12-31T18:01:07.861+01:00 level=INFO msg=\"Executing root dag-run\" dag=poc-single-instance run-id=direct params=\"item_id=Q1 label=direct events=/Users/jiperna/Projects/rfp-responder/PoC/.runs/single-queue-cc7264744c77422d8ed76dbde67caca6/events.jsonl helper=/Users/jiperna/Projects/rfp-responder/PoC/instance_probe_step.py outcome=ok\"\ntime=2026-12-31T18:01:07.902+01:00 level=INFO msg=\"DAG run started\" dag=poc-single-instance run-id=direct worker-id=local attempt-id=11601cdb4c63 params=\"[item_id=Q1 label=direct events=/Users/jiperna/Projects/rfp-responder/PoC/.runs/single-queue-cc7264744c77422d8ed76dbde67caca6/events.jsonl helper=/Users/jiperna/Projects/rfp-responder/PoC/instance_probe_step.py outcome=ok]\"\ntime=2026-12-31T18:01:07.902+01:00 level=INFO msg=\"Step started\" dag=poc-single-instance run-id=direct worker-id=local attempt-id=11601cdb4c63 step=synthetic_work\ntime=2026-12-31T18:01:09.955+01:00 level=INFO msg=\"DAG run finished\" dag=poc-single-instance run-id=direct worker-id=local attempt-id=11601cdb4c63 status=succeeded started-at=2026-12-31T18:01:07.875+01:00 finished-at=2026-12-31T18:01:09.955+01:00\n"
+    }
+  ],
+  "events": [
+    {
+      "item": "Q1",
+      "label": "queued-A",
+      "event": "start",
+      "time_ns": 1798736467776523000
+    },
+    {
+      "item": "Q1",
+      "label": "direct",
+      "event": "start",
+      "time_ns": 1798736467936994000
+    },
+    {
+      "item": "Q1",
+      "label": "queued-A",
+      "event": "end",
+      "time_ns": 1798736469781862000
+    },
+    {
+      "item": "Q1",
+      "label": "direct",
+      "event": "end",
+      "time_ns": 1798736469942234000
+    },
+    {
+      "item": "Q1",
+      "label": "queued-B",
+      "event": "start",
+      "time_ns": 1798736473001823000
+    },
+    {
+      "item": "Q1",
+      "label": "queued-B",
+      "event": "end",
+      "time_ns": 1798736475007009000
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "probe": "caller-supplied-enqueue-id",
+  "dagu_version": "2.32.1",
+  "results": [
+    {
+      "case": "first",
+      "command": [
+        "/private/tmp/dagu-poc-bin/dagu",
+        "enqueue",
+        "--run-id",
+        "AP-1",
+        "/private/tmp/rfp-dagu-evidence/enqueue-id-2e1a3953edbb458fa6890955dd1ef8b0/home/dags/poc-review.yaml",
+        "--",
+        "request_id=AP-1"
+      ],
+      "exit": 0,
+      "already_exists": false
+    },
+    {
+      "case": "same",
+      "command": [
+        "/private/tmp/dagu-poc-bin/dagu",
+        "enqueue",
+        "--run-id",
+        "AP-1",
+        "/private/tmp/rfp-dagu-evidence/enqueue-id-2e1a3953edbb458fa6890955dd1ef8b0/home/dags/poc-review.yaml",
+        "--",
+        "request_id=AP-1"
+      ],
+      "exit": 1,
+      "already_exists": true
+    },
+    {
+      "case": "conflict",
+      "command": [
+        "/private/tmp/dagu-poc-bin/dagu",
+        "enqueue",
+        "--run-id",
+        "AP-1",
+        "/private/tmp/rfp-dagu-evidence/enqueue-id-2e1a3953edbb458fa6890955dd1ef8b0/home/dags/poc-review.yaml",
+        "--",
+        "request_id=AP-OTHER"
+      ],
+      "exit": 1,
+      "already_exists": true
+    }
+  ],
+  "history": [
+    {
+      "name": "poc-review",
+      "dagRunId": "AP-1",
+      "status": "waiting",
+      "startedAt": "2026-12-31T16:32:50.069+01:00",
+      "finishedAt": "2026-12-31T16:32:50.115+01:00",
+      "duration": "< 1s",
+      "params": "request_id=AP-1",
+      "workerId": "local"
+    }
+  ],
+  "checks": {
+    "first_enqueued": true,
+    "same_id_refused": true,
+    "conflicting_params_refused": true,
+    "one_original_waiting_run": true
+  },
+  "verdict": "PASS",
+  "finding": "The Dagu CLI rejected duplicate explicit run IDs, including a conflicting request, without overwriting the waiting run.",
+  "scope": "CLI primitive only; not native dag.enqueue, crash-atomicity or an approved integration design"
+}

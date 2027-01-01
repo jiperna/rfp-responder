@@ -1,0 +1,80 @@
+Succeeded - 2026-12-31T16:30:40.328+01:00
+
+dag: poc-controller (13.1s)
+├─log: /private/tmp/rfp-dagu-evidence/guarded-nested-acea6d08e13b4e9d8fd30c4fe356cc51/home/logs/poc-controller/dag-run_20261231_153039Z_nested/dag-run_20261231.163039.739.nested.log
+│
+├─iteration (13.0s) [succeeded] ×5
+│ ├─stdout: /private/tmp/rfp-dagu-evidence/guarded-nested-acea6d08e13b4e9d8fd30c4fe356cc51/home/logs/poc-controller/dag-run_20261231_153039Z_nested/run_20261231_153040Z_4cf740bb63ab/iteration.20261231.163040.359.nested.out
+│ │   {
+│ │   "name": "poc-iteration",
+│ │   "dagRunId": "5UhJu5JKX4SG6JLadzYkjXPimZEEwKPD11mhzwqNHquN",
+│ │   "params":
+│ │   "state_dir=/private/tmp/rfp-dagu-evidence/guarded-nested-acea6d08e13b4
+│ │   e9d8fd30c4fe356cc51/state
+│ │   poc_dir=/Users/jiperna/Projects/rfp-responder/PoC/fault_injector",
+│ │   "outputs": {},
+│ │   "outputValues": {
+│ │   "done": "false"
+│ │   },
+│ │   "status": "succeeded"
+│ │   }
+│ │   {
+│ │   "name": "poc-iteration",
+│ │   "dagRunId": "7Tu3thBb4ZtD821VgVBrAqSxzQyEtKz2BABSSL2mLXcw",
+│ │   "params":
+│ │   "state_dir=/private/tmp/rfp-dagu-evidence/guarded-nested-acea6d08e13b4
+│ │   e9d8fd30c4fe356cc51/state
+│ │   poc_dir=/Users/jiperna/Projects/rfp-responder/PoC/fault_injector",
+│ │   "outputs": {},
+│ │   "outputValues": {
+│ │   "done": "false"
+│ │   },
+│ │   "status": "succeeded"
+│ │   }
+│ │   {
+│ │   "name": "poc-iteration",
+│ │   "dagRunId": "8f1jzsgfeEw6FwPdTzCVW6PHBTrrVgzWQw2yNfcy949Y",
+│ │   "params":
+│ │   "state_dir=/private/tmp/rfp-dagu-evidence/guarded-nested-acea6d08e13b4
+│ │   e9d8fd30c4fe356cc51/state
+│ │   poc_dir=/Users/jiperna/Projects/rfp-responder/PoC/fault_injector",
+│ │   "outputs": {},
+│ │   "outputValues": {
+│ │   "done": "false"
+│ │   },
+│ │   "status": "succeeded"
+│ │   }
+│ │   {
+│ │   "name": "poc-iteration",
+│ │   "dagRunId": "ETWzVnMyyqfgjN8VvEtoJDZAmYDxkk89NkX8YjUASSnv",
+│ │   "params":
+│ │   "state_dir=/private/tmp/rfp-dagu-evidence/guarded-nested-acea6d08e13b4
+│ │   e9d8fd30c4fe356cc51/state
+│ │   poc_dir=/Users/jiperna/Projects/rfp-responder/PoC/fault_injector",
+│ │   "outputs": {},
+│ │   "outputValues": {
+│ │   "done": "false"
+│ │   },
+│ │   "status": "succeeded"
+│ │   }
+│ │   {
+│ │   "name": "poc-iteration",
+│ │   "dagRunId": "61q9dBbU3juiTc6wmK2aGcWmEGkZ3RCLnRZ9LGfppo69",
+│ │   "params":
+│ │   "state_dir=/private/tmp/rfp-dagu-evidence/guarded-nested-acea6d08e13b4
+│ │   e9d8fd30c4fe356cc51/state
+│ │   poc_dir=/Users/jiperna/Projects/rfp-responder/PoC/fault_injector",
+│ │   "outputs": {},
+│ │   "outputValues": {
+│ │   "done": "true"
+│ │   },
+│ │   "status": "succeeded"
+│ │   }
+│ │
+│ └─subdag: 61q9dBbU3juiTc6wmK2aGcWmEGkZ3RCLnRZ9LGfppo69 [poc_dir="/Users/jiperna/Projects/rfp-responder/PoC/fault_injector" state_dir="/private/tmp/rfp-dagu-evidence/guarded-nested-acea6d08e13b4e9d8fd30c4fe356cc51/state"]
+│ 
+└─assert_controller (22ms) [succeeded]
+  └─test "$CHILD_STATUS" = succeeded && test "$CHILD_DONE" = true
+
+Result: Succeeded
+

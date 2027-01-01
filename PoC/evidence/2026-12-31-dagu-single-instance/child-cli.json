@@ -1,0 +1,250 @@
+{
+  "probe": "child-status-lookup",
+  "dagu_version": "2.32.1",
+  "scope": "One local synchronous dag.run child with static label and child-written ID marker. Not recursive discovery, repeat iterations, distributed workers, stale history, or application review.",
+  "findings": {
+    "root_id": "root-run",
+    "child_id": "2pTpZnjDXW7p3Tb8wx8PsscWbgfzjXi6UhKBw4E1Prif",
+    "item_id": "Q1",
+    "label_history_returns_child": false,
+    "all_history_returns_child": false,
+    "recursive_text_contains_child_id": true,
+    "child_id_alone_query_exit": 1,
+    "root_status": "running",
+    "child_status": "running",
+    "child_final_status": "succeeded",
+    "root_final_status": "succeeded"
+  },
+  "checks": {
+    "identity_bound": true,
+    "root_running": true,
+    "known_child_running": true,
+    "known_child_after_completion": true,
+    "root_completed": true,
+    "history_queries_returned_json": true
+  },
+  "observations": [
+    {
+      "query": "root-running",
+      "command": [
+        "/private/tmp/dagu-poc-bin/dagu",
+        "status",
+        "--run-id",
+        "root-run",
+        "-f",
+        "json",
+        "poc-child-status"
+      ],
+      "exit": 0,
+      "data": {
+        "name": "poc-child-status",
+        "dagRunId": "root-run",
+        "status": "running",
+        "steps": [
+          {
+            "name": "process_item",
+            "status": "running",
+            "stdout": "/Users/jiperna/Projects/rfp-responder/PoC/.runs/child-status-c37fca5c5e13454fb27ec480cf05fdf1/home/logs/poc-child-status/dag-run_20261231_172043Z_root-run/run_20261231_172043Z_25fc7181a6da/process_item.20261231.182043.716.root-run.out",
+            "stderr": "/Users/jiperna/Projects/rfp-responder/PoC/.runs/child-status-c37fca5c5e13454fb27ec480cf05fdf1/home/logs/poc-child-status/dag-run_20261231_172043Z_root-run/run_20261231_172043Z_25fc7181a6da/process_item.20261231.182043.716.root-run.err"
+          }
+        ]
+      },
+      "stdout": "{\n  \"name\": \"poc-child-status\",\n  \"dagRunId\": \"root-run\",\n  \"status\": \"running\",\n  \"steps\": [\n    {\n      \"name\": \"process_item\",\n      \"status\": \"running\",\n      \"stdout\": \"/Users/jiperna/Projects/rfp-responder/PoC/.runs/child-status-c37fca5c5e13454fb27ec480cf05fdf1/home/logs/poc-child-status/dag-run_20261231_172043Z_root-run/run_20261231_172043Z_25fc7181a6da/process_item.20261231.182043.716.root-run.out\",\n      \"stderr\": \"/Users/jiperna/Projects/rfp-responder/PoC/.runs/child-status-c37fca5c5e13454fb27ec480cf05fdf1/home/logs/poc-child-status/dag-run_20261231_172043Z_root-run/run_20261231_172043Z_25fc7181a6da/process_item.20261231.182043.716.root-run.err\"\n    }\n  ]\n}\n",
+      "stderr": "time=2026-12-31T18:20:43.897+01:00 level=WARN msg=\"No auth.mode configured \u2014 defaulting to 'builtin'. Set auth.mode to 'none' to disable authentication, or complete /setup to create an admin account.\"\n"
+    },
+    {
+      "query": "recursive-text",
+      "command": [
+        "/private/tmp/dagu-poc-bin/dagu",
+        "status",
+        "--run-id",
+        "root-run",
+        "--recursive-output",
+        "poc-child-status"
+      ],
+      "exit": 0,
+      "data": null,
+      "stdout": "Running - 2026-12-31T18:20:43.673+01:00\n\ndag: poc-child-status (277ms)\n\u251c\u2500log: /Users/jiperna/Projects/rfp-responder/PoC/.runs/child-status-c37fca5c5e13454fb27ec480cf05fdf1/home/logs/poc-child-status/dag-run_20261231_172043Z_root-run/dag-run_20261231.182043.666.root-run.log\n\u2502\n\u2514\u2500process_item (234ms) [running]\n  \u2514\u2500subdag: 2pTpZnjDXW7p3Tb8wx8PsscWbgfzjXi6UhKBw4E1Prif [item_id=\"Q1\" state_dir=\"/Users/jiperna/Projects/rfp-responder/PoC/.runs/child-status-c37fca5c5e13454fb27ec480cf05fdf1\"] (poc-status-child: running)\n    \u2514\u2500synthetic_work (170ms) [running]\n\nStatus: Running\n",
+      "stderr": "time=2026-12-31T18:20:43.948+01:00 level=WARN msg=\"No auth.mode configured \u2014 defaulting to 'builtin'. Set auth.mode to 'none' to disable authentication, or complete /setup to create an admin account.\"\n"
+    },
+    {
+      "query": "label-running",
+      "command": [
+        "/private/tmp/dagu-poc-bin/dagu",
+        "history",
+        "--labels",
+        "item=Q1",
+        "--status",
+        "running",
+        "-f",
+        "json"
+      ],
+      "exit": 0,
+      "data": [],
+      "stdout": "[]\n",
+      "stderr": "time=2026-12-31T18:20:43.997+01:00 level=WARN msg=\"No auth.mode configured \u2014 defaulting to 'builtin'. Set auth.mode to 'none' to disable authentication, or complete /setup to create an admin account.\"\nNo DAG runs found matching the specified filters.\n"
+    },
+    {
+      "query": "all-running",
+      "command": [
+        "/private/tmp/dagu-poc-bin/dagu",
+        "history",
+        "--status",
+        "running",
+        "-f",
+        "json"
+      ],
+      "exit": 0,
+      "data": [
+        {
+          "name": "poc-child-status",
+          "dagRunId": "root-run",
+          "status": "running",
+          "startedAt": "2026-12-31T18:20:43.673+01:00",
+          "duration": "< 1s",
+          "params": "state_dir=/Users/jiperna/Projects/rfp-responder/PoC/.runs/child-status-c37fca5c5e13454fb27ec480cf05fdf1 item_id=Q1",
+          "workerId": "local"
+        }
+      ],
+      "stdout": "[\n  {\n    \"name\": \"poc-child-status\",\n    \"dagRunId\": \"root-run\",\n    \"status\": \"running\",\n    \"startedAt\": \"2026-12-31T18:20:43.673+01:00\",\n    \"duration\": \"\\u003c 1s\",\n    \"params\": \"state_dir=/Users/jiperna/Projects/rfp-responder/PoC/.runs/child-status-c37fca5c5e13454fb27ec480cf05fdf1 item_id=Q1\",\n    \"workerId\": \"local\"\n  }\n]\n",
+      "stderr": "time=2026-12-31T18:20:44.042+01:00 level=WARN msg=\"No auth.mode configured \u2014 defaulting to 'builtin'. Set auth.mode to 'none' to disable authentication, or complete /setup to create an admin account.\"\n"
+    },
+    {
+      "query": "known-child-running",
+      "command": [
+        "/private/tmp/dagu-poc-bin/dagu",
+        "status",
+        "--run-id",
+        "root-run",
+        "--sub-run-id",
+        "2pTpZnjDXW7p3Tb8wx8PsscWbgfzjXi6UhKBw4E1Prif",
+        "-f",
+        "json",
+        "poc-child-status"
+      ],
+      "exit": 0,
+      "data": {
+        "name": "poc-status-child",
+        "dagRunId": "2pTpZnjDXW7p3Tb8wx8PsscWbgfzjXi6UhKBw4E1Prif",
+        "status": "running",
+        "steps": [
+          {
+            "name": "synthetic_work",
+            "status": "running",
+            "stdout": "/Users/jiperna/Projects/rfp-responder/PoC/.runs/child-status-c37fca5c5e13454fb27ec480cf05fdf1/home/logs/run_20261231_172043Z_bc185a8df1e6/synthetic_work.20261231.182043.782.2pTpZnjD.out",
+            "stderr": "/Users/jiperna/Projects/rfp-responder/PoC/.runs/child-status-c37fca5c5e13454fb27ec480cf05fdf1/home/logs/run_20261231_172043Z_bc185a8df1e6/synthetic_work.20261231.182043.782.2pTpZnjD.err"
+          }
+        ]
+      },
+      "stdout": "{\n  \"name\": \"poc-status-child\",\n  \"dagRunId\": \"2pTpZnjDXW7p3Tb8wx8PsscWbgfzjXi6UhKBw4E1Prif\",\n  \"status\": \"running\",\n  \"steps\": [\n    {\n      \"name\": \"synthetic_work\",\n      \"status\": \"running\",\n      \"stdout\": \"/Users/jiperna/Projects/rfp-responder/PoC/.runs/child-status-c37fca5c5e13454fb27ec480cf05fdf1/home/logs/run_20261231_172043Z_bc185a8df1e6/synthetic_work.20261231.182043.782.2pTpZnjD.out\",\n      \"stderr\": \"/Users/jiperna/Projects/rfp-responder/PoC/.runs/child-status-c37fca5c5e13454fb27ec480cf05fdf1/home/logs/run_20261231_172043Z_bc185a8df1e6/synthetic_work.20261231.182043.782.2pTpZnjD.err\"\n    }\n  ]\n}\n",
+      "stderr": "time=2026-12-31T18:20:44.087+01:00 level=WARN msg=\"No auth.mode configured \u2014 defaulting to 'builtin'. Set auth.mode to 'none' to disable authentication, or complete /setup to create an admin account.\"\n"
+    },
+    {
+      "query": "child-id-as-root-id",
+      "command": [
+        "/private/tmp/dagu-poc-bin/dagu",
+        "status",
+        "--run-id",
+        "2pTpZnjDXW7p3Tb8wx8PsscWbgfzjXi6UhKBw4E1Prif",
+        "-f",
+        "json",
+        "poc-status-child"
+      ],
+      "exit": 1,
+      "data": null,
+      "stdout": "",
+      "stderr": "time=2026-12-31T18:20:44.133+01:00 level=WARN msg=\"No auth.mode configured \u2014 defaulting to 'builtin'. Set auth.mode to 'none' to disable authentication, or complete /setup to create an admin account.\"\nError: failed to extract attempt: failed to find run data for dag-run ID 2pTpZnjDXW7p3Tb8wx8PsscWbgfzjXi6UhKBw4E1Prif: dag-run ID not found: 2pTpZnjDXW7p3Tb8wx8PsscWbgfzjXi6UhKBw4E1Prif\n"
+    },
+    {
+      "query": "parent-exit",
+      "command": [
+        "/private/tmp/dagu-poc-bin/dagu",
+        "start",
+        "--run-id",
+        "root-run",
+        "/Users/jiperna/Projects/rfp-responder/PoC/dags/poc-child-status.yaml",
+        "--",
+        "state_dir=/Users/jiperna/Projects/rfp-responder/PoC/.runs/child-status-c37fca5c5e13454fb27ec480cf05fdf1",
+        "item_id=Q1"
+      ],
+      "exit": 0,
+      "stdout": "Succeeded - 2026-12-31T18:20:43.673+01:00\n\ndag: poc-child-status (8.2s)\n\u251c\u2500log: /Users/jiperna/Projects/rfp-responder/PoC/.runs/child-status-c37fca5c5e13454fb27ec480cf05fdf1/home/logs/poc-child-status/dag-run_20261231_172043Z_root-run/dag-run_20261231.182043.666.root-run.log\n\u2502\n\u2514\u2500process_item (8.1s) [succeeded]\n  \u251c\u2500stdout: /Users/jiperna/Projects/rfp-responder/PoC/.runs/child-status-c37fca5c5e13454fb27ec480cf05fdf1/home/logs/poc-child-status/dag-run_20261231_172043Z_root-run/run_20261231_172043Z_25fc7181a6da/process_item.20261231.182043.716.root-run.out\n  \u2502   {\n  \u2502   \"name\": \"poc-status-child\",\n  \u2502   \"dagRunId\": \"2pTpZnjDXW7p3Tb8wx8PsscWbgfzjXi6UhKBw4E1Prif\",\n  \u2502   \"params\":\n  \u2502   \"state_dir=/Users/jiperna/Projects/rfp-responder/PoC/.runs/child-status-\n  \u2502   c37fca5c5e13454fb27ec480cf05fdf1 item_id=Q1\",\n  \u2502   \"outputs\": {},\n  \u2502   \"status\": \"succeeded\"\n  \u2502   }\n  \u2502\n  \u2514\u2500subdag: 2pTpZnjDXW7p3Tb8wx8PsscWbgfzjXi6UhKBw4E1Prif [item_id=\"Q1\" state_dir=\"/Users/jiperna/Projects/rfp-responder/PoC/.runs/child-status-c37fca5c5e13454fb27ec480cf05fdf1\"]\n\nResult: Succeeded\n\n",
+      "stderr": "time=2026-12-31T18:20:43.617+01:00 level=INFO msg=\"Executing root dag-run\" dag=poc-child-status run-id=root-run params=\"state_dir=/Users/jiperna/Projects/rfp-responder/PoC/.runs/child-status-c37fca5c5e13454fb27ec480cf05fdf1 item_id=Q1\"\ntime=2026-12-31T18:20:43.713+01:00 level=INFO msg=\"DAG run started\" dag=poc-child-status run-id=root-run worker-id=local attempt-id=25fc7181a6da params=\"[state_dir=/Users/jiperna/Projects/rfp-responder/PoC/.runs/child-status-c37fca5c5e13454fb27ec480cf05fdf1 item_id=Q1]\"\ntime=2026-12-31T18:20:43.714+01:00 level=INFO msg=\"Step started\" dag=poc-child-status run-id=root-run worker-id=local attempt-id=25fc7181a6da step=process_item\ntime=2026-12-31T18:20:43.738+01:00 level=INFO msg=\"Executing sub DAG via injected sub-workflow runner\" dag=poc-child-status run-id=root-run worker-id=local attempt-id=25fc7181a6da step=process_item sub-dag=poc-status-child sub-run-id=2pTpZnjDXW7p3Tb8wx8PsscWbgfzjXi6UhKBw4E1Prif\ntime=2026-12-31T18:20:43.781+01:00 level=INFO msg=\"DAG run started\" dag=poc-child-status run-id=root-run worker-id=local attempt-id=25fc7181a6da step=process_item sub-dag=poc-status-child sub-run-id=2pTpZnjDXW7p3Tb8wx8PsscWbgfzjXi6UhKBw4E1Prif dag=poc-status-child run-id=2pTpZnjDXW7p3Tb8wx8PsscWbgfzjXi6UhKBw4E1Prif worker-id=local root=poc-child-status:root-run parent=poc-child-status:root-run attempt-id=bc185a8df1e6 params=\"[state_dir=/Users/jiperna/Projects/rfp-responder/PoC/.runs/child-status-c37fca5c5e13454fb27ec480cf05fdf1 item_id=Q1]\"\ntime=2026-12-31T18:20:43.782+01:00 level=INFO msg=\"Step started\" dag=poc-child-status run-id=root-run worker-id=local attempt-id=25fc7181a6da step=process_item sub-dag=poc-status-child sub-run-id=2pTpZnjDXW7p3Tb8wx8PsscWbgfzjXi6UhKBw4E1Prif dag=poc-status-child run-id=2pTpZnjDXW7p3Tb8wx8PsscWbgfzjXi6UhKBw4E1Prif worker-id=local root=poc-child-status:root-run parent=poc-child-status:root-run attempt-id=bc185a8df1e6 step=synthetic_work\ntime=2026-12-31T18:20:51.817+01:00 level=INFO msg=\"DAG run finished\" dag=poc-child-status run-id=root-run worker-id=local attempt-id=25fc7181a6da step=process_item sub-dag=poc-status-child sub-run-id=2pTpZnjDXW7p3Tb8wx8PsscWbgfzjXi6UhKBw4E1Prif dag=poc-status-child run-id=2pTpZnjDXW7p3Tb8wx8PsscWbgfzjXi6UhKBw4E1Prif worker-id=local root=poc-child-status:root-run parent=poc-child-status:root-run attempt-id=bc185a8df1e6 status=succeeded started-at=2026-12-31T18:20:43.755+01:00 finished-at=2026-12-31T18:20:51.817+01:00\ntime=2026-12-31T18:20:51.840+01:00 level=INFO msg=\"Cleaning up temporary DAG file\" dag=poc-child-status run-id=root-run worker-id=local attempt-id=25fc7181a6da step=process_item file=/var/folders/23/_8320z6x0_3bzb6yx47n21vr0000gn/T/dagu/local-dags/poc-status-child-2226602911.yaml\ntime=2026-12-31T18:20:51.845+01:00 level=INFO msg=\"DAG run finished\" dag=poc-child-status run-id=root-run worker-id=local attempt-id=25fc7181a6da status=succeeded started-at=2026-12-31T18:20:43.673+01:00 finished-at=2026-12-31T18:20:51.845+01:00\n"
+    },
+    {
+      "query": "known-child-completed",
+      "command": [
+        "/private/tmp/dagu-poc-bin/dagu",
+        "status",
+        "--run-id",
+        "root-run",
+        "--sub-run-id",
+        "2pTpZnjDXW7p3Tb8wx8PsscWbgfzjXi6UhKBw4E1Prif",
+        "-f",
+        "json",
+        "poc-child-status"
+      ],
+      "exit": 0,
+      "data": {
+        "name": "poc-status-child",
+        "dagRunId": "2pTpZnjDXW7p3Tb8wx8PsscWbgfzjXi6UhKBw4E1Prif",
+        "status": "succeeded",
+        "steps": [
+          {
+            "name": "synthetic_work",
+            "status": "succeeded",
+            "stdout": "/Users/jiperna/Projects/rfp-responder/PoC/.runs/child-status-c37fca5c5e13454fb27ec480cf05fdf1/home/logs/run_20261231_172043Z_bc185a8df1e6/synthetic_work.20261231.182043.782.2pTpZnjD.out",
+            "stderr": "/Users/jiperna/Projects/rfp-responder/PoC/.runs/child-status-c37fca5c5e13454fb27ec480cf05fdf1/home/logs/run_20261231_172043Z_bc185a8df1e6/synthetic_work.20261231.182043.782.2pTpZnjD.err"
+          }
+        ]
+      },
+      "stdout": "{\n  \"name\": \"poc-status-child\",\n  \"dagRunId\": \"2pTpZnjDXW7p3Tb8wx8PsscWbgfzjXi6UhKBw4E1Prif\",\n  \"status\": \"succeeded\",\n  \"steps\": [\n    {\n      \"name\": \"synthetic_work\",\n      \"status\": \"succeeded\",\n      \"stdout\": \"/Users/jiperna/Projects/rfp-responder/PoC/.runs/child-status-c37fca5c5e13454fb27ec480cf05fdf1/home/logs/run_20261231_172043Z_bc185a8df1e6/synthetic_work.20261231.182043.782.2pTpZnjD.out\",\n      \"stderr\": \"/Users/jiperna/Projects/rfp-responder/PoC/.runs/child-status-c37fca5c5e13454fb27ec480cf05fdf1/home/logs/run_20261231_172043Z_bc185a8df1e6/synthetic_work.20261231.182043.782.2pTpZnjD.err\"\n    }\n  ]\n}\n",
+      "stderr": "time=2026-12-31T18:20:51.939+01:00 level=WARN msg=\"No auth.mode configured \u2014 defaulting to 'builtin'. Set auth.mode to 'none' to disable authentication, or complete /setup to create an admin account.\"\n"
+    },
+    {
+      "query": "root-completed",
+      "command": [
+        "/private/tmp/dagu-poc-bin/dagu",
+        "status",
+        "--run-id",
+        "root-run",
+        "-f",
+        "json",
+        "poc-child-status"
+      ],
+      "exit": 0,
+      "data": {
+        "name": "poc-child-status",
+        "dagRunId": "root-run",
+        "status": "succeeded",
+        "steps": [
+          {
+            "name": "process_item",
+            "status": "succeeded",
+            "stdout": "/Users/jiperna/Projects/rfp-responder/PoC/.runs/child-status-c37fca5c5e13454fb27ec480cf05fdf1/home/logs/poc-child-status/dag-run_20261231_172043Z_root-run/run_20261231_172043Z_25fc7181a6da/process_item.20261231.182043.716.root-run.out",
+            "stderr": "/Users/jiperna/Projects/rfp-responder/PoC/.runs/child-status-c37fca5c5e13454fb27ec480cf05fdf1/home/logs/poc-child-status/dag-run_20261231_172043Z_root-run/run_20261231_172043Z_25fc7181a6da/process_item.20261231.182043.716.root-run.err"
+          }
+        ]
+      },
+      "stdout": "{\n  \"name\": \"poc-child-status\",\n  \"dagRunId\": \"root-run\",\n  \"status\": \"succeeded\",\n  \"steps\": [\n    {\n      \"name\": \"process_item\",\n      \"status\": \"succeeded\",\n      \"stdout\": \"/Users/jiperna/Projects/rfp-responder/PoC/.runs/child-status-c37fca5c5e13454fb27ec480cf05fdf1/home/logs/poc-child-status/dag-run_20261231_172043Z_root-run/run_20261231_172043Z_25fc7181a6da/process_item.20261231.182043.716.root-run.out\",\n      \"stderr\": \"/Users/jiperna/Projects/rfp-responder/PoC/.runs/child-status-c37fca5c5e13454fb27ec480cf05fdf1/home/logs/poc-child-status/dag-run_20261231_172043Z_root-run/run_20261231_172043Z_25fc7181a6da/process_item.20261231.182043.716.root-run.err\"\n    }\n  ]\n}\n",
+      "stderr": "time=2026-12-31T18:20:51.987+01:00 level=WARN msg=\"No auth.mode configured \u2014 defaulting to 'builtin'. Set auth.mode to 'none' to disable authentication, or complete /setup to create an admin account.\"\n"
+    },
+    {
+      "query": "label-running-after-completion",
+      "command": [
+        "/private/tmp/dagu-poc-bin/dagu",
+        "history",
+        "--labels",
+        "item=Q1",
+        "--status",
+        "running",
+        "-f",
+        "json"
+      ],
+      "exit": 0,
+      "data": [],
+      "stdout": "[]\n",
+      "stderr": "time=2026-12-31T18:20:52.035+01:00 level=WARN msg=\"No auth.mode configured \u2014 defaulting to 'builtin'. Set auth.mode to 'none' to disable authentication, or complete /setup to create an admin account.\"\nNo DAG runs found matching the specified filters.\n"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "probe": "guarded-nested-retry",
+  "dagu_version": "2.32.1",
+  "commands": [
+    [
+      "/private/tmp/dagu-poc-bin/dagu",
+      "start",
+      "--recursive-output",
+      "--run-id",
+      "nested",
+      "/Users/jiperna/Projects/rfp-responder/PoC/dags/poc-controller-guarded.yaml",
+      "--",
+      "state_dir=/private/tmp/rfp-dagu-evidence/guarded-nested-acea6d08e13b4e9d8fd30c4fe356cc51/state",
+      "poc_dir=/Users/jiperna/Projects/rfp-responder/PoC/fault_injector"
+    ],
+    [
+      "/private/tmp/dagu-poc-bin/dagu",
+      "retry",
+      "--run-id",
+      "nested",
+      "/Users/jiperna/Projects/rfp-responder/PoC/dags/poc-controller-guarded.yaml"
+    ]
+  ],
+  "checks": {
+    "deep_failure_stops_root": true,
+    "no_member_or_ack_before_retry": true,
+    "explicit_retry_succeeds": true,
+    "fifo_and_reopen_preserved": true,
+    "one_ack_per_generation": true
+  },
+  "queries": [
+    [
+      "process_scope",
+      "A"
+    ],
+    [
+      "process_scope",
+      "B"
+    ],
+    [
+      "process_scope",
+      "A"
+    ],
+    [
+      "process_scope",
+      "C"
+    ],
+    [
+      "empty",
+      "none"
+    ]
+  ],
+  "acks": [
+    [
+      "A",
+      1
+    ],
+    [
+      "B",
+      1
+    ],
+    [
+      "A",
+      2
+    ],
+    [
+      "C",
+      2
+    ]
+  ],
+  "verdict": "PASS",
+  "scope": "synthetic local single-writer fixture; candidate is not the agreed product implementation"
+}

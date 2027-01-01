@@ -1,0 +1,50 @@
+{
+  "change_applied": false,
+  "scopes": [
+    {
+      "generation": 1,
+      "id": "A",
+      "members": [
+        {
+          "id": "A1",
+          "reviewed": 0
+        },
+        {
+          "id": "A2",
+          "reviewed": 0
+        }
+      ],
+      "reviewed": 0
+    },
+    {
+      "generation": 1,
+      "id": "B",
+      "members": [
+        {
+          "id": "B1",
+          "reviewed": 0
+        }
+      ],
+      "reviewed": 0
+    },
+    {
+      "generation": 1,
+      "id": "C",
+      "members": [
+        {
+          "id": "C1",
+          "reviewed": 0
+        }
+      ],
+      "reviewed": 0
+    }
+  ],
+  "trace": [
+    {
+      "operation": "query-controller",
+      "route": "process_scope",
+      "run": "5UhJu5JKX4SG6JLadzYkjXPimZEEwKPD11mhzwqNHquN",
+      "scope": "A"
+    }
+  ]
+}
