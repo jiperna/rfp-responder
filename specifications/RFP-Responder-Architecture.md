@@ -48,7 +48,7 @@ Dagu is the exclusive execution master. The application owns the business rules 
 | Workflow launch, loops, branching, wait, retry, re-entry, cancellation | Dagu | Python domain, UI, agents |
 | Business readiness, scope generations, dependencies, eligibility | Application | Dagu logs/status, AI |
 | Approved content, knowledge, decisions and baseline | Versioned documents via controlled writer | Index, UI cache |
-| Operational identities, fencing, durable receipts and recovery | Protected ledger | Rebuildable search database |
+| Active boundary, current work-item/step workflow states and operational identities, fencing, durable receipts and recovery | Application-owned protected operational ledger | Dagu history, rebuildable search database or UI cache |
 | Model selection, prompt/skill/context resolution | Application from approved task config | Arbitrary agent choices |
 | One model invocation | Dagu-commanded CLI adapter | Context engine or hidden app pipeline |
 | Semantic interpretation, synthesis, review, diagnosis | Named AI tasks, or authorised human equivalents where permitted; AI-09 is mandatory for AI-08 answers | Deterministic format parser/calculator |
@@ -132,10 +132,14 @@ rfp-workspace/
 |---|---|---|
 | Documents and Git | Sources, accepted entity revisions, scopes, approved configuration, decisions/evidence, pinned baselines | Preserve exact hashes, IDs and version history; candidate edits require controlled publication |
 | Relational index | Fragment anchors, bid-local tags and section mappings, exact links, metadata, reverse relationships, derived readiness and view data | Rebuild from committed artifacts; verify snapshot before use |
-| Operational ledger | Controller epochs, idempotency receipts, publication intent, approval/run correlations, reconciliation state | Transactionally protected; coordinated backup with repository; never discard as cache |
+| Operational ledger | Active boundary pointer; each work item's current workflow state, current step and availability; step-revision outcomes, execution/run links and relevant history; controller epochs, idempotency receipts, publication intent and reconciliation state | Authoritative for runtime workflow progression and receipts; transactionally protected and backed up with repository and retained artifacts; never discard as cache. Approved content and human decision evidence remain in versioned documents. |
 | Execution artifacts | Context manifests, candidate output, model / validation records and review evidence | Per-attempt isolation and retention; not active business content by default |
 
 Never treat a Git branch name, a Dagu run status, a staged file or a UI cache as an approved baseline.
+
+The existing protected `operations.sqlite` is the authoritative runtime store for the boundary pointer and current state of every work item, as well as the states and history of its step revisions. A step revision uses `(work_item_id, step_id, revision_number)`; Dagu run/attempt IDs are separate linked execution evidence. A step can be completed while its work item waits for a later AI or human review. Keep the work item's state, current step and the corresponding step transition consistent in one ledger transaction. The work-item-level guard checks that authoritative state, including pending human review; the authorised human decision remains possible. Boundary rollback records the pause/pointer change, preserves completed step history and marks finished work for re-review under specification §5.2.
+
+Versioned files/Git remain the source of approved answers, WPs, assumptions and human decisions, with exact refs from the ledger to those records and to context/attempt artifacts. The rebuildable index is a projection; Dagu controls execution and retains run history but does not own business workflow state. A ledger transaction does not atomically update Dagu or files/Git. Use the existing controlled writer, publication journal and reconciliation path; do not treat a step or decision as durably effective when its required external artifact or receipt is missing or uncertain. Exact admission, termination and recovery enforcement remains open for design and runtime validation. LLD §6.1.2 contains the detailed record and transition contract.
 
 Publication passes through a single controlled writer: check actor, exact candidate/base, applicable generation, approval and controller epoch; record a durable intent; install immutable versioned bundle; publish a single committed snapshot pointer; make the index current; finalise a receipt. A reader uses a verified committed snapshot or receives a recovery/stale-view condition. It must not consume a mixed snapshot for approval, calculation or dispatch.
 
